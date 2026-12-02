@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+using Xarchive0.Core.Authentication;
+using Xarchive0.Core.Configuration;
+using Xarchive0.Core.Hooks;
+using Xarchive0.Servers;
+
+namespace Xarchive0;
+
+public class Xarchive0ClientOptions
+{
+    public ServerEnvironment Environment { get; set; } = ServerEnvironment.Default();
+    public RetryOptions Retry { get; set; } = RetryOptions.Default();
+    public LoggingOptions Logging { get; set; } = new();
+    public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
+    public ServerOptions Server { get; set; } = new();
+    /// <summary>
+    /// Maximum time to wait for the next frame of a streaming (SSE) response before the stream is
+    /// torn down with a timeout. Bounds only the wait for the server between frames, never the
+    /// caller's own processing time. Set to null to wait indefinitely.
+    /// </summary>
+    public TimeSpan? StreamReadTimeout { get; set; } = TimeSpan.FromSeconds(60);
+    public IReadOnlyList<SdkHook> Hooks { get; set; } = [];
+    /// <summary>
+    /// API key for authentication. Get yours at https://0xarchive.io/dashboard
+    /// </summary>
+    public string? ApiKeyAuth { get; set; }
+    public CredentialProvider<string>? ApiKeyAuthProvider { get; set; }
+}

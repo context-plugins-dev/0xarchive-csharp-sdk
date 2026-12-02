@@ -1,0 +1,60 @@
+using System;
+using System.Text.Json.Serialization;
+using Xarchive0.Core.Enum;
+
+namespace Xarchive0.Models.Enums;
+
+[JsonConverter(typeof(StringEnumConverter<Interval>))]
+public sealed record Interval : OpenStringEnum<Interval>
+{
+    private Interval(string value) : base(value)
+    {
+    }
+
+    public static readonly Interval _5M = new("5m");
+
+    public static readonly Interval _15M = new("15m");
+
+    public static readonly Interval _30M = new("30m");
+
+    public static readonly Interval _1H = new("1h");
+
+    public static readonly Interval _4H = new("4h");
+
+    public static readonly Interval _1D = new("1d");
+
+    public TResult Match<TResult>(Func<TResult> on_5M,
+        Func<TResult> on_15M,
+        Func<TResult> on_30M,
+        Func<TResult> on_1H,
+        Func<TResult> on_4H,
+        Func<TResult> on_1D,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == _5M => on_5M(),
+            _ when this == _15M => on_15M(),
+            _ when this == _30M => on_30M(),
+            _ when this == _1H => on_1H(),
+            _ when this == _4H => on_4H(),
+            _ when this == _1D => on_1D(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action on_5M,
+        Action on_15M,
+        Action on_30M,
+        Action on_1H,
+        Action on_4H,
+        Action on_1D,
+        Action<string> otherwise)
+    {
+        if (this == _5M) on_5M();
+        else if (this == _15M) on_15M();
+        else if (this == _30M) on_30M();
+        else if (this == _1H) on_1H();
+        else if (this == _4H) on_4H();
+        else if (this == _1D) on_1D();
+        else otherwise(Value);
+    }
+}
