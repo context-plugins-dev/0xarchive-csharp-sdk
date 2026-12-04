@@ -37,7 +37,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
 | Type | Source |
 | --- | --- |
 | `GetHip3MarketPositionsRequest` | `src/Xarchive0/Requests/Hip3BuilderPerpsPositions/GetHip3MarketPositionsRequest.cs` |
-| `Side2` | `src/Xarchive0/Models/Enums/Side2.cs` |
+| `SideLong` | `src/Xarchive0/Models/Enums/SideLong.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseMarketPositionArray` | `src/Xarchive0/Models/ApiResponseMarketPositionArray.cs` |
 | `GetHip3MarketPositionsError` | `src/Xarchive0/Errors/GetHip3MarketPositionsError.cs` |

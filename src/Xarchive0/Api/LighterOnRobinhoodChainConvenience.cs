@@ -32,7 +32,7 @@ public sealed class LighterOnRobinhoodChainConvenience
     /// Get Lighter on Robinhood Chain data freshness
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterFreshnessError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class LighterOnRobinhoodChainConvenience
     /// Get Lighter on Robinhood Chain price history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterPriceHistoryError"/> when the server returns an error response.</exception>
@@ -92,7 +92,7 @@ public sealed class LighterOnRobinhoodChainConvenience
     /// Get Lighter on Robinhood Chain market summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterSummaryError"/> when the server returns an error response.</exception>

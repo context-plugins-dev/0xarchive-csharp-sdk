@@ -32,7 +32,7 @@ public sealed class Hip3BuilderPerpsL4OrderBook
     /// Get HIP-3 L4 orderbook diffs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1HyperliquidHip3OrderbookL4DiffsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3L4DiffsError"/> when the server returns an error response.</exception>
@@ -64,7 +64,7 @@ public sealed class Hip3BuilderPerpsL4OrderBook
     /// Get HIP-3 L4 orderbook history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseL4OrderBookArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3L4HistoryError"/> when the server returns an error response.</exception>
@@ -96,7 +96,7 @@ public sealed class Hip3BuilderPerpsL4OrderBook
     /// Get HIP-3 L4 orderbook
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseL4OrderBook"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3L4OrderbookError"/> when the server returns an error response.</exception>

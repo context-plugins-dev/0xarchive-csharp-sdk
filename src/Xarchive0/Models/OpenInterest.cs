@@ -13,13 +13,21 @@ public record OpenInterest
     /// Trading pair symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trading pair symbol (deprecated, use symbol instead)
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Snapshot timestamp (UTC)
@@ -31,7 +39,11 @@ public record OpenInterest
     /// Total open interest in contracts
     /// </summary>
     [JsonPropertyName("open_interest")]
-    public required string OpenInterestValue { get; init; }
+    public required string OpenInterestValue
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Mark price used for liquidations

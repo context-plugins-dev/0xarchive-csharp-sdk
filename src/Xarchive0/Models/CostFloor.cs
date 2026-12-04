@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -12,7 +13,11 @@ public record CostFloor
     /// Metric the floor applies to.
     /// </summary>
     [JsonPropertyName("metric")]
-    public required string Metric { get; init; }
+    public required string Metric
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lowest value still reported.

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -12,7 +13,11 @@ public record Hip3OracleExternalPrice
     /// HIP-3 symbol.
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Externally derived reference price when available.

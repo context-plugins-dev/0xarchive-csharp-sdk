@@ -32,7 +32,7 @@ public sealed class HyperliquidFullDepthL2OrderBook
     /// Get Hyperliquid full-depth L2 order book diffs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseL2OrderBookDiffArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidFullDepthL2DiffsError"/> when the server returns an error response.</exception>
@@ -64,7 +64,7 @@ public sealed class HyperliquidFullDepthL2OrderBook
     /// Get Hyperliquid full-depth L2 order book history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFullDepthL2OrderBookArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidFullDepthL2HistoryError"/> when the server returns an error response.</exception>
@@ -96,7 +96,7 @@ public sealed class HyperliquidFullDepthL2OrderBook
     /// Get Hyperliquid full-depth L2 order book
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFullDepthL2OrderBook"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidFullDepthL2OrderbookError"/> when the server returns an error response.</exception>

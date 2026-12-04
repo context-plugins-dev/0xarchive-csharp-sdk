@@ -48,14 +48,14 @@ Accessor: `client.HyperliquidLiquidations` · Source: `src/Xarchive0/Api/Hyperli
 - **Signature**: `GetHyperliquidLiquidations(GetHyperliquidLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
-- **Returns**: `ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi`
+- **Returns**: `ApiResponseLiquidationArray`
 - **Error**: `ApiException<GetHyperliquidLiquidationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidLiquidationsRequest` | `src/Xarchive0/Requests/HyperliquidLiquidations/GetHyperliquidLiquidationsRequest.cs` |
-| `ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi` | `src/Xarchive0/Models/ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi.cs` |
+| `ApiResponseLiquidationArray` | `src/Xarchive0/Models/ApiResponseLiquidationArray.cs` |
 | `GetHyperliquidLiquidationsError` | `src/Xarchive0/Errors/GetHyperliquidLiquidationsError.cs` |
 | `Error` | `src/Xarchive0/Models/Error.cs` |
 
@@ -65,14 +65,14 @@ Accessor: `client.HyperliquidLiquidations` · Source: `src/Xarchive0/Api/Hyperli
 - **Signature**: `GetHyperliquidLiquidationsByUser(GetHyperliquidLiquidationsByUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `User`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `cursor` ← `Cursor`, `limit` ← `Limit`
-- **Returns**: `ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi`
+- **Returns**: `ApiResponseLiquidationArray`
 - **Error**: `ApiException<GetHyperliquidLiquidationsByUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidLiquidationsByUserRequest` | `src/Xarchive0/Requests/HyperliquidLiquidations/GetHyperliquidLiquidationsByUserRequest.cs` |
-| `ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi` | `src/Xarchive0/Models/ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi.cs` |
+| `ApiResponseLiquidationArray` | `src/Xarchive0/Models/ApiResponseLiquidationArray.cs` |
 | `GetHyperliquidLiquidationsByUserError` | `src/Xarchive0/Errors/GetHyperliquidLiquidationsByUserError.cs` |
 | `Error` | `src/Xarchive0/Models/Error.cs` |
 

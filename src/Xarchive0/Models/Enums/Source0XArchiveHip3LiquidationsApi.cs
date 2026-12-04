@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Snapshot storage form used to answer the request. raw means query-time bins over stored fine-grained levels; histogram means proportional re-binning of a retained base histogram.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Source0XArchiveHip3LiquidationsApi>))]
-public sealed record Source0XArchiveHip3LiquidationsApi : OpenStringEnum<Source0XArchiveHip3LiquidationsApi>
+public sealed class Source0XArchiveHip3LiquidationsApi : OpenStringEnum<Source0XArchiveHip3LiquidationsApi>
 {
     private Source0XArchiveHip3LiquidationsApi(string value) : base(value)
     {

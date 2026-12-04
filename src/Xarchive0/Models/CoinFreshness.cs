@@ -13,19 +13,31 @@ public record CoinFreshness
     /// Trading pair symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trading pair symbol (deprecated, use symbol instead)
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exchange name
     /// </summary>
     [JsonPropertyName("exchange")]
-    public required string Exchange { get; init; }
+    public required string Exchange
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// When the freshness was measured

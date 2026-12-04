@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 
 namespace Xarchive0.Models;
@@ -14,7 +15,11 @@ public record L4OrderBookSnapshot
     /// Trading pair or market symbol.
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Snapshot timestamp in UTC.
@@ -44,13 +49,21 @@ public record L4OrderBookSnapshot
     /// Bid-side resting orders, best price first.
     /// </summary>
     [JsonPropertyName("bids")]
-    public required IReadOnlyList<L4Order> Bids { get; init; }
+    public required IReadOnlyList<L4Order> Bids
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Ask-side resting orders, best price first.
     /// </summary>
     [JsonPropertyName("asks")]
-    public required IReadOnlyList<L4Order> Asks { get; init; }
+    public required IReadOnlyList<L4Order> Asks
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of bid orders in the full stored/reconstructed checkpoint before optional depth truncates returned bids/asks.
@@ -85,4 +98,48 @@ public record L4OrderBookSnapshot
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(L4OrderBookSnapshot? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Coin.ValueEquals(other.Coin)
+            && Timestamp.ValueEquals(other.Timestamp)
+            && CheckpointTimestamp.ValueEquals(other.CheckpointTimestamp)
+            && DiffsApplied.ValueEquals(other.DiffsApplied)
+            && LastBlockNumber.ValueEquals(other.LastBlockNumber)
+            && Bids.ValueEquals(other.Bids)
+            && Asks.ValueEquals(other.Asks)
+            && BidCount.ValueEquals(other.BidCount)
+            && AskCount.ValueEquals(other.AskCount)
+            && TotalBidSize.ValueEquals(other.TotalBidSize)
+            && TotalAskSize.ValueEquals(other.TotalAskSize)
+            && IsCrossed.ValueEquals(other.IsCrossed)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Coin);
+        hash.AddValue(Timestamp);
+        hash.AddValue(CheckpointTimestamp);
+        hash.AddValue(DiffsApplied);
+        hash.AddValue(LastBlockNumber);
+        hash.AddValue(Bids);
+        hash.AddValue(Asks);
+        hash.AddValue(BidCount);
+        hash.AddValue(AskCount);
+        hash.AddValue(TotalBidSize);
+        hash.AddValue(TotalAskSize);
+        hash.AddValue(IsCrossed);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

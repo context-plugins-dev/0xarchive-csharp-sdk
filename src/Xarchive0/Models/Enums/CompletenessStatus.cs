@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CompletenessStatus>))]
-public sealed record CompletenessStatus : OpenStringEnum<CompletenessStatus>
+public sealed class CompletenessStatus : OpenStringEnum<CompletenessStatus>
 {
     private CompletenessStatus(string value) : base(value)
     {

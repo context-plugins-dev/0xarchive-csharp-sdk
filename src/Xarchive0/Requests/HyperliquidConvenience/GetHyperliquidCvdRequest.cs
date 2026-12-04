@@ -25,5 +25,5 @@ public sealed record GetHyperliquidCvdRequest
     /// <summary>
     /// Aggregation interval. Supported public buckets are 1h, 4h, 1d, and 1w.
     /// </summary>
-    public Interval1 Interval { get; init; } = Interval1._1H;
+    public IntervalGetHyperliquidCvd Interval { get; init; } = IntervalGetHyperliquidCvd._1H;
 }

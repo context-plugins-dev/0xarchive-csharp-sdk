@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
@@ -13,19 +14,31 @@ public record Hip4SideSpec
     /// Side index: 0 = Yes, 1 = No
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip4OutcomesInstrumentsApi Side { get; init; }
+    public required Side0XArchiveHip4OutcomesInstrumentsApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Human label for this side
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Coin identifier for this side. Returned in <c>#</c>-prefixed form. REST paths accept either the bare numeric id (e.g. <c>0</c>) or the <c>#</c>-prefixed form (e.g. <c>#0</c>).
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Public asset ID for this side

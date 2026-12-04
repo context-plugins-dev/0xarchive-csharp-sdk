@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
 
@@ -26,13 +29,21 @@ public record WebhookDelivery
     /// Event type delivered.
     /// </summary>
     [JsonPropertyName("event_type")]
-    public required string EventType { get; init; }
+    public required string EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// <c>pending</c> is queued or waiting to retry, <c>delivered</c> landed, <c>failed</c> is the last attempt's result, and <c>exhausted</c> means the retry window closed without success.
     /// </summary>
     [JsonPropertyName("state")]
-    public required State State { get; init; }
+    public required State State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Attempts made so far.
@@ -84,8 +95,56 @@ public record WebhookDelivery
     /// The event body as sent, including its <c>id</c>, <c>type</c>, <c>schema_version</c>, <c>observed_at</c> and <c>data</c>.
     /// </summary>
     [JsonPropertyName("payload")]
-    public required object Payload { get; init; }
+    public required IReadOnlyDictionary<string, JsonElement> Payload
+    {
+        get;
+        init => field = (value ?? throw new ArgumentNullException(nameof(value))).ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WebhookDelivery? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && EventId.ValueEquals(other.EventId)
+            && EventType.ValueEquals(other.EventType)
+            && State.ValueEquals(other.State)
+            && Attempts.ValueEquals(other.Attempts)
+            && LastStatusCode.ValueEquals(other.LastStatusCode)
+            && LastError.ValueEquals(other.LastError)
+            && LastLatencyMs.ValueEquals(other.LastLatencyMs)
+            && NextAttemptAt.ValueEquals(other.NextAttemptAt)
+            && DeliveredAt.ValueEquals(other.DeliveredAt)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && Payload.ValueEquals(other.Payload)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(EventId);
+        hash.AddValue(EventType);
+        hash.AddValue(State);
+        hash.AddValue(Attempts);
+        hash.AddValue(LastStatusCode);
+        hash.AddValue(LastError);
+        hash.AddValue(LastLatencyMs);
+        hash.AddValue(NextAttemptAt);
+        hash.AddValue(DeliveredAt);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(Payload);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

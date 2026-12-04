@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
@@ -13,7 +14,11 @@ public record Instrument
     /// Instrument symbol
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Size decimal precision

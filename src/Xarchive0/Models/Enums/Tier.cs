@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Subscription tier to purchase
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Tier>))]
-public sealed record Tier : OpenStringEnum<Tier>
+public sealed class Tier : OpenStringEnum<Tier>
 {
     private Tier(string value) : base(value)
     {

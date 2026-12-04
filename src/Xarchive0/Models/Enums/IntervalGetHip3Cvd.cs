@@ -4,20 +4,20 @@ using Xarchive0.Core.Enum;
 
 namespace Xarchive0.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<Interval1>))]
-public sealed record Interval1 : OpenStringEnum<Interval1>
+[JsonConverter(typeof(StringEnumConverter<IntervalGetHip3Cvd>))]
+public sealed class IntervalGetHip3Cvd : OpenStringEnum<IntervalGetHip3Cvd>
 {
-    private Interval1(string value) : base(value)
+    private IntervalGetHip3Cvd(string value) : base(value)
     {
     }
 
-    public static readonly Interval1 _1H = new("1h");
+    public static readonly IntervalGetHip3Cvd _1H = new("1h");
 
-    public static readonly Interval1 _4H = new("4h");
+    public static readonly IntervalGetHip3Cvd _4H = new("4h");
 
-    public static readonly Interval1 _1D = new("1d");
+    public static readonly IntervalGetHip3Cvd _1D = new("1d");
 
-    public static readonly Interval1 _1W = new("1w");
+    public static readonly IntervalGetHip3Cvd _1W = new("1w");
 
     public TResult Match<TResult>(Func<TResult> on_1H,
         Func<TResult> on_4H,

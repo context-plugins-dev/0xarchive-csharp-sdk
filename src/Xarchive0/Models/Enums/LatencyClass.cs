@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Rough delivery latency for the type, measured from the occurrence to the first delivery attempt.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<LatencyClass>))]
-public sealed record LatencyClass : OpenStringEnum<LatencyClass>
+public sealed class LatencyClass : OpenStringEnum<LatencyClass>
 {
     private LatencyClass(string value) : base(value)
     {

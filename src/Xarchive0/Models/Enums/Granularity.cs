@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Granularity>))]
-public sealed record Granularity : OpenStringEnum<Granularity>
+public sealed class Granularity : OpenStringEnum<Granularity>
 {
     private Granularity(string value) : base(value)
     {

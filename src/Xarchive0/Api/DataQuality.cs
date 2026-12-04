@@ -31,7 +31,7 @@ public sealed class DataQuality
     /// <summary>
     /// Get coverage summary
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CoverageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetDataQualityCoverageError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class DataQuality
     /// <summary>
     /// Get system status
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StatusResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetDataQualityStatusError"/> when the server returns an error response.</exception>
@@ -82,7 +82,7 @@ public sealed class DataQuality
     /// Get exchange coverage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ExchangeCoverageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetExchangeCoverageError"/> when the server returns an error response.</exception>
@@ -109,7 +109,7 @@ public sealed class DataQuality
     /// Get incident
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Incident"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetIncidentError"/> when the server returns an error response.</exception>
@@ -135,7 +135,7 @@ public sealed class DataQuality
     /// <summary>
     /// Get latency metrics
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="LatencyResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLatencyMetricsError"/> when the server returns an error response.</exception>
@@ -161,7 +161,7 @@ public sealed class DataQuality
     /// Get SLA metrics
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SlaResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSlaMetricsError"/> when the server returns an error response.</exception>
@@ -188,7 +188,7 @@ public sealed class DataQuality
     /// Get symbol coverage with gaps
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SymbolCoverageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSymbolCoverageError"/> when the server returns an error response.</exception>
@@ -215,7 +215,7 @@ public sealed class DataQuality
     /// List incidents
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IncidentsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListIncidentsError"/> when the server returns an error response.</exception>

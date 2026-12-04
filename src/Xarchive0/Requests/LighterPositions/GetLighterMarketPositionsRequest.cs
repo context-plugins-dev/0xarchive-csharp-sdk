@@ -21,7 +21,7 @@ public sealed record GetLighterMarketPositionsRequest
     /// <summary>
     /// Only long or only short positions.
     /// </summary>
-    public Side2? Side { get; init; }
+    public SideLong? Side { get; init; }
 
     /// <summary>
     /// Only positions worth at least this much in USD.

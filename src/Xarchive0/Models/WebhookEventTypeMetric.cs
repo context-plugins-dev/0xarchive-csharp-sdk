@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
 
@@ -15,7 +17,7 @@ public record WebhookEventTypeMetric
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("type")]
-    public Type1? Type { get; init; }
+    public TypeWebhookEventTypeMetric? Type { get; init; }
 
     /// <summary>
     /// Unit the metric is expressed in, when it has one.
@@ -40,4 +42,32 @@ public record WebhookEventTypeMetric
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WebhookEventTypeMetric? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Type.ValueEquals(other.Type)
+            && Unit.ValueEquals(other.Unit)
+            && Values.ValueEquals(other.Values)
+            && Description.ValueEquals(other.Description)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Type);
+        hash.AddValue(Unit);
+        hash.AddValue(Values);
+        hash.AddValue(Description);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

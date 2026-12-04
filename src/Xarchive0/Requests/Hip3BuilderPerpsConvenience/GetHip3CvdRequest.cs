@@ -25,5 +25,5 @@ public sealed record GetHip3CvdRequest
     /// <summary>
     /// Aggregation interval. Supported public buckets are 1h, 4h, 1d, and 1w.
     /// </summary>
-    public Interval1 Interval { get; init; } = Interval1._1H;
+    public IntervalGetHip3Cvd Interval { get; init; } = IntervalGetHip3Cvd._1H;
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
 
@@ -15,7 +16,7 @@ public record ErrorResponseError
     /// Always <c>false</c> on an error.
     /// </summary>
     [JsonPropertyName("success")]
-    public string Success { get; } = "False";
+    public bool Success { get; } = false;
 
     /// <summary>
     /// HTTP status code.
@@ -93,13 +94,21 @@ public record ErrorResponseError
     /// </para>
     /// </summary>
     [JsonPropertyName("error_code")]
-    public required ErrorCode ErrorCode { get; init; }
+    public required ErrorCode ErrorCode
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Human-readable message. Wording can change; do not parse it.
     /// </summary>
     [JsonPropertyName("error")]
-    public required string Error { get; init; }
+    public required string Error
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Unique request ID for support.
@@ -172,4 +181,52 @@ public record ErrorResponseError
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ErrorResponseError? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Success.ValueEquals(other.Success)
+            && Code.ValueEquals(other.Code)
+            && ErrorCode.ValueEquals(other.ErrorCode)
+            && Error.ValueEquals(other.Error)
+            && RequestId.ValueEquals(other.RequestId)
+            && Param.ValueEquals(other.Param)
+            && ValidValues.ValueEquals(other.ValidValues)
+            && Venue.ValueEquals(other.Venue)
+            && Datatype.ValueEquals(other.Datatype)
+            && AvailableOn.ValueEquals(other.AvailableOn)
+            && CreditsUsed.ValueEquals(other.CreditsUsed)
+            && CreditsLimit.ValueEquals(other.CreditsLimit)
+            && MaxConcurrent.ValueEquals(other.MaxConcurrent)
+            && Suggestion.ValueEquals(other.Suggestion)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Success);
+        hash.AddValue(Code);
+        hash.AddValue(ErrorCode);
+        hash.AddValue(Error);
+        hash.AddValue(RequestId);
+        hash.AddValue(Param);
+        hash.AddValue(ValidValues);
+        hash.AddValue(Venue);
+        hash.AddValue(Datatype);
+        hash.AddValue(AvailableOn);
+        hash.AddValue(CreditsUsed);
+        hash.AddValue(CreditsLimit);
+        hash.AddValue(MaxConcurrent);
+        hash.AddValue(Suggestion);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -19,13 +19,21 @@ public record WebhookWatchedAddress
     /// The wallet, stored lowercase.
     /// </summary>
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Your own label for the wallet. At most 64 characters.
     /// </summary>
     [JsonPropertyName("label")]
-    public required string Label { get; init; }
+    public required string Label
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// When the wallet was added.

@@ -74,7 +74,7 @@ namespace Xarchive0.Models.Enums;
 /// </para>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ErrorCode>))]
-public sealed record ErrorCode : OpenStringEnum<ErrorCode>
+public sealed class ErrorCode : OpenStringEnum<ErrorCode>
 {
     private ErrorCode(string value) : base(value)
     {

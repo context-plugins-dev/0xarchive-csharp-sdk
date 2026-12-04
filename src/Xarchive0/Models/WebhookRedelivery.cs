@@ -25,7 +25,11 @@ public record WebhookRedelivery
     /// Event type being delivered again.
     /// </summary>
     [JsonPropertyName("event_type")]
-    public required string EventType { get; init; }
+    public required string EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Always <c>pending</c> immediately after a repeat delivery is queued.

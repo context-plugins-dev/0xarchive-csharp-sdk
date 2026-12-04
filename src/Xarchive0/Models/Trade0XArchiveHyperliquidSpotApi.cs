@@ -14,31 +14,51 @@ public record Trade0XArchiveHyperliquidSpotApi
     /// Trading pair symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trading pair symbol (deprecated, use symbol instead)
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trade side: 'B' (buy) or 'A' (sell/ask)
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side10XArchiveHyperliquidSpotApi Side { get; init; }
+    public required SideTrade Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Execution price
     /// </summary>
     [JsonPropertyName("price")]
-    public required string Price { get; init; }
+    public required string Price
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trade size
     /// </summary>
     [JsonPropertyName("size")]
-    public required string Size { get; init; }
+    public required string Size
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Execution timestamp (UTC)

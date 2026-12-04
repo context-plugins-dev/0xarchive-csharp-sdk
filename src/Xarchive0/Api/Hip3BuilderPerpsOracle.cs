@@ -29,7 +29,7 @@ public sealed class Hip3BuilderPerpsOracle
     /// Get HIP-3 oracle discovery bounds
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip3OracleDiscoveryBounds"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3OracleDiscoveryBoundsError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class Hip3BuilderPerpsOracle
     /// Get HIP-3 oracle external price
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip3OracleExternalPrice"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3OracleExternalPriceError"/> when the server returns an error response.</exception>

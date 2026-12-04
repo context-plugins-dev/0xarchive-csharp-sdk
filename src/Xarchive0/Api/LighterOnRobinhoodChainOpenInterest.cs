@@ -32,7 +32,7 @@ public sealed class LighterOnRobinhoodChainOpenInterest
     /// Get current Lighter on Robinhood Chain open interest
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCurrentRhLighterOpenInterestError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class LighterOnRobinhoodChainOpenInterest
     /// Get Lighter on Robinhood Chain open interest history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterOpenInterestError"/> when the server returns an error response.</exception>

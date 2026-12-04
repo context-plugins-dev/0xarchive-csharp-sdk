@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 
 namespace Xarchive0.Models;
@@ -19,7 +22,11 @@ public record WebhookDeliveryEnvelope
     /// Event type from the catalog. Equals the <c>0xa-event-type</c> header.
     /// </summary>
     [JsonPropertyName("type")]
-    public required string Type { get; init; }
+    public required string Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Version of the <c>data</c> shape for this event type.
@@ -51,8 +58,46 @@ public record WebhookDeliveryEnvelope
     /// Event payload. Its fields are the metrics the catalog declares for the event type.
     /// </summary>
     [JsonPropertyName("data")]
-    public required object Data { get; init; }
+    public required IReadOnlyDictionary<string, JsonElement> Data
+    {
+        get;
+        init => field = (value ?? throw new ArgumentNullException(nameof(value))).ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WebhookDeliveryEnvelope? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Type.ValueEquals(other.Type)
+            && SchemaVersion.ValueEquals(other.SchemaVersion)
+            && ObservedAt.ValueEquals(other.ObservedAt)
+            && LateMs.ValueEquals(other.LateMs)
+            && Late.ValueEquals(other.Late)
+            && Data.ValueEquals(other.Data)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Type);
+        hash.AddValue(SchemaVersion);
+        hash.AddValue(ObservedAt);
+        hash.AddValue(LateMs);
+        hash.AddValue(Late);
+        hash.AddValue(Data);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

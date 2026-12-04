@@ -7,18 +7,18 @@ namespace Xarchive0.Models.Enums;
 /// <summary>
 /// Delivery format. Omit it to detect from the URL: a Discord webhook URL becomes <c>discord</c>, a Slack incoming-webhook URL becomes <c>slack</c>, anything else <c>json</c>. Case-insensitive. Telegram endpoints are created by connecting a chat, not here.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Format2>))]
-public sealed record Format2 : OpenStringEnum<Format2>
+[JsonConverter(typeof(StringEnumConverter<FormatWebhookEndpointCreateRequest>))]
+public sealed class FormatWebhookEndpointCreateRequest : OpenStringEnum<FormatWebhookEndpointCreateRequest>
 {
-    private Format2(string value) : base(value)
+    private FormatWebhookEndpointCreateRequest(string value) : base(value)
     {
     }
 
-    public static readonly Format2 Json = new("json");
+    public static readonly FormatWebhookEndpointCreateRequest Json = new("json");
 
-    public static readonly Format2 Discord = new("discord");
+    public static readonly FormatWebhookEndpointCreateRequest Discord = new("discord");
 
-    public static readonly Format2 Slack = new("slack");
+    public static readonly FormatWebhookEndpointCreateRequest Slack = new("slack");
 
     public TResult Match<TResult>(Func<TResult> onJson,
         Func<TResult> onDiscord,

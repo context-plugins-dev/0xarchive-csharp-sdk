@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Market status
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status0XArchiveLighterInstrumentsApi>))]
-public sealed record Status0XArchiveLighterInstrumentsApi : OpenStringEnum<Status0XArchiveLighterInstrumentsApi>
+public sealed class Status0XArchiveLighterInstrumentsApi : OpenStringEnum<Status0XArchiveLighterInstrumentsApi>
 {
     private Status0XArchiveLighterInstrumentsApi(string value) : base(value)
     {

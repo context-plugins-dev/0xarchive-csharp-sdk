@@ -32,7 +32,7 @@ public sealed class HyperliquidBreadth
     /// Get Hyperliquid breadth above session VWAP history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseBreadthSnapshotArray0XArchiveHyperliquidBreadthApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetBreadthAboveVwapError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class HyperliquidBreadth
     /// Get current Hyperliquid breadth above session VWAP
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseBreadthSnapshot0XArchiveHyperliquidBreadthApi"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetBreadthAboveVwapCurrentError"/> when the server returns an error response.</exception>

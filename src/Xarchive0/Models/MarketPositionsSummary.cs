@@ -16,13 +16,21 @@ public record MarketPositionsSummary
     public required DateTimeOffset? SnapshotTs { get; init; }
 
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Alias of <c>symbol</c>.
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// HIP-3 only.
@@ -41,13 +49,21 @@ public record MarketPositionsSummary
     /// Total long size in base units.
     /// </summary>
     [JsonPropertyName("long_size")]
-    public required string LongSize { get; init; }
+    public required string LongSize
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Total short size in base units.
     /// </summary>
     [JsonPropertyName("short_size")]
-    public required string ShortSize { get; init; }
+    public required string ShortSize
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Total long value in USD. Null when any long position has no mark.
@@ -101,7 +117,11 @@ public record MarketPositionsSummary
     /// <c>complete</c>, <c>partial</c>, or <c>degraded</c>, from this market's own rows.
     /// </summary>
     [JsonPropertyName("quality")]
-    public required string Quality { get; init; }
+    public required string Quality
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

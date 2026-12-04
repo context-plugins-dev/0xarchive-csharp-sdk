@@ -32,7 +32,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get Lighter on Robinhood Chain account position changes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePositionChangeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterAccountPositionChangesError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get Lighter on Robinhood Chain account positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWalletPositions"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterAccountPositionsError"/> when the server returns an error response.</exception>
@@ -97,7 +97,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get Lighter on Robinhood Chain account position history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePositionArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterAccountPositionsHistoryError"/> when the server returns an error response.</exception>
@@ -130,7 +130,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get Lighter on Robinhood Chain account summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseAccountSummaryArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterAccountSummaryError"/> when the server returns an error response.</exception>
@@ -157,7 +157,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get Lighter on Robinhood Chain account summary history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseAccountSummaryArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterAccountSummaryHistoryError"/> when the server returns an error response.</exception>
@@ -189,7 +189,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get all Lighter on Robinhood Chain positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseMarketPositionArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterAllPositionsError"/> when the server returns an error response.</exception>
@@ -222,7 +222,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get Lighter on Robinhood Chain market positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseMarketPositionArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterMarketPositionsError"/> when the server returns an error response.</exception>
@@ -256,7 +256,7 @@ public sealed class LighterOnRobinhoodChainPositions
     /// Get Lighter on Robinhood Chain market positions summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseMarketPositionsSummaryArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterMarketPositionsSummaryError"/> when the server returns an error response.</exception>

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
@@ -19,13 +20,21 @@ public record L4Order
     /// Address attributed to the resting order.
     /// </summary>
     [JsonPropertyName("user_address")]
-    public required string UserAddress { get; init; }
+    public required string UserAddress
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Book side: B for bid or A for ask.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip3BuilderPerpsL4OrderBookApi Side { get; init; }
+    public required Side0XArchiveHip3BuilderPerpsL4OrderBookApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Venue-native resting order price.

@@ -148,7 +148,7 @@ Accessor: `client.LighterPositions` · Source: `src/Xarchive0/Api/LighterPositio
 | Type | Source |
 | --- | --- |
 | `GetLighterMarketPositionsRequest` | `src/Xarchive0/Requests/LighterPositions/GetLighterMarketPositionsRequest.cs` |
-| `Side2` | `src/Xarchive0/Models/Enums/Side2.cs` |
+| `SideLong` | `src/Xarchive0/Models/Enums/SideLong.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseMarketPositionArray` | `src/Xarchive0/Models/ApiResponseMarketPositionArray.cs` |
 | `GetLighterMarketPositionsError` | `src/Xarchive0/Errors/GetLighterMarketPositionsError.cs` |

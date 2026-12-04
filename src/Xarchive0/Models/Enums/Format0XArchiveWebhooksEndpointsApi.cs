@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// How deliveries are rendered. <c>json</c>: the signed JSON envelope (<c>WebhookDeliveryEnvelope</c>). <c>discord</c> and <c>slack</c>: a chat message in that service's webhook format, still signed. <c>telegram</c>: a message posted to a connected Telegram chat; Telegram endpoints are created by connecting a chat, not by URL, and their deliveries carry no signature.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Format0XArchiveWebhooksEndpointsApi>))]
-public sealed record Format0XArchiveWebhooksEndpointsApi : OpenStringEnum<Format0XArchiveWebhooksEndpointsApi>
+public sealed class Format0XArchiveWebhooksEndpointsApi : OpenStringEnum<Format0XArchiveWebhooksEndpointsApi>
 {
     private Format0XArchiveWebhooksEndpointsApi(string value) : base(value)
     {

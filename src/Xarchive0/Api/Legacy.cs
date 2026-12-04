@@ -32,7 +32,7 @@ public sealed class Legacy
     /// Get current funding rate (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingRate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCurrentFundingError"/> when the server returns an error response.</exception>
@@ -62,7 +62,7 @@ public sealed class Legacy
     /// Get current open interest (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseOpenInterest"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCurrentOpenInterestError"/> when the server returns an error response.</exception>
@@ -92,7 +92,7 @@ public sealed class Legacy
     /// Get funding rate history (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingRateArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetFundingHistoryError"/> when the server returns an error response.</exception>
@@ -127,7 +127,7 @@ public sealed class Legacy
     /// Get instrument (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseInstrument"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetInstrumentError"/> when the server returns an error response.</exception>
@@ -157,7 +157,7 @@ public sealed class Legacy
     /// Get open interest history (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseOpenInterestArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetOpenInterestError"/> when the server returns an error response.</exception>
@@ -192,7 +192,7 @@ public sealed class Legacy
     /// Get order book (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseOrderBook"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetOrderbookError"/> when the server returns an error response.</exception>
@@ -222,7 +222,7 @@ public sealed class Legacy
     /// Get order book history (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseOrderBookArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetOrderbookHistoryError"/> when the server returns an error response.</exception>
@@ -258,7 +258,7 @@ public sealed class Legacy
     /// Get trades (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTradeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTradesError"/> when the server returns an error response.</exception>
@@ -296,7 +296,7 @@ public sealed class Legacy
     /// Get trades with cursor pagination (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTradeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTradesCursorError"/> when the server returns an error response.</exception>
@@ -330,7 +330,7 @@ public sealed class Legacy
     /// <summary>
     /// List instruments (Deprecated)
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseInstrumentArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListInstrumentsError"/> when the server returns an error response.</exception>

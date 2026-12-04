@@ -27,7 +27,7 @@ public sealed record GetRhLighterTradesRequest
     /// <summary>
     /// Keep one side of the tape: <c>buy</c> or <c>sell</c> (case-insensitive). Omit it for both. The filter runs before paging, so a full page still holds <c>limit</c> matching trades and the cursor pages the filtered tape. Any other value answers 400 <c>invalid_parameter</c> with <c>param</c> and <c>valid_values</c>.
     /// </summary>
-    public Side10XArchiveLighterOnRobinhoodChainTradesApi? Side { get; init; }
+    public SideBuy? Side { get; init; }
 
     /// <summary>
     /// Opaque pagination cursor: pass <c>meta.next_cursor</c> from the previous page unchanged, with the same filters. Omit it for the first page.

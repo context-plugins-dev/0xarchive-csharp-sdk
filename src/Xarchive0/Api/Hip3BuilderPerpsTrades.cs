@@ -32,7 +32,7 @@ public sealed class Hip3BuilderPerpsTrades
     /// Get recent HIP-3 trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTradeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3RecentTradesError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class Hip3BuilderPerpsTrades
     /// Get HIP-3 trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTradeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3TradesError"/> when the server returns an error response.</exception>

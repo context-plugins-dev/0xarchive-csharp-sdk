@@ -23,7 +23,7 @@ public sealed record GetRhLighterRecentTradesRequest
     /// <summary>
     /// Keep one side of the tape: <c>buy</c> or <c>sell</c> (case-insensitive). Omit it for both. The filter runs before paging, so a full page still holds <c>limit</c> matching trades and the cursor pages the filtered tape. Any other value answers 400 <c>invalid_parameter</c> with <c>param</c> and <c>valid_values</c>.
     /// </summary>
-    public Side10XArchiveLighterOnRobinhoodChainTradesApi? Side { get; init; }
+    public SideBuy? Side { get; init; }
 
     /// <summary>
     /// Selects the 2026-10 response contract. Send <c>2026-10-01</c>; any dated version on or after it selects the same shapes. Without the header every response keeps its existing shape. With it:

@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
 
@@ -29,7 +32,7 @@ public record WebhookEventTypeParam
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("default")]
-    public object? Default { get; init; }
+    public JsonElement? Default { get; init; }
 
     /// <summary>
     /// Lowest accepted value, when the parameter is bounded below.
@@ -50,7 +53,7 @@ public record WebhookEventTypeParam
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("enum")]
-    public IReadOnlyList<object>? Enum { get; init; }
+    public IReadOnlyList<JsonElement>? Enum { get; init; }
 
     /// <summary>
     /// What the parameter changes.
@@ -61,4 +64,38 @@ public record WebhookEventTypeParam
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WebhookEventTypeParam? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Type.ValueEquals(other.Type)
+            && Unit.ValueEquals(other.Unit)
+            && Default.ValueEquals(other.Default)
+            && Min.ValueEquals(other.Min)
+            && Max.ValueEquals(other.Max)
+            && Enum.ValueEquals(other.Enum)
+            && Description.ValueEquals(other.Description)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Type);
+        hash.AddValue(Unit);
+        hash.AddValue(Default);
+        hash.AddValue(Min);
+        hash.AddValue(Max);
+        hash.AddValue(Enum);
+        hash.AddValue(Description);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

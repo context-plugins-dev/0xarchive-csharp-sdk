@@ -32,7 +32,7 @@ public sealed class HyperliquidLiquidations
     /// Get Hyperliquid liquidation levels
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationLevels"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidLiquidationLevelsError"/> when the server returns an error response.</exception>
@@ -64,7 +64,7 @@ public sealed class HyperliquidLiquidations
     /// Get Hyperliquid liquidation levels history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationLevelsHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidLiquidationLevelsHistoryError"/> when the server returns an error response.</exception>
@@ -100,14 +100,14 @@ public sealed class HyperliquidLiquidations
     /// Get Hyperliquid liquidation events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidLiquidationsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get historical liquidation events for a coin. The observed global floor is July 27, 2025; exact starts vary by symbol.
     /// </remarks>
-    public Task<ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi> GetHyperliquidLiquidations(GetHyperliquidLiquidationsRequest request,
+    public Task<ApiResponseLiquidationArray> GetHyperliquidLiquidations(GetHyperliquidLiquidationsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -122,7 +122,7 @@ public sealed class HyperliquidLiquidations
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi>(),
+            JsonResponse.Create<ApiResponseLiquidationArray>(),
             GetHyperliquidLiquidationsError.Response,
             _auth.ApiKeyAuth,
             requestOptions,
@@ -132,14 +132,14 @@ public sealed class HyperliquidLiquidations
     /// Get liquidations by user address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidLiquidationsByUserError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get historical liquidation events for a specific user address. Returns liquidations where the user was the liquidated party. The observed global floor is July 27, 2025; exact starts vary by symbol.
     /// </remarks>
-    public Task<ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi> GetHyperliquidLiquidationsByUser(GetHyperliquidLiquidationsByUserRequest request,
+    public Task<ApiResponseLiquidationArray> GetHyperliquidLiquidationsByUser(GetHyperliquidLiquidationsByUserRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -155,7 +155,7 @@ public sealed class HyperliquidLiquidations
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi>(),
+            JsonResponse.Create<ApiResponseLiquidationArray>(),
             GetHyperliquidLiquidationsByUserError.Response,
             _auth.ApiKeyAuth,
             requestOptions,

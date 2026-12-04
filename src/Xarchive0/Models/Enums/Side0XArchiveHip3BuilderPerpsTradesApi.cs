@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Trade side: 'B' (buy) or 'A' (sell/ask)
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Side0XArchiveHip3BuilderPerpsTradesApi>))]
-public sealed record Side0XArchiveHip3BuilderPerpsTradesApi : OpenStringEnum<Side0XArchiveHip3BuilderPerpsTradesApi>
+public sealed class Side0XArchiveHip3BuilderPerpsTradesApi : OpenStringEnum<Side0XArchiveHip3BuilderPerpsTradesApi>
 {
     private Side0XArchiveHip3BuilderPerpsTradesApi(string value) : base(value)
     {

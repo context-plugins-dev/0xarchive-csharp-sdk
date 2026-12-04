@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// How the rows were produced: <c>snapshot</c> (live or hourly snapshot), <c>reconstructed</c> (as-of state between snapshots), or <c>changes</c> (change log).
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Source>))]
-public sealed record Source : OpenStringEnum<Source>
+public sealed class Source : OpenStringEnum<Source>
 {
     private Source(string value) : base(value)
     {

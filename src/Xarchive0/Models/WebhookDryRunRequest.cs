@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Core.Validation.Attributes;
@@ -13,7 +14,11 @@ public record WebhookDryRunRequest
     /// Event type to evaluate.
     /// </summary>
     [JsonPropertyName("event_type")]
-    public required string EventType { get; init; }
+    public required string EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Rule configuration to evaluate. <c>filters</c> is accepted as an alias.

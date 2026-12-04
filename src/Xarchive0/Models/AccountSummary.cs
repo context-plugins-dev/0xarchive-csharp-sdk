@@ -120,7 +120,11 @@ public record AccountSummary
     /// <c>complete</c>, <c>partial</c> (a total is null because a position has no mark), or <c>degraded</c>.
     /// </summary>
     [JsonPropertyName("quality")]
-    public required string Quality { get; init; }
+    public required string Quality
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

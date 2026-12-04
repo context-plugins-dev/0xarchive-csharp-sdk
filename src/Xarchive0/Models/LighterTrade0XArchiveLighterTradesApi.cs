@@ -14,31 +14,51 @@ public record LighterTrade0XArchiveLighterTradesApi
     /// Trading pair symbol (deprecated, use symbol instead)
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trading pair symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trade side of the account this row belongs to: 'B' (buy) or 'A' (sell/ask)
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveLighterOnRobinhoodChainTradesApi Side { get; init; }
+    public required Side0XArchiveLighterOnRobinhoodChainTradesApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Execution price
     /// </summary>
     [JsonPropertyName("price")]
-    public required string Price { get; init; }
+    public required string Price
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trade size in base units
     /// </summary>
     [JsonPropertyName("size")]
-    public required string Size { get; init; }
+    public required string Size
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Execution timestamp (UTC)
@@ -90,7 +110,11 @@ public record LighterTrade0XArchiveLighterTradesApi
     /// Row provenance: 'bucket' = canonical (finalized by the daily Lighter Foundation reconcile), 'ws' = preliminary real-time capture
     /// </summary>
     [JsonPropertyName("source")]
-    public required Source0XArchiveLighterTradesApi Source { get; init; }
+    public required Source0XArchiveLighterTradesApi Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// This account's signed position size before the fill (long positive, short negative)

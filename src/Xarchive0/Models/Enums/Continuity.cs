@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// <c>ok</c> when <c>start_position</c> continues the previous leg exactly, <c>inferred</c> when it was bridged, <c>first_seen</c> for the first leg recorded for the account and market, <c>quarantined</c> when the chain is broken and the leg is held out of position state.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Continuity>))]
-public sealed record Continuity : OpenStringEnum<Continuity>
+public sealed class Continuity : OpenStringEnum<Continuity>
 {
     private Continuity(string value) : base(value)
     {

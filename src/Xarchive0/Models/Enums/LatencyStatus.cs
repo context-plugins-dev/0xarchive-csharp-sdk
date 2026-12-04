@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<LatencyStatus>))]
-public sealed record LatencyStatus : OpenStringEnum<LatencyStatus>
+public sealed class LatencyStatus : OpenStringEnum<LatencyStatus>
 {
     private LatencyStatus(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Side index: 0 = Yes, 1 = No
 /// </summary>
 [JsonConverter(typeof(IntEnumConverter<Side0XArchiveHip4OutcomesInstrumentsApi>))]
-public sealed record Side0XArchiveHip4OutcomesInstrumentsApi : OpenIntEnum<Side0XArchiveHip4OutcomesInstrumentsApi>
+public sealed class Side0XArchiveHip4OutcomesInstrumentsApi : OpenIntEnum<Side0XArchiveHip4OutcomesInstrumentsApi>
 {
     private Side0XArchiveHip4OutcomesInstrumentsApi(long value) : base(value)
     {

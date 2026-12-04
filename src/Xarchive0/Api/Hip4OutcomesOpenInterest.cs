@@ -32,7 +32,7 @@ public sealed class Hip4OutcomesOpenInterest
     /// Get current HIP-4 open interest
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip4OpenInterest"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCurrentHip4OpenInterestError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class Hip4OutcomesOpenInterest
     /// Get HIP-4 open interest history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip4OpenInterestArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip4OpenInterestError"/> when the server returns an error response.</exception>

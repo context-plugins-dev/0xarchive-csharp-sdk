@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 
 namespace Xarchive0.Models;
@@ -20,13 +21,21 @@ public record Hip4Question
     /// Question name as published on-chain (recurring markets use a generic name such as <c>Recurring</c>).
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pipe-delimited question metadata (class, underlying, expiry, price thresholds, period).
     /// </summary>
     [JsonPropertyName("description")]
-    public required string Description { get; init; }
+    public required string Description
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Outcome ID that resolves Yes when no named outcome does.
@@ -38,13 +47,21 @@ public record Hip4Question
     /// Outcome IDs of the named choices grouped under this question.
     /// </summary>
     [JsonPropertyName("named_outcome_ids")]
-    public required IReadOnlyList<long> NamedOutcomeIds { get; init; }
+    public required IReadOnlyList<long> NamedOutcomeIds
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Subset of <c>named_outcome_ids</c> that have already settled.
     /// </summary>
     [JsonPropertyName("settled_named_outcomes")]
-    public required IReadOnlyList<long> SettledNamedOutcomes { get; init; }
+    public required IReadOnlyList<long> SettledNamedOutcomes
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// When this question was first observed by 0xArchive (UTC).
@@ -60,4 +77,40 @@ public record Hip4Question
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Hip4Question? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return QuestionId.ValueEquals(other.QuestionId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && FallbackOutcomeId.ValueEquals(other.FallbackOutcomeId)
+            && NamedOutcomeIds.ValueEquals(other.NamedOutcomeIds)
+            && SettledNamedOutcomes.ValueEquals(other.SettledNamedOutcomes)
+            && FirstSeenAt.ValueEquals(other.FirstSeenAt)
+            && LastUpdatedAt.ValueEquals(other.LastUpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(QuestionId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(FallbackOutcomeId);
+        hash.AddValue(NamedOutcomeIds);
+        hash.AddValue(SettledNamedOutcomes);
+        hash.AddValue(FirstSeenAt);
+        hash.AddValue(LastUpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

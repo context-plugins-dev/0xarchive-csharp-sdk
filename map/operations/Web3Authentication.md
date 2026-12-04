@@ -72,7 +72,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
   - required: `Body`
 - **Returns**: `Web3SubscribeResponse`
 - **Error**: `ApiException<Web3SubscribeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetV1Web3Subscribe402Error1([NotNullWhen(true)] out V1Web3Subscribe402Error1? value)` [402] · `TryGetWeb3ErrorResponse([NotNullWhen(true)] out Web3ErrorResponse? value)` [403] · `TryGetError([NotNullWhen(true)] out Error? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetV1Web3Subscribe402ErrorWeb3Subscribe([NotNullWhen(true)] out V1Web3Subscribe402ErrorWeb3Subscribe? value)` [402] · `TryGetWeb3ErrorResponse([NotNullWhen(true)] out Web3ErrorResponse? value)` [403] · `TryGetError([NotNullWhen(true)] out Error? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -80,7 +80,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
 | `Web3SubscribeRequest` | `src/Xarchive0/Models/Web3SubscribeRequest.cs` |
 | `Web3SubscribeResponse` | `src/Xarchive0/Models/Web3SubscribeResponse.cs` |
 | `Web3SubscribeError` | `src/Xarchive0/Errors/Web3SubscribeError.cs` |
-| `V1Web3Subscribe402Error1` | `src/Xarchive0/Models/V1Web3Subscribe402Error1.cs` |
+| `V1Web3Subscribe402ErrorWeb3Subscribe` | `src/Xarchive0/Models/V1Web3Subscribe402ErrorWeb3Subscribe.cs` |
 | `Web3ErrorResponse` | `src/Xarchive0/Models/Web3ErrorResponse.cs` |
 | `Error` | `src/Xarchive0/Models/Error.cs` |
 

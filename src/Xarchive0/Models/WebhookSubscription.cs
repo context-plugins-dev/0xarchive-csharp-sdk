@@ -26,13 +26,21 @@ public record WebhookSubscription
     /// Event type this rule subscribes to.
     /// </summary>
     [JsonPropertyName("event_type")]
-    public required string EventType { get; init; }
+    public required string EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// What a subscription matches on. Every key is checked against the event type's catalog declaration, so an unknown key, an undeclared parameter or a condition on an undeclared metric is refused rather than ignored. The stored config is the normalised form: venues and addresses lowercased, declared parameters filled in at their defaults, and operators written in their canonical spelling.
     /// </summary>
     [JsonPropertyName("filters")]
-    public required WebhookSubscriptionConfig Filters { get; init; }
+    public required WebhookSubscriptionConfig Filters
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Your own on and off switch. Resuming a paused rule never changes it.
@@ -50,7 +58,11 @@ public record WebhookSubscription
     /// <c>active</c> is serving. <c>auto_paused</c> means delivery was paused for you and nothing is being sent; it stays paused until you resume it.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status0XArchiveWebhooksSubscriptionsApi Status { get; init; }
+    public required Status0XArchiveWebhooksSubscriptionsApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Why this rule is paused and what clears it, in plain words. Present only while the rule is paused.

@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Price source used for the bounds.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ReferenceSource>))]
-public sealed record ReferenceSource : OpenStringEnum<ReferenceSource>
+public sealed class ReferenceSource : OpenStringEnum<ReferenceSource>
 {
     private ReferenceSource(string value) : base(value)
     {

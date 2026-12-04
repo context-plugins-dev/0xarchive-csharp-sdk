@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Book side.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Side0XArchiveLighterL3OrderBookApi>))]
-public sealed record Side0XArchiveLighterL3OrderBookApi : OpenStringEnum<Side0XArchiveLighterL3OrderBookApi>
+public sealed class Side0XArchiveLighterL3OrderBookApi : OpenStringEnum<Side0XArchiveLighterL3OrderBookApi>
 {
     private Side0XArchiveLighterL3OrderBookApi(string value) : base(value)
     {

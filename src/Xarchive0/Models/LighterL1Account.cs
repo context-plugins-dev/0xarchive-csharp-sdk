@@ -10,7 +10,11 @@ public record LighterL1Account
     /// Lighter account index as a string.
     /// </summary>
     [JsonPropertyName("account_index")]
-    public required string AccountIndex { get; init; }
+    public required string AccountIndex
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lighter account type as reported by Lighter.

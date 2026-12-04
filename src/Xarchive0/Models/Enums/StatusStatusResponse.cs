@@ -7,20 +7,20 @@ namespace Xarchive0.Models.Enums;
 /// <summary>
 /// Overall system status
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Status2>))]
-public sealed record Status2 : OpenStringEnum<Status2>
+[JsonConverter(typeof(StringEnumConverter<StatusStatusResponse>))]
+public sealed class StatusStatusResponse : OpenStringEnum<StatusStatusResponse>
 {
-    private Status2(string value) : base(value)
+    private StatusStatusResponse(string value) : base(value)
     {
     }
 
-    public static readonly Status2 Operational = new("operational");
+    public static readonly StatusStatusResponse Operational = new("operational");
 
-    public static readonly Status2 Degraded = new("degraded");
+    public static readonly StatusStatusResponse Degraded = new("degraded");
 
-    public static readonly Status2 Outage = new("outage");
+    public static readonly StatusStatusResponse Outage = new("outage");
 
-    public static readonly Status2 Maintenance = new("maintenance");
+    public static readonly StatusStatusResponse Maintenance = new("maintenance");
 
     public TResult Match<TResult>(Func<TResult> onOperational,
         Func<TResult> onDegraded,

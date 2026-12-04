@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 
 namespace Xarchive0.Models;
@@ -26,7 +27,11 @@ public record WebhookResumeGap
     /// The gap as a window to re-read for yourself.
     /// </summary>
     [JsonPropertyName("replay_window")]
-    public required ReplayWindow ReplayWindow { get; init; }
+    public required ReplayWindow ReplayWindow
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Cause of the pause that was cleared. Null on a bulk resume whose rules were paused for more than one reason; each rule then carries its own.
@@ -87,8 +92,56 @@ public record WebhookResumeGap
     /// What can and cannot be recovered for the window, and how.
     /// </summary>
     [JsonPropertyName("note")]
-    public required string Note { get; init; }
+    public required string Note
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WebhookResumeGap? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return PausedAt.ValueEquals(other.PausedAt)
+            && ResumedAt.ValueEquals(other.ResumedAt)
+            && ReplayWindow.ValueEquals(other.ReplayWindow)
+            && Reason.ValueEquals(other.Reason)
+            && Reasons.ValueEquals(other.Reasons)
+            && PauseMessage.ValueEquals(other.PauseMessage)
+            && SuppressedCount.ValueEquals(other.SuppressedCount)
+            && Counted.ValueEquals(other.Counted)
+            && SuppressedFirstAt.ValueEquals(other.SuppressedFirstAt)
+            && SuppressedLastAt.ValueEquals(other.SuppressedLastAt)
+            && UncountedSubscriptions.ValueEquals(other.UncountedSubscriptions)
+            && Note.ValueEquals(other.Note)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(PausedAt);
+        hash.AddValue(ResumedAt);
+        hash.AddValue(ReplayWindow);
+        hash.AddValue(Reason);
+        hash.AddValue(Reasons);
+        hash.AddValue(PauseMessage);
+        hash.AddValue(SuppressedCount);
+        hash.AddValue(Counted);
+        hash.AddValue(SuppressedFirstAt);
+        hash.AddValue(SuppressedLastAt);
+        hash.AddValue(UncountedSubscriptions);
+        hash.AddValue(Note);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

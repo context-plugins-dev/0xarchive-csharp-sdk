@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// <c>active</c> is serving. <c>auto_disabled</c> means a long run of failed deliveries switched it off; bring it back with the enable route, which also resets the failure count. <c>disabled</c> is reserved.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status0XArchiveWebhooksEndpointsApi>))]
-public sealed record Status0XArchiveWebhooksEndpointsApi : OpenStringEnum<Status0XArchiveWebhooksEndpointsApi>
+public sealed class Status0XArchiveWebhooksEndpointsApi : OpenStringEnum<Status0XArchiveWebhooksEndpointsApi>
 {
     private Status0XArchiveWebhooksEndpointsApi(string value) : base(value)
     {

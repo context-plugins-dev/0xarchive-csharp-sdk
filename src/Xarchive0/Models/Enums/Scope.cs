@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Who the event is about. <c>public</c> is market wide, <c>user</c> is your own account and platform activity, and <c>addresses</c> reports only on wallets on your watched list.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Scope>))]
-public sealed record Scope : OpenStringEnum<Scope>
+public sealed class Scope : OpenStringEnum<Scope>
 {
     private Scope(string value) : base(value)
     {

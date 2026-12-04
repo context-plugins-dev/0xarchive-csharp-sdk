@@ -32,7 +32,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get all HIP-3 positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseMarketPositionArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3AllPositionsError"/> when the server returns an error response.</exception>
@@ -64,7 +64,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get HIP-3 market positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseMarketPositionArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3MarketPositionsError"/> when the server returns an error response.</exception>
@@ -97,7 +97,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get HIP-3 market positions summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseMarketPositionsSummaryArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3MarketPositionsSummaryError"/> when the server returns an error response.</exception>
@@ -129,7 +129,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get HIP-3 wallet account summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseAccountSummaryArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3WalletAccountError"/> when the server returns an error response.</exception>
@@ -156,7 +156,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get HIP-3 wallet account history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseAccountSummaryArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3WalletAccountHistoryError"/> when the server returns an error response.</exception>
@@ -189,7 +189,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get HIP-3 wallet position changes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePositionChangeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3WalletPositionChangesError"/> when the server returns an error response.</exception>
@@ -223,7 +223,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get HIP-3 wallet positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWalletPositions"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3WalletPositionsError"/> when the server returns an error response.</exception>
@@ -256,7 +256,7 @@ public sealed class Hip3BuilderPerpsPositions
     /// Get HIP-3 wallet position history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePositionArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3WalletPositionsHistoryError"/> when the server returns an error response.</exception>

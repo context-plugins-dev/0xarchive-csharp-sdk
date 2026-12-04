@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// <c>exact</c> counted every occurrence in the window. <c>sampled</c> scaled the counts from a capped scan, and the note says by how much. <c>replayed</c> re-ran a windowed rule over history at your own parameters.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Mode>))]
-public sealed record Mode : OpenStringEnum<Mode>
+public sealed class Mode : OpenStringEnum<Mode>
 {
     private Mode(string value) : base(value)
     {

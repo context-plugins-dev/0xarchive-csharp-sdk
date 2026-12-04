@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -12,7 +13,11 @@ public record PositionLeverage
     /// Margin type: <c>cross</c>, <c>isolated</c>, or <c>unknown</c>. On Lighter this is the margin mode of the position.
     /// </summary>
     [JsonPropertyName("type")]
-    public required string Type { get; init; }
+    public required string Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Leverage multiple as a decimal string. Null when unknown (Lighter rows and as-of reconstructions).

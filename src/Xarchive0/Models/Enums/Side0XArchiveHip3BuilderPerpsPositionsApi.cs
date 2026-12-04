@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Side of this account in the trade, exactly as on the trades routes: <c>B</c> (buy) or <c>A</c> (sell).
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Side0XArchiveHip3BuilderPerpsPositionsApi>))]
-public sealed record Side0XArchiveHip3BuilderPerpsPositionsApi : OpenStringEnum<Side0XArchiveHip3BuilderPerpsPositionsApi>
+public sealed class Side0XArchiveHip3BuilderPerpsPositionsApi : OpenStringEnum<Side0XArchiveHip3BuilderPerpsPositionsApi>
 {
     private Side0XArchiveHip3BuilderPerpsPositionsApi(string value) : base(value)
     {

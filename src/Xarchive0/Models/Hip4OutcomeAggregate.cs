@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 
 namespace Xarchive0.Models;
@@ -69,7 +70,11 @@ public record Hip4OutcomeAggregate
     /// Per-side specs. Typically two elements: side 0 (Yes) and side 1 (No).
     /// </summary>
     [JsonPropertyName("side_specs")]
-    public required IReadOnlyList<Hip4SideSpec> SideSpecs { get; init; }
+    public required IReadOnlyList<Hip4SideSpec> SideSpecs
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whether the outcome has settled
@@ -100,4 +105,50 @@ public record Hip4OutcomeAggregate
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Hip4OutcomeAggregate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return OutcomeId.ValueEquals(other.OutcomeId)
+            && Name.ValueEquals(other.Name)
+            && DescriptionRaw.ValueEquals(other.DescriptionRaw)
+            && Class.ValueEquals(other.Class)
+            && Underlying.ValueEquals(other.Underlying)
+            && Expiry.ValueEquals(other.Expiry)
+            && TargetPrice.ValueEquals(other.TargetPrice)
+            && Period.ValueEquals(other.Period)
+            && SideSpecs.ValueEquals(other.SideSpecs)
+            && IsSettled.ValueEquals(other.IsSettled)
+            && Status.ValueEquals(other.Status)
+            && SourceSeenAt.ValueEquals(other.SourceSeenAt)
+            && AggregatedOi.ValueEquals(other.AggregatedOi)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(OutcomeId);
+        hash.AddValue(Name);
+        hash.AddValue(DescriptionRaw);
+        hash.AddValue(Class);
+        hash.AddValue(Underlying);
+        hash.AddValue(Expiry);
+        hash.AddValue(TargetPrice);
+        hash.AddValue(Period);
+        hash.AddValue(SideSpecs);
+        hash.AddValue(IsSettled);
+        hash.AddValue(Status);
+        hash.AddValue(SourceSeenAt);
+        hash.AddValue(AggregatedOi);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

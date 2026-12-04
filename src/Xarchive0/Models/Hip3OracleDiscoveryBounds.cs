@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
@@ -13,7 +14,11 @@ public record Hip3OracleDiscoveryBounds
     /// HIP-3 symbol.
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// External price when available, otherwise mark price.
@@ -25,7 +30,11 @@ public record Hip3OracleDiscoveryBounds
     /// Price source used for the bounds.
     /// </summary>
     [JsonPropertyName("reference_source")]
-    public required ReferenceSource ReferenceSource { get; init; }
+    public required ReferenceSource ReferenceSource
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Market max leverage used for the bound fraction.

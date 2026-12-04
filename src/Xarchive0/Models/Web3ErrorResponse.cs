@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -9,13 +10,25 @@ public record Web3ErrorResponse
     public required int Code { get; init; }
 
     [JsonPropertyName("error")]
-    public required string Error { get; init; }
+    public required string Error
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("error_code")]
-    public required string ErrorCode { get; init; }
+    public required string ErrorCode
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("request_id")]
-    public required string RequestId { get; init; }
+    public required string RequestId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

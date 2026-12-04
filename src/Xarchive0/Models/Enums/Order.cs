@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Order>))]
-public sealed record Order : OpenStringEnum<Order>
+public sealed class Order : OpenStringEnum<Order>
 {
     private Order(string value) : base(value)
     {

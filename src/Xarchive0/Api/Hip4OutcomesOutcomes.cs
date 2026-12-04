@@ -32,7 +32,7 @@ public sealed class Hip4OutcomesOutcomes
     /// Get HIP-4 outcome detail
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip4OutcomeAggregate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip4OutcomeError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class Hip4OutcomesOutcomes
     /// Get HIP-4 outcome by slug
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip4OutcomeAggregate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip4OutcomeBySlugError"/> when the server returns an error response.</exception>
@@ -86,7 +86,7 @@ public sealed class Hip4OutcomesOutcomes
     /// List HIP-4 outcomes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip4OutcomeAggregateArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListHip4OutcomesError"/> when the server returns an error response.</exception>

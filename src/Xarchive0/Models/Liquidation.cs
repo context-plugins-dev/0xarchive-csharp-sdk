@@ -13,13 +13,21 @@ public record Liquidation
     /// Trading pair symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trading pair symbol (deprecated, use symbol instead)
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Liquidation timestamp (UTC)
@@ -31,31 +39,51 @@ public record Liquidation
     /// Address of the user who was liquidated
     /// </summary>
     [JsonPropertyName("liquidated_user")]
-    public required string LiquidatedUser { get; init; }
+    public required string LiquidatedUser
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Address of the liquidator (counterparty)
     /// </summary>
     [JsonPropertyName("liquidator_user")]
-    public required string LiquidatorUser { get; init; }
+    public required string LiquidatorUser
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Price at which the liquidation was executed
     /// </summary>
     [JsonPropertyName("price")]
-    public required string Price { get; init; }
+    public required string Price
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Size of the liquidated position
     /// </summary>
     [JsonPropertyName("size")]
-    public required string Size { get; init; }
+    public required string Size
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exchange side code for the liquidation-related fill (<c>A</c>/<c>B</c>). Use <c>direction</c> for close/open interpretation, especially on HIP-3.
     /// </summary>
     [JsonPropertyName("side")]
-    public required string Side { get; init; }
+    public required string Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Mark price at time of liquidation

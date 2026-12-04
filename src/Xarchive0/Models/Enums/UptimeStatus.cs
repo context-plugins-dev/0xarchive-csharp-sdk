@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<UptimeStatus>))]
-public sealed record UptimeStatus : OpenStringEnum<UptimeStatus>
+public sealed class UptimeStatus : OpenStringEnum<UptimeStatus>
 {
     private UptimeStatus(string value) : base(value)
     {

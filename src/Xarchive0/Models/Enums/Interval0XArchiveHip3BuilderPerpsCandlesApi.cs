@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Interval0XArchiveHip3BuilderPerpsCandlesApi>))]
-public sealed record Interval0XArchiveHip3BuilderPerpsCandlesApi : OpenStringEnum<Interval0XArchiveHip3BuilderPerpsCandlesApi>
+public sealed class Interval0XArchiveHip3BuilderPerpsCandlesApi : OpenStringEnum<Interval0XArchiveHip3BuilderPerpsCandlesApi>
 {
     private Interval0XArchiveHip3BuilderPerpsCandlesApi(string value) : base(value)
     {

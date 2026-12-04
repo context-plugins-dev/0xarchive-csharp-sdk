@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
@@ -13,7 +14,11 @@ public record LighterInstrument
     /// Instrument symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Unique market identifier
@@ -25,13 +30,21 @@ public record LighterInstrument
     /// Type of market
     /// </summary>
     [JsonPropertyName("market_type")]
-    public required MarketType MarketType { get; init; }
+    public required MarketType MarketType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Market status
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status0XArchiveLighterInstrumentsApi Status { get; init; }
+    public required Status0XArchiveLighterInstrumentsApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Taker fee rate (e.g., 0.0004 = 0.04%)

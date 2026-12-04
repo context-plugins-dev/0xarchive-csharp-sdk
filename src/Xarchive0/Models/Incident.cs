@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
 
@@ -20,7 +21,7 @@ public record Incident
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status3? Status { get; init; }
+    public StatusOpen? Status { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("severity")]
@@ -85,4 +86,54 @@ public record Incident
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Incident? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Status.ValueEquals(other.Status)
+            && Severity.ValueEquals(other.Severity)
+            && Exchange.ValueEquals(other.Exchange)
+            && DataTypes.ValueEquals(other.DataTypes)
+            && SymbolsAffected.ValueEquals(other.SymbolsAffected)
+            && StartedAt.ValueEquals(other.StartedAt)
+            && ResolvedAt.ValueEquals(other.ResolvedAt)
+            && DurationMinutes.ValueEquals(other.DurationMinutes)
+            && Title.ValueEquals(other.Title)
+            && Description.ValueEquals(other.Description)
+            && RootCause.ValueEquals(other.RootCause)
+            && Resolution.ValueEquals(other.Resolution)
+            && RecordsAffected.ValueEquals(other.RecordsAffected)
+            && RecordsRecovered.ValueEquals(other.RecordsRecovered)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Status);
+        hash.AddValue(Severity);
+        hash.AddValue(Exchange);
+        hash.AddValue(DataTypes);
+        hash.AddValue(SymbolsAffected);
+        hash.AddValue(StartedAt);
+        hash.AddValue(ResolvedAt);
+        hash.AddValue(DurationMinutes);
+        hash.AddValue(Title);
+        hash.AddValue(Description);
+        hash.AddValue(RootCause);
+        hash.AddValue(Resolution);
+        hash.AddValue(RecordsAffected);
+        hash.AddValue(RecordsRecovered);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

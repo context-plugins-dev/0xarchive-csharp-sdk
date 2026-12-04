@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Row provenance: 'bucket' = canonical (finalized by the daily reconcile of the deployment's published trade history), 'ws' = preliminary real-time capture
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Source0XArchiveLighterOnRobinhoodChainTradesApi>))]
-public sealed record Source0XArchiveLighterOnRobinhoodChainTradesApi : OpenStringEnum<Source0XArchiveLighterOnRobinhoodChainTradesApi>
+public sealed class Source0XArchiveLighterOnRobinhoodChainTradesApi : OpenStringEnum<Source0XArchiveLighterOnRobinhoodChainTradesApi>
 {
     private Source0XArchiveLighterOnRobinhoodChainTradesApi(string value) : base(value)
     {

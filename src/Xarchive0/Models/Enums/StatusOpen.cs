@@ -4,22 +4,22 @@ using Xarchive0.Core.Enum;
 
 namespace Xarchive0.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<Status3>))]
-public sealed record Status3 : OpenStringEnum<Status3>
+[JsonConverter(typeof(StringEnumConverter<StatusOpen>))]
+public sealed class StatusOpen : OpenStringEnum<StatusOpen>
 {
-    private Status3(string value) : base(value)
+    private StatusOpen(string value) : base(value)
     {
     }
 
-    public static readonly Status3 Open = new("open");
+    public static readonly StatusOpen Open = new("open");
 
-    public static readonly Status3 Investigating = new("investigating");
+    public static readonly StatusOpen Investigating = new("investigating");
 
-    public static readonly Status3 Identified = new("identified");
+    public static readonly StatusOpen Identified = new("identified");
 
-    public static readonly Status3 Monitoring = new("monitoring");
+    public static readonly StatusOpen Monitoring = new("monitoring");
 
-    public static readonly Status3 Resolved = new("resolved");
+    public static readonly StatusOpen Resolved = new("resolved");
 
     public TResult Match<TResult>(Func<TResult> onOpen,
         Func<TResult> onInvestigating,

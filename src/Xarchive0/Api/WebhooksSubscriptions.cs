@@ -33,7 +33,7 @@ public sealed class WebhooksSubscriptions
     /// Create a webhook subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookSubscription"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateWebhookSubscriptionError"/> when the server returns an error response.</exception>
@@ -63,7 +63,7 @@ public sealed class WebhooksSubscriptions
     /// Delete a webhook subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookAck"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteWebhookSubscriptionError"/> when the server returns an error response.</exception>
@@ -93,7 +93,7 @@ public sealed class WebhooksSubscriptions
     /// List webhook subscriptions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookSubscriptionArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWebhookSubscriptionsError"/> when the server returns an error response.</exception>
@@ -120,7 +120,7 @@ public sealed class WebhooksSubscriptions
     /// Resume every paused subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookSubscriptionResumeAll"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ResumeAllWebhookSubscriptionsError"/> when the server returns an error response.</exception>
@@ -150,7 +150,7 @@ public sealed class WebhooksSubscriptions
     /// Resume a paused subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookSubscriptionResume"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ResumeWebhookSubscriptionError"/> when the server returns an error response.</exception>
@@ -180,7 +180,7 @@ public sealed class WebhooksSubscriptions
     /// Update a webhook subscription
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookSubscription"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateWebhookSubscriptionError"/> when the server returns an error response.</exception>

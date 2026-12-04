@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Severity>))]
-public sealed record Severity : OpenStringEnum<Severity>
+public sealed class Severity : OpenStringEnum<Severity>
 {
     private Severity(string value) : base(value)
     {

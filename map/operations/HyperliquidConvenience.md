@@ -19,7 +19,7 @@ Accessor: `client.HyperliquidConvenience` · Source: `src/Xarchive0/Api/Hyperliq
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidCvdRequest` | `src/Xarchive0/Requests/HyperliquidConvenience/GetHyperliquidCvdRequest.cs` |
-| `Interval1` | `src/Xarchive0/Models/Enums/Interval1.cs` |
+| `IntervalGetHyperliquidCvd` | `src/Xarchive0/Models/Enums/IntervalGetHyperliquidCvd.cs` |
 | `ApiResponseCvdBucketArray` | `src/Xarchive0/Models/ApiResponseCvdBucketArray.cs` |
 | `GetHyperliquidCvdError` | `src/Xarchive0/Errors/GetHyperliquidCvdError.cs` |
 | `Error` | `src/Xarchive0/Models/Error.cs` |

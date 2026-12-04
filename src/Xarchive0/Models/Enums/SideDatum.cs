@@ -7,16 +7,16 @@ namespace Xarchive0.Models.Enums;
 /// <summary>
 /// B = bid, A = ask.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Side20XArchiveHyperliquidSpotApi>))]
-public sealed record Side20XArchiveHyperliquidSpotApi : OpenStringEnum<Side20XArchiveHyperliquidSpotApi>
+[JsonConverter(typeof(StringEnumConverter<SideDatum>))]
+public sealed class SideDatum : OpenStringEnum<SideDatum>
 {
-    private Side20XArchiveHyperliquidSpotApi(string value) : base(value)
+    private SideDatum(string value) : base(value)
     {
     }
 
-    public static readonly Side20XArchiveHyperliquidSpotApi B = new("B");
+    public static readonly SideDatum B = new("B");
 
-    public static readonly Side20XArchiveHyperliquidSpotApi A = new("A");
+    public static readonly SideDatum A = new("A");
 
     public TResult Match<TResult>(Func<TResult> onB, Func<TResult> onA, Func<string, TResult> otherwise) =>
         this switch

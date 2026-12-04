@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
@@ -13,7 +14,11 @@ public record WebhookEstimateBasis
     /// <c>exact</c> counted every occurrence in the window. <c>sampled</c> scaled the counts from a capped scan, and the note says by how much. <c>replayed</c> re-ran a windowed rule over history at your own parameters.
     /// </summary>
     [JsonPropertyName("mode")]
-    public required Mode Mode { get; init; }
+    public required Mode Mode
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// What qualifies the numbers, when anything does.

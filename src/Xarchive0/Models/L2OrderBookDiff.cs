@@ -26,7 +26,11 @@ public record L2OrderBookDiff
     /// Book side: B for bid, A for ask
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side Side { get; init; }
+    public required Side Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Price level changed by this diff

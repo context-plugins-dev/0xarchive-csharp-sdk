@@ -29,7 +29,7 @@ public sealed class Hip3Liquidations
     /// Get HIP-3 liquidation levels
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationLevels"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3LiquidationLevelsError"/> when the server returns an error response.</exception>
@@ -61,7 +61,7 @@ public sealed class Hip3Liquidations
     /// Get HIP-3 liquidation levels history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationLevelsHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3LiquidationLevelsHistoryError"/> when the server returns an error response.</exception>

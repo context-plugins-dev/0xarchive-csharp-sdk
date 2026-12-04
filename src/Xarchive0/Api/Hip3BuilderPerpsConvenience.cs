@@ -32,7 +32,7 @@ public sealed class Hip3BuilderPerpsConvenience
     /// Get HIP-3 cumulative volume delta
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCvdBucketArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3CvdError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class Hip3BuilderPerpsConvenience
     /// Get HIP-3 data freshness
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinFreshness"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3FreshnessError"/> when the server returns an error response.</exception>
@@ -86,7 +86,7 @@ public sealed class Hip3BuilderPerpsConvenience
     /// Get HIP-3 price history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePriceSnapshotArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3PriceHistoryError"/> when the server returns an error response.</exception>
@@ -119,7 +119,7 @@ public sealed class Hip3BuilderPerpsConvenience
     /// Get HIP-3 market summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinSummary"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3SummaryError"/> when the server returns an error response.</exception>

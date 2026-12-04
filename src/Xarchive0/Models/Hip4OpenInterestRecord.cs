@@ -14,13 +14,21 @@ public record Hip4OpenInterestRecord
     /// <c>#</c>-prefixed per-side coin identifier
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Same value as <c>coin</c>. Provided for consistency with other venues.
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Numeric outcome identifier
@@ -32,7 +40,11 @@ public record Hip4OpenInterestRecord
     /// Side index: 0 = Yes, 1 = No
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip4OutcomesInstrumentsApi Side { get; init; }
+    public required Side0XArchiveHip4OutcomesInstrumentsApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Snapshot timestamp (UTC)
@@ -44,7 +56,11 @@ public record Hip4OpenInterestRecord
     /// Open interest in contracts (notional currency: USDH)
     /// </summary>
     [JsonPropertyName("open_interest")]
-    public required string OpenInterest { get; init; }
+    public required string OpenInterest
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Implied probability in [0,1], NOT a USD price. Same field name as perps because Hyperliquid upstream uses <c>markPx</c> for both.

@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Row provenance: 'bucket' = canonical (finalized by the daily Lighter Foundation reconcile), 'ws' = preliminary real-time capture
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Source0XArchiveLighterTradesApi>))]
-public sealed record Source0XArchiveLighterTradesApi : OpenStringEnum<Source0XArchiveLighterTradesApi>
+public sealed class Source0XArchiveLighterTradesApi : OpenStringEnum<Source0XArchiveLighterTradesApi>
 {
     private Source0XArchiveLighterTradesApi(string value) : base(value)
     {

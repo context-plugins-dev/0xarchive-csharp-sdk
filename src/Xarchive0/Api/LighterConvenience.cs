@@ -32,7 +32,7 @@ public sealed class LighterConvenience
     /// Get Lighter data freshness
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinFreshness"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLighterFreshnessError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class LighterConvenience
     /// Get Lighter price history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePriceSnapshotArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLighterPriceHistoryError"/> when the server returns an error response.</exception>
@@ -92,7 +92,7 @@ public sealed class LighterConvenience
     /// Get Lighter market summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinSummary"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLighterSummaryError"/> when the server returns an error response.</exception>

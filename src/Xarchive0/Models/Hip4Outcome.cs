@@ -20,7 +20,11 @@ public record Hip4Outcome
     /// Side index: 0 = Yes, 1 = No
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip4OutcomesInstrumentsApi Side { get; init; }
+    public required Side0XArchiveHip4OutcomesInstrumentsApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Public asset ID. Formula: <c>100_000_000 + 10*outcome_id + side</c>.
@@ -32,13 +36,21 @@ public record Hip4Outcome
     /// Coin identifier. Returned in <c>#</c>-prefixed form. REST paths accept either the bare numeric id (e.g. <c>0</c>) or the <c>#</c>-prefixed form (e.g. <c>#0</c>). Format: <c>10*outcome_id + side</c>.
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Same value as <c>coin</c>. Provided for consistency with other venues.
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Human-readable per-side market name

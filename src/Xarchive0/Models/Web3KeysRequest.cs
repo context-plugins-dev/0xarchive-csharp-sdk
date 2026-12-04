@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -9,13 +10,21 @@ public record Web3KeysRequest
     /// The SIWE message from the challenge endpoint
     /// </summary>
     [JsonPropertyName("message")]
-    public required string Message { get; init; }
+    public required string Message
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Hex-encoded signature from personal_sign (0x-prefixed)
     /// </summary>
     [JsonPropertyName("signature")]
-    public required string Signature { get; init; }
+    public required string Signature
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

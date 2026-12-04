@@ -32,7 +32,7 @@ public sealed class HyperliquidOrders
     /// Get Hyperliquid order flow
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1HyperliquidOrdersFlowResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidOrderFlowError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class HyperliquidOrders
     /// Get Hyperliquid order history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1HyperliquidOrdersHistoryResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidOrderHistoryError"/> when the server returns an error response.</exception>
@@ -101,7 +101,7 @@ public sealed class HyperliquidOrders
     /// Get Hyperliquid TP/SL orders
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1HyperliquidOrdersTpslResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidTpslError"/> when the server returns an error response.</exception>
@@ -134,7 +134,7 @@ public sealed class HyperliquidOrders
     /// Get Hyperliquid trigger levels
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTriggerLevels"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidTriggerLevelsError"/> when the server returns an error response.</exception>
@@ -165,7 +165,7 @@ public sealed class HyperliquidOrders
     /// Get Hyperliquid trigger levels history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTriggerLevelsHistory"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidTriggerLevelsHistoryError"/> when the server returns an error response.</exception>

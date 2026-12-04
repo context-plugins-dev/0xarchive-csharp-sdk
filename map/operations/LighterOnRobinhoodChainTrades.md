@@ -19,7 +19,7 @@ Accessor: `client.LighterOnRobinhoodChainTrades` · Source: `src/Xarchive0/Api/L
 | Type | Source |
 | --- | --- |
 | `GetRhLighterRecentTradesRequest` | `src/Xarchive0/Requests/LighterOnRobinhoodChainTrades/GetRhLighterRecentTradesRequest.cs` |
-| `Side10XArchiveLighterOnRobinhoodChainTradesApi` | `src/Xarchive0/Models/Enums/Side10XArchiveLighterOnRobinhoodChainTradesApi.cs` |
+| `SideBuy` | `src/Xarchive0/Models/Enums/SideBuy.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseLighterTradeArray` | `src/Xarchive0/Models/ApiResponseLighterTradeArray.cs` |
 | `GetRhLighterRecentTradesError` | `src/Xarchive0/Errors/GetRhLighterRecentTradesError.cs` |
@@ -39,7 +39,7 @@ Accessor: `client.LighterOnRobinhoodChainTrades` · Source: `src/Xarchive0/Api/L
 | --- | --- |
 | `GetRhLighterTradesRequest` | `src/Xarchive0/Requests/LighterOnRobinhoodChainTrades/GetRhLighterTradesRequest.cs` |
 | `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
-| `Side10XArchiveLighterOnRobinhoodChainTradesApi` | `src/Xarchive0/Models/Enums/Side10XArchiveLighterOnRobinhoodChainTradesApi.cs` |
+| `SideBuy` | `src/Xarchive0/Models/Enums/SideBuy.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseLighterTradeArray` | `src/Xarchive0/Models/ApiResponseLighterTradeArray.cs` |
 | `GetRhLighterTradesError` | `src/Xarchive0/Errors/GetRhLighterTradesError.cs` |

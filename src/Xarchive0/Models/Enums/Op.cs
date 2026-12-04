@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Comparison to apply. Symbol spellings such as <c>&gt;=</c> are accepted on the way in and stored in the canonical spelling shown here.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Op>))]
-public sealed record Op : OpenStringEnum<Op>
+public sealed class Op : OpenStringEnum<Op>
 {
     private Op(string value) : base(value)
     {

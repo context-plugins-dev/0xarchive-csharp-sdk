@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Type of market
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MarketType>))]
-public sealed record MarketType : OpenStringEnum<MarketType>
+public sealed class MarketType : OpenStringEnum<MarketType>
 {
     private MarketType(string value) : base(value)
     {

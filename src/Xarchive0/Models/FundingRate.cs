@@ -13,13 +13,21 @@ public record FundingRate
     /// Trading pair symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trading pair symbol (deprecated, use symbol instead)
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Funding timestamp (UTC)
@@ -31,7 +39,11 @@ public record FundingRate
     /// Funding rate as a fractional, non-annualized decimal (e.g., 0.0001 = 0.01%)
     /// </summary>
     [JsonPropertyName("funding_rate")]
-    public required string FundingRateValue { get; init; }
+    public required string FundingRateValue
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Premium component of funding rate

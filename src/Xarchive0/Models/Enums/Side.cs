@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Book side: B for bid, A for ask
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Side>))]
-public sealed record Side : OpenStringEnum<Side>
+public sealed class Side : OpenStringEnum<Side>
 {
     private Side(string value) : base(value)
     {

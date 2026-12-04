@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Present only when <c>positions</c> is empty: <c>flat</c> (activity is recorded but no position is open), <c>never_seen</c> (no recorded activity in the covered history, with <c>meta.notice</c> and <c>meta.coverage_from</c>), or <c>outside_coverage</c> (the requested instant is before coverage).
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<AccountSeen>))]
-public sealed record AccountSeen : OpenStringEnum<AccountSeen>
+public sealed class AccountSeen : OpenStringEnum<AccountSeen>
 {
     private AccountSeen(string value) : base(value)
     {

@@ -32,7 +32,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot freshness
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseSpotFreshness"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotFreshnessError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot L4 order book diffs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1HyperliquidSpotOrderbookL4DiffsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotL4DiffsError"/> when the server returns an error response.</exception>
@@ -91,7 +91,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot L4 order book history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseL4OrderBookArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotL4HistoryError"/> when the server returns an error response.</exception>
@@ -123,7 +123,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot L4 order book
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseL4OrderBook"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotL4OrderbookError"/> when the server returns an error response.</exception>
@@ -150,7 +150,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot order history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1HyperliquidSpotOrdersHistoryResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotOrderHistoryError"/> when the server returns an error response.</exception>
@@ -182,7 +182,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot order book
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseOrderBook"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotOrderbookError"/> when the server returns an error response.</exception>
@@ -209,7 +209,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot pair metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseSpotPair"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotPairError"/> when the server returns an error response.</exception>
@@ -235,7 +235,7 @@ public sealed class HyperliquidSpot
     /// <summary>
     /// List Hyperliquid Spot pairs
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseSpotPairArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotPairsError"/> when the server returns an error response.</exception>
@@ -261,7 +261,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTradeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotTradesError"/> when the server returns an error response.</exception>
@@ -293,7 +293,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot TWAP
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseSpotTwapArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotTwapError"/> when the server returns an error response.</exception>
@@ -325,7 +325,7 @@ public sealed class HyperliquidSpot
     /// Get Hyperliquid Spot user TWAP
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseSpotTwapArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidSpotUserTwapError"/> when the server returns an error response.</exception>
@@ -357,7 +357,7 @@ public sealed class HyperliquidSpot
     /// Get recent Hyperliquid spot trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTradeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSpotTradesRecentError"/> when the server returns an error response.</exception>

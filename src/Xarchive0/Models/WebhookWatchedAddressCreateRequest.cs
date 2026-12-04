@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -12,7 +13,11 @@ public record WebhookWatchedAddressCreateRequest
     /// A 0x prefixed 40 hex character wallet address. Stored lowercase.
     /// </summary>
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Your own label for the wallet. At most 64 characters.

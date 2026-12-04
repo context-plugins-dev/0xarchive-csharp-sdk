@@ -53,7 +53,7 @@ public record Datum
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("side")]
-    public Side1? Side { get; init; }
+    public SideDatum? Side { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("price")]

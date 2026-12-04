@@ -19,7 +19,11 @@ public record WebhookSubscriptionCreateRequest
     /// Event type to subscribe to, from the catalog.
     /// </summary>
     [JsonPropertyName("event_type")]
-    public required string EventType { get; init; }
+    public required string EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Rule configuration. Omit it for an empty configuration.

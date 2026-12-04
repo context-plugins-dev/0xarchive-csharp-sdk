@@ -19,7 +19,7 @@ Accessor: `client.Hip3BuilderPerpsConvenience` · Source: `src/Xarchive0/Api/Hip
 | Type | Source |
 | --- | --- |
 | `GetHip3CvdRequest` | `src/Xarchive0/Requests/Hip3BuilderPerpsConvenience/GetHip3CvdRequest.cs` |
-| `Interval1` | `src/Xarchive0/Models/Enums/Interval1.cs` |
+| `IntervalGetHip3Cvd` | `src/Xarchive0/Models/Enums/IntervalGetHip3Cvd.cs` |
 | `ApiResponseCvdBucketArray` | `src/Xarchive0/Models/ApiResponseCvdBucketArray.cs` |
 | `GetHip3CvdError` | `src/Xarchive0/Errors/GetHip3CvdError.cs` |
 | `Error` | `src/Xarchive0/Models/Error.cs` |

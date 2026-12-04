@@ -37,7 +37,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidMarketPositionsRequest` | `src/Xarchive0/Requests/HyperliquidPositions/GetHyperliquidMarketPositionsRequest.cs` |
-| `Side2` | `src/Xarchive0/Models/Enums/Side2.cs` |
+| `SideLong` | `src/Xarchive0/Models/Enums/SideLong.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseMarketPositionArray` | `src/Xarchive0/Models/ApiResponseMarketPositionArray.cs` |
 | `GetHyperliquidMarketPositionsError` | `src/Xarchive0/Errors/GetHyperliquidMarketPositionsError.cs` |

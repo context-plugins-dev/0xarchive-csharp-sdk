@@ -130,7 +130,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
 | Type | Source |
 | --- | --- |
 | `GetRhLighterMarketPositionsRequest` | `src/Xarchive0/Requests/LighterOnRobinhoodChainPositions/GetRhLighterMarketPositionsRequest.cs` |
-| `Side2` | `src/Xarchive0/Models/Enums/Side2.cs` |
+| `SideLong` | `src/Xarchive0/Models/Enums/SideLong.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseMarketPositionArray` | `src/Xarchive0/Models/ApiResponseMarketPositionArray.cs` |
 | `GetRhLighterMarketPositionsError` | `src/Xarchive0/Errors/GetRhLighterMarketPositionsError.cs` |

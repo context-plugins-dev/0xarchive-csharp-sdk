@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.AnyOf;
 
@@ -36,7 +39,11 @@ public record WebhookSubscriptionConfig
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("params")]
-    public object? Params { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Params
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// Conditions on the event's metrics, all of which must hold for a delivery. At most 16 per subscription.
@@ -54,4 +61,36 @@ public record WebhookSubscriptionConfig
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WebhookSubscriptionConfig? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Venue.ValueEquals(other.Venue)
+            && Symbols.ValueEquals(other.Symbols)
+            && Addresses.ValueEquals(other.Addresses)
+            && Params.ValueEquals(other.Params)
+            && Conditions.ValueEquals(other.Conditions)
+            && MinNotionalUsd.ValueEquals(other.MinNotionalUsd)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Venue);
+        hash.AddValue(Symbols);
+        hash.AddValue(Addresses);
+        hash.AddValue(Params);
+        hash.AddValue(Conditions);
+        hash.AddValue(MinNotionalUsd);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

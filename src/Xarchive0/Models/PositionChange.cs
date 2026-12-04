@@ -34,13 +34,21 @@ public record PositionChange
     /// Market symbol (HIP-3: <c>dex:COIN</c>).
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Alias of <c>symbol</c>.
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// HIP-3 only: dex of the market.
@@ -53,7 +61,11 @@ public record PositionChange
     /// Side of this account in the trade, exactly as on the trades routes: <c>B</c> (buy) or <c>A</c> (sell).
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip3BuilderPerpsPositionsApi Side { get; init; }
+    public required Side0XArchiveHip3BuilderPerpsPositionsApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Execution price.
@@ -89,13 +101,21 @@ public record PositionChange
     /// Effect on the position: <c>open</c>, <c>increase</c>, <c>reduce</c>, <c>close</c>, or <c>flip</c>. Lighter also reports <c>settlement</c> (the settlement counterparty side of a market settlement) and <c>unchanged</c>.
     /// </summary>
     [JsonPropertyName("event_type")]
-    public required string EventType { get; init; }
+    public required string EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Why the leg happened: <c>trade</c>, <c>liquidation</c>, <c>liquidation_counterparty</c>, <c>adl</c>, <c>settlement</c>, or <c>unknown</c>.
     /// </summary>
     [JsonPropertyName("cause")]
-    public required string Cause { get; init; }
+    public required string Cause
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Hyperliquid and HIP-3 only: direction label as reported by Hyperliquid (for example <c>Close Short</c>).
@@ -128,7 +148,11 @@ public record PositionChange
     /// Asset the fee is paid in: USDC on Hyperliquid and Lighter mainnet, USDG on Lighter on Robinhood Chain.
     /// </summary>
     [JsonPropertyName("fee_token")]
-    public required string FeeToken { get; init; }
+    public required string FeeToken
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Hyperliquid and HIP-3 only: true when this account was the taker.
@@ -187,7 +211,11 @@ public record PositionChange
     /// <c>ok</c> when <c>start_position</c> continues the previous leg exactly, <c>inferred</c> when it was bridged, <c>first_seen</c> for the first leg recorded for the account and market, <c>quarantined</c> when the chain is broken and the leg is held out of position state.
     /// </summary>
     [JsonPropertyName("continuity")]
-    public required Continuity Continuity { get; init; }
+    public required Continuity Continuity
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lighter only: alias of <c>start_position</c>.

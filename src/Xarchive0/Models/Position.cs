@@ -35,13 +35,21 @@ public record Position
     /// Market symbol (HIP-3: <c>dex:COIN</c>).
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Alias of <c>symbol</c>.
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// HIP-3 only: the dex the position belongs to.
@@ -54,13 +62,21 @@ public record Position
     /// Signed position size in base units (negative is short).
     /// </summary>
     [JsonPropertyName("size")]
-    public required string Size { get; init; }
+    public required string Size
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Position side.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side10XArchiveHip3BuilderPerpsPositionsApi Side { get; init; }
+    public required SidePosition Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Average entry price.
@@ -102,7 +118,11 @@ public record Position
     /// Leverage of a position.
     /// </summary>
     [JsonPropertyName("leverage")]
-    public required PositionLeverage Leverage { get; init; }
+    public required PositionLeverage Leverage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Maximum leverage allowed for the market. Hyperliquid snapshot rows only.
@@ -126,13 +146,21 @@ public record Position
     /// How <c>liquidation_price</c> should be read: <c>exact</c>, <c>not_published_cross</c>, <c>changed_since_snapshot</c>, or <c>unavailable</c> (always <c>unavailable</c> on Lighter and on as-of reconstructions).
     /// </summary>
     [JsonPropertyName("liquidation_price_status")]
-    public required string LiquidationPriceStatus { get; init; }
+    public required string LiquidationPriceStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Cumulative funding in USD (decimal strings). Null when not reported, including every Lighter row and as-of reconstructions.
     /// </summary>
     [JsonPropertyName("cum_funding")]
-    public required PositionCumulativeFunding CumFunding { get; init; }
+    public required PositionCumulativeFunding CumFunding
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Start of the current position lifecycle. Null when it opened before coverage.
@@ -150,7 +178,11 @@ public record Position
     /// Quality of this row. <c>complete</c>, <c>partial</c> (a mark or entry is missing, so value and PnL fields are null), or <c>degraded</c>. Lighter rows can also read <c>preliminary</c> (built from real-time trades not yet reconciled), <c>unreconciled</c> (a market with no reconciled trades), or <c>incomplete</c>. No row reads <c>complete</c> when its own data is not complete, or when its snapshot has a problem that could not be pinned to specific rows. A small number of Hyperliquid positions around three short windows in June and July 2025, where Hyperliquid's published fill data has gaps, read <c>partial</c>.
     /// </summary>
     [JsonPropertyName("quality")]
-    public required string Quality { get; init; }
+    public required string Quality
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lighter only: initial margin fraction at the last trade, as a decimal ratio.

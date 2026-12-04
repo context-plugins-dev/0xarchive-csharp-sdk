@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Type of instrument
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<InstrumentType>))]
-public sealed record InstrumentType : OpenStringEnum<InstrumentType>
+public sealed class InstrumentType : OpenStringEnum<InstrumentType>
 {
     private InstrumentType(string value) : base(value)
     {

@@ -40,13 +40,21 @@ public record BreadthSnapshot
     /// Auditable counts behind an aggregate HIP-3 breadth snapshot.
     /// </summary>
     [JsonPropertyName("counts")]
-    public required BreadthCounts Counts { get; init; }
+    public required BreadthCounts Counts
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Per-builder-namespace count breakdowns keyed by namespace.
     /// </summary>
     [JsonPropertyName("namespaces")]
-    public required BreadthNamespaceCounts Namespaces { get; init; }
+    public required BreadthNamespaceCounts Namespaces
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

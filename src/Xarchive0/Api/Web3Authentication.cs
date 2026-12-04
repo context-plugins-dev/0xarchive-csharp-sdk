@@ -32,7 +32,7 @@ public sealed class Web3Authentication
     /// Get SIWE challenge message
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Web3ChallengeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="Web3ChallengeError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class Web3Authentication
     /// List API keys for wallet
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Web3KeysResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="Web3ListKeysError"/> when the server returns an error response.</exception>
@@ -86,7 +86,7 @@ public sealed class Web3Authentication
     /// Revoke an API key
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Web3RevokeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="Web3RevokeKeyError"/> when the server returns an error response.</exception>
@@ -112,7 +112,7 @@ public sealed class Web3Authentication
     /// <summary>
     /// Wallet free signup retired
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="Web3SignupError"/> when the server returns an error response.</exception>
@@ -137,7 +137,7 @@ public sealed class Web3Authentication
     /// Start Build or Pro access via x402 USDC payment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Web3SubscribeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="Web3SubscribeError"/> when the server returns an error response.</exception>
@@ -177,7 +177,7 @@ public sealed class Web3Authentication
     /// Verify SIWE signature
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Web3AuthResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="Web3VerifyError"/> when the server returns an error response.</exception>

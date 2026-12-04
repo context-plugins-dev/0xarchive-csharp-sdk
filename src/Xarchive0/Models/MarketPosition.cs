@@ -42,13 +42,21 @@ public record MarketPosition
     /// Market symbol (HIP-3: <c>dex:COIN</c>).
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Alias of <c>symbol</c>.
     /// </summary>
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// HIP-3 only: dex of the market.
@@ -61,10 +69,18 @@ public record MarketPosition
     /// Signed position size in base units.
     /// </summary>
     [JsonPropertyName("size")]
-    public required string Size { get; init; }
+    public required string Size
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("side")]
-    public required Side2 Side { get; init; }
+    public required SideLong Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Average entry price.
@@ -94,7 +110,11 @@ public record MarketPosition
     /// <c>cross</c>, <c>isolated</c>, or <c>unknown</c> (Lighter: the margin mode).
     /// </summary>
     [JsonPropertyName("leverage_type")]
-    public required string LeverageType { get; init; }
+    public required string LeverageType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Reported liquidation price. Hyperliquid only; null on Lighter.
@@ -106,7 +126,11 @@ public record MarketPosition
     /// Quality of this row. <c>complete</c>, <c>partial</c> (a mark or entry is missing, so value and PnL fields are null), or <c>degraded</c>. Lighter rows can also read <c>preliminary</c> (built from real-time trades not yet reconciled), <c>unreconciled</c> (a market with no reconciled trades), or <c>incomplete</c>. No row reads <c>complete</c> when its own data is not complete, or when its snapshot has a problem that could not be pinned to specific rows. A small number of Hyperliquid positions around three short windows in June and July 2025, where Hyperliquid's published fill data has gaps, read <c>partial</c>.
     /// </summary>
     [JsonPropertyName("quality")]
-    public required string Quality { get; init; }
+    public required string Quality
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

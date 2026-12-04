@@ -10,13 +10,25 @@ namespace Xarchive0.Models;
 public record SpotFreshness
 {
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("coin")]
-    public required string Coin { get; init; }
+    public required string Coin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("exchange")]
-    public required string Exchange { get; init; }
+    public required string Exchange
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("measured_at")]
     public required DateTimeOffset MeasuredAt { get; init; }

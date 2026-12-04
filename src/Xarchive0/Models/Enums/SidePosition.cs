@@ -7,16 +7,16 @@ namespace Xarchive0.Models.Enums;
 /// <summary>
 /// Position side.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Side10XArchiveHip3BuilderPerpsPositionsApi>))]
-public sealed record Side10XArchiveHip3BuilderPerpsPositionsApi : OpenStringEnum<Side10XArchiveHip3BuilderPerpsPositionsApi>
+[JsonConverter(typeof(StringEnumConverter<SidePosition>))]
+public sealed class SidePosition : OpenStringEnum<SidePosition>
 {
-    private Side10XArchiveHip3BuilderPerpsPositionsApi(string value) : base(value)
+    private SidePosition(string value) : base(value)
     {
     }
 
-    public static readonly Side10XArchiveHip3BuilderPerpsPositionsApi Long = new("long");
+    public static readonly SidePosition Long = new("long");
 
-    public static readonly Side10XArchiveHip3BuilderPerpsPositionsApi Short = new("short");
+    public static readonly SidePosition Short = new("short");
 
     public TResult Match<TResult>(Func<TResult> onLong, Func<TResult> onShort, Func<string, TResult> otherwise) =>
         this switch

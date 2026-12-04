@@ -127,7 +127,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 | Type | Source |
 | --- | --- |
 | `ListIncidentsRequest` | `src/Xarchive0/Requests/DataQuality/ListIncidentsRequest.cs` |
-| `Status3` | `src/Xarchive0/Models/Enums/Status3.cs` |
+| `StatusOpen` | `src/Xarchive0/Models/Enums/StatusOpen.cs` |
 | `IncidentsResponse` | `src/Xarchive0/Models/IncidentsResponse.cs` |
 | `ListIncidentsError` | `src/Xarchive0/Errors/ListIncidentsError.cs` |
 | `Error` | `src/Xarchive0/Models/Error.cs` |

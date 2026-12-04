@@ -32,7 +32,7 @@ public sealed class WebhooksCatalogAndLimits
     /// Get webhook plan limits and usage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookLimits"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetWebhookLimitsError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class WebhooksCatalogAndLimits
     /// List webhook event types
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookEventTypeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWebhookEventTypesError"/> when the server returns an error response.</exception>

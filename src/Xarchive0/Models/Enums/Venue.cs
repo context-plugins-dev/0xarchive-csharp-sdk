@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Per-symbol routes: the venue the response describes.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Venue>))]
-public sealed record Venue : OpenStringEnum<Venue>
+public sealed class Venue : OpenStringEnum<Venue>
 {
     private Venue(string value) : base(value)
     {

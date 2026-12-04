@@ -7,24 +7,24 @@ namespace Xarchive0.Models.Enums;
 /// <summary>
 /// Value type of the metric. It decides which operators a condition on this metric may use. An <c>enum</c> metric lists its accepted values in <c>values</c>.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Type1>))]
-public sealed record Type1 : OpenStringEnum<Type1>
+[JsonConverter(typeof(StringEnumConverter<TypeWebhookEventTypeMetric>))]
+public sealed class TypeWebhookEventTypeMetric : OpenStringEnum<TypeWebhookEventTypeMetric>
 {
-    private Type1(string value) : base(value)
+    private TypeWebhookEventTypeMetric(string value) : base(value)
     {
     }
 
-    public static readonly Type1 Number = new("number");
+    public static readonly TypeWebhookEventTypeMetric Number = new("number");
 
-    public static readonly Type1 Integer = new("integer");
+    public static readonly TypeWebhookEventTypeMetric Integer = new("integer");
 
-    public static readonly Type1 String = new("string");
+    public static readonly TypeWebhookEventTypeMetric String = new("string");
 
-    public static readonly Type1 Boolean = new("boolean");
+    public static readonly TypeWebhookEventTypeMetric Boolean = new("boolean");
 
-    public static readonly Type1 Timestamp = new("timestamp");
+    public static readonly TypeWebhookEventTypeMetric Timestamp = new("timestamp");
 
-    public static readonly Type1 Enum = new("enum");
+    public static readonly TypeWebhookEventTypeMetric Enum = new("enum");
 
     public TResult Match<TResult>(Func<TResult> onNumber,
         Func<TResult> onInteger,

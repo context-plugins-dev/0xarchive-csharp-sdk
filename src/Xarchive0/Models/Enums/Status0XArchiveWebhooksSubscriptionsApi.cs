@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// <c>active</c> is serving. <c>auto_paused</c> means delivery was paused for you and nothing is being sent; it stays paused until you resume it.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status0XArchiveWebhooksSubscriptionsApi>))]
-public sealed record Status0XArchiveWebhooksSubscriptionsApi : OpenStringEnum<Status0XArchiveWebhooksSubscriptionsApi>
+public sealed class Status0XArchiveWebhooksSubscriptionsApi : OpenStringEnum<Status0XArchiveWebhooksSubscriptionsApi>
 {
     private Status0XArchiveWebhooksSubscriptionsApi(string value) : base(value)
     {

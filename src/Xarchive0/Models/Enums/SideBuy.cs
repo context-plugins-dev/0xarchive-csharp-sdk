@@ -4,16 +4,16 @@ using Xarchive0.Core.Enum;
 
 namespace Xarchive0.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<Side10XArchiveLighterOnRobinhoodChainTradesApi>))]
-public sealed record Side10XArchiveLighterOnRobinhoodChainTradesApi : OpenStringEnum<Side10XArchiveLighterOnRobinhoodChainTradesApi>
+[JsonConverter(typeof(StringEnumConverter<SideBuy>))]
+public sealed class SideBuy : OpenStringEnum<SideBuy>
 {
-    private Side10XArchiveLighterOnRobinhoodChainTradesApi(string value) : base(value)
+    private SideBuy(string value) : base(value)
     {
     }
 
-    public static readonly Side10XArchiveLighterOnRobinhoodChainTradesApi Buy = new("buy");
+    public static readonly SideBuy Buy = new("buy");
 
-    public static readonly Side10XArchiveLighterOnRobinhoodChainTradesApi Sell = new("sell");
+    public static readonly SideBuy Sell = new("sell");
 
     public TResult Match<TResult>(Func<TResult> onBuy, Func<TResult> onSell, Func<string, TResult> otherwise) =>
         this switch

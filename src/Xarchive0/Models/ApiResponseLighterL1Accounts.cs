@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -15,13 +16,21 @@ public record ApiResponseLighterL1Accounts
     /// Lighter mainnet accounts owned by one L1 address.
     /// </summary>
     [JsonPropertyName("data")]
-    public required LighterL1Accounts Data { get; init; }
+    public required LighterL1Accounts Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Response metadata of the account positions routes. Every instant is RFC 3339 UTC with milliseconds and comes from the data, never the request time.
     /// </summary>
     [JsonPropertyName("meta")]
-    public required PositionsMeta Meta { get; init; }
+    public required PositionsMeta Meta
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

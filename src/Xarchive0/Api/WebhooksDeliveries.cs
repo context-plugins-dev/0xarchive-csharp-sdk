@@ -33,7 +33,7 @@ public sealed class WebhooksDeliveries
     /// List deliveries for an endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookDeliveryArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWebhookDeliveriesError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class WebhooksDeliveries
     /// Send a past delivery again
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseWebhookRedelivery"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RedeliverWebhookDeliveryError"/> when the server returns an error response.</exception>

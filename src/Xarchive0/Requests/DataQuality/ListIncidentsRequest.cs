@@ -11,7 +11,7 @@ public sealed record ListIncidentsRequest
     /// <summary>
     /// Filter by incident status
     /// </summary>
-    public Status3? Status { get; init; }
+    public StatusOpen? Status { get; init; }
 
     /// <summary>
     /// Filter by exchange

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Models.Enums;
@@ -25,7 +26,11 @@ public record L3Order
     /// Book side.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveLighterL3OrderBookApi Side { get; init; }
+    public required Side0XArchiveLighterL3OrderBookApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lighter venue-native resting order price.

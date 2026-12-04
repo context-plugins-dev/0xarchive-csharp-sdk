@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Value type the parameter accepts.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeEnum>))]
-public sealed record TypeEnum : OpenStringEnum<TypeEnum>
+public sealed class TypeEnum : OpenStringEnum<TypeEnum>
 {
     private TypeEnum(string value) : base(value)
     {

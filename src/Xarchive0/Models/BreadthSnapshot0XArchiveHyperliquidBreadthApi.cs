@@ -40,13 +40,21 @@ public record BreadthSnapshot0XArchiveHyperliquidBreadthApi
     /// Auditable counts behind an aggregate Hyperliquid core perpetual or HIP-3 breadth snapshot.
     /// </summary>
     [JsonPropertyName("counts")]
-    public required BreadthCounts0XArchiveHyperliquidBreadthApi Counts { get; init; }
+    public required BreadthCounts0XArchiveHyperliquidBreadthApi Counts
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Per-namespace count breakdowns for the shared core and HIP-3 breadth shape. Core perpetual responses always return empty maps. HIP-3 responses use builder namespace keys where counts are nonzero, so an individual map may be empty.
     /// </summary>
     [JsonPropertyName("namespaces")]
-    public required BreadthNamespaceCounts0XArchiveHyperliquidBreadthApi Namespaces { get; init; }
+    public required BreadthNamespaceCounts0XArchiveHyperliquidBreadthApi Namespaces
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

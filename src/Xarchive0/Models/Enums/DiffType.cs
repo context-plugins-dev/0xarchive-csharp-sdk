@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// new = order joined the book, update = resting size changed, remove = filled or canceled.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DiffType>))]
-public sealed record DiffType : OpenStringEnum<DiffType>
+public sealed class DiffType : OpenStringEnum<DiffType>
 {
     private DiffType(string value) : base(value)
     {

@@ -5,7 +5,7 @@ using Xarchive0.Core.Enum;
 namespace Xarchive0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Exchange>))]
-public sealed record Exchange : OpenStringEnum<Exchange>
+public sealed class Exchange : OpenStringEnum<Exchange>
 {
     private Exchange(string value) : base(value)
     {

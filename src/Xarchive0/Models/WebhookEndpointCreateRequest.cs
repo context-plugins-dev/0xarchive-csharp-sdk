@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 using Xarchive0.Core.Validation;
@@ -16,7 +17,11 @@ public record WebhookEndpointCreateRequest
     /// </summary>
     [JsonPropertyName("url")]
     [Format(FormatKind.Uri)]
-    public required string Url { get; init; }
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Your own label for the endpoint.
@@ -30,7 +35,7 @@ public record WebhookEndpointCreateRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("format")]
-    public Format2? Format { get; init; }
+    public FormatWebhookEndpointCreateRequest? Format { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

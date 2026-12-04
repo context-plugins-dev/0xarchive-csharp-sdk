@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Xarchive0.Core.Extensions;
 using Xarchive0.Core.Models;
 
 namespace Xarchive0.Models;
@@ -12,7 +14,7 @@ public record V1HyperliquidSpotOrderbookL4DiffsResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public IReadOnlyList<Datum0XArchiveHyperliquidSpotApi>? Data { get; init; }
+    public IReadOnlyList<Datum>? Data { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("meta")]
@@ -20,4 +22,30 @@ public record V1HyperliquidSpotOrderbookL4DiffsResponse
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(V1HyperliquidSpotOrderbookL4DiffsResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Success.ValueEquals(other.Success)
+            && Data.ValueEquals(other.Data)
+            && Meta.ValueEquals(other.Meta)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Success);
+        hash.AddValue(Data);
+        hash.AddValue(Meta);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

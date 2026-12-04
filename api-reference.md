@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [Xarchive0Client](src/Xarchive0/Xarchive0Client.cs)
 
 ## DataQuality
@@ -6552,7 +6554,7 @@ catch (ApiException<GetHyperliquidLiquidationLevelsHistoryError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi&gt; GetHyperliquidLiquidations(GetHyperliquidLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiResponseLiquidationArray&gt; GetHyperliquidLiquidations(GetHyperliquidLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6579,7 +6581,7 @@ try
     {
         Symbol = "BTC",
     });
-    // TODO: Handle 'response' of type ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi
+    // TODO: Handle 'response' of type ApiResponseLiquidationArray
 }
 catch (ApiException<GetHyperliquidLiquidationsError> ex)
 {
@@ -6608,7 +6610,7 @@ catch (ApiException<GetHyperliquidLiquidationsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi](src/Xarchive0/Models/ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi.cs)</code>
+**OnSuccess**: <code>[ApiResponseLiquidationArray](src/Xarchive0/Models/ApiResponseLiquidationArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidLiquidationsError](src/Xarchive0/Errors/GetHyperliquidLiquidationsError.cs)&gt;</code>
 
@@ -6621,7 +6623,7 @@ catch (ApiException<GetHyperliquidLiquidationsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi&gt; GetHyperliquidLiquidationsByUser(GetHyperliquidLiquidationsByUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiResponseLiquidationArray&gt; GetHyperliquidLiquidationsByUser(GetHyperliquidLiquidationsByUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6646,7 +6648,7 @@ try
 {
     var response = await client.HyperliquidLiquidations.GetHyperliquidLiquidationsByUser(
         new GetHyperliquidLiquidationsByUserRequest { User = "0x84eec0068b37919cc8f13d7454073ac167374cc0" });
-    // TODO: Handle 'response' of type ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi
+    // TODO: Handle 'response' of type ApiResponseLiquidationArray
 }
 catch (ApiException<GetHyperliquidLiquidationsByUserError> ex)
 {
@@ -6675,7 +6677,7 @@ catch (ApiException<GetHyperliquidLiquidationsByUserError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi](src/Xarchive0/Models/ApiResponseLiquidationArray0XArchiveHyperliquidLiquidationsApi.cs)</code>
+**OnSuccess**: <code>[ApiResponseLiquidationArray](src/Xarchive0/Models/ApiResponseLiquidationArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidLiquidationsByUserError](src/Xarchive0/Errors/GetHyperliquidLiquidationsByUserError.cs)&gt;</code>
 
@@ -13844,9 +13846,9 @@ try
 }
 catch (ApiException<Web3SubscribeError> ex)
 {
-    if (ex.Error.TryGetV1Web3Subscribe402Error1(out var error))
+    if (ex.Error.TryGetV1Web3Subscribe402ErrorWeb3Subscribe(out var error))
     {
-        // TODO: Handle 'error' of type V1Web3Subscribe402Error1
+        // TODO: Handle 'error' of type V1Web3Subscribe402ErrorWeb3Subscribe
     }
 }
 ```

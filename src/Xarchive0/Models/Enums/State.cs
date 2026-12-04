@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// <c>pending</c> is queued or waiting to retry, <c>delivered</c> landed, <c>failed</c> is the last attempt's result, and <c>exhausted</c> means the retry window closed without success.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<State>))]
-public sealed record State : OpenStringEnum<State>
+public sealed class State : OpenStringEnum<State>
 {
     private State(string value) : base(value)
     {

@@ -4,16 +4,16 @@ using Xarchive0.Core.Enum;
 
 namespace Xarchive0.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<Side2>))]
-public sealed record Side2 : OpenStringEnum<Side2>
+[JsonConverter(typeof(StringEnumConverter<SideLong>))]
+public sealed class SideLong : OpenStringEnum<SideLong>
 {
-    private Side2(string value) : base(value)
+    private SideLong(string value) : base(value)
     {
     }
 
-    public static readonly Side2 Long = new("long");
+    public static readonly SideLong Long = new("long");
 
-    public static readonly Side2 Short = new("short");
+    public static readonly SideLong Short = new("short");
 
     public TResult Match<TResult>(Func<TResult> onLong, Func<TResult> onShort, Func<string, TResult> otherwise) =>
         this switch

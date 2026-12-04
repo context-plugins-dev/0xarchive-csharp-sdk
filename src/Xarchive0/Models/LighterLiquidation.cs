@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
 
@@ -12,7 +13,11 @@ public record LighterLiquidation
     /// Trading pair symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Liquidation timestamp in Unix epoch milliseconds
@@ -36,7 +41,11 @@ public record LighterLiquidation
     /// Upstream liquidation type
     /// </summary>
     [JsonPropertyName("liquidation_type")]
-    public required string LiquidationType { get; init; }
+    public required string LiquidationType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Execution price
@@ -60,13 +69,21 @@ public record LighterLiquidation
     /// Lighter account index on the ask side (serialized as a string)
     /// </summary>
     [JsonPropertyName("ask_account")]
-    public required string AskAccount { get; init; }
+    public required string AskAccount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lighter account index on the bid side (serialized as a string)
     /// </summary>
     [JsonPropertyName("bid_account")]
-    public required string BidAccount { get; init; }
+    public required string BidAccount
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Order ID on the ask side
@@ -180,19 +197,31 @@ public record LighterLiquidation
     /// Lighter settlement transaction hash (fixed-width hex)
     /// </summary>
     [JsonPropertyName("tx_hash")]
-    public required string TxHash { get; init; }
+    public required string TxHash
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Raw upstream payload as received from Lighter.
     /// </summary>
     [JsonPropertyName("raw_json")]
-    public required string RawJson { get; init; }
+    public required string RawJson
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Row provenance
     /// </summary>
     [JsonPropertyName("source")]
-    public required string Source { get; init; }
+    public required string Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

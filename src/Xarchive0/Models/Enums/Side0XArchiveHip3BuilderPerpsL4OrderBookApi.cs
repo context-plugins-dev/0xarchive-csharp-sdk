@@ -8,7 +8,7 @@ namespace Xarchive0.Models.Enums;
 /// Book side: B for bid or A for ask.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Side0XArchiveHip3BuilderPerpsL4OrderBookApi>))]
-public sealed record Side0XArchiveHip3BuilderPerpsL4OrderBookApi : OpenStringEnum<Side0XArchiveHip3BuilderPerpsL4OrderBookApi>
+public sealed class Side0XArchiveHip3BuilderPerpsL4OrderBookApi : OpenStringEnum<Side0XArchiveHip3BuilderPerpsL4OrderBookApi>
 {
     private Side0XArchiveHip3BuilderPerpsL4OrderBookApi(string value) : base(value)
     {
