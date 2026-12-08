@@ -2,7 +2,7 @@
 
 # HyperliquidPositions — operations
 
-Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/HyperliquidPositions.cs` · 8 operations
+Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/HyperliquidPositions.cs` · 9 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -37,7 +37,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidMarketPositionsRequest` | `src/Xarchive0/Requests/HyperliquidPositions/GetHyperliquidMarketPositionsRequest.cs` |
-| `SideLong` | `src/Xarchive0/Models/Enums/SideLong.cs` |
+| `Side0XarchiveHip3BuilderPerpsPositionsApi` | `src/Xarchive0/Models/Enums/Side0XarchiveHip3BuilderPerpsPositionsApi.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseMarketPositionArray` | `src/Xarchive0/Models/ApiResponseMarketPositionArray.cs` |
 | `GetHyperliquidMarketPositionsError` | `src/Xarchive0/Errors/GetHyperliquidMarketPositionsError.cs` |
@@ -96,6 +96,25 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseAccountSummaryArray` | `src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs` |
 | `GetHyperliquidWalletAccountHistoryError` | `src/Xarchive0/Errors/GetHyperliquidWalletAccountHistoryError.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
+
+### GetHyperliquidWalletFunding
+
+- **Auth**: `options.ApiKeyAuth`
+- **Signature**: `GetHyperliquidWalletFunding(GetHyperliquidWalletFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Address`
+- **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `limit` ← `Limit`, `cursor` ← `Cursor`
+- **Returns**: `ApiResponseFundingPaymentArray`
+- **Error**: `ApiException<GetHyperliquidWalletFundingError>` — **Case A (typed)**
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `GetHyperliquidWalletFundingRequest` | `src/Xarchive0/Requests/HyperliquidPositions/GetHyperliquidWalletFundingRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
+| `ApiResponseFundingPaymentArray` | `src/Xarchive0/Models/ApiResponseFundingPaymentArray.cs` |
+| `GetHyperliquidWalletFundingError` | `src/Xarchive0/Errors/GetHyperliquidWalletFundingError.cs` |
 | `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### GetHyperliquidWalletPositionChanges

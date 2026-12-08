@@ -13,7 +13,7 @@ using Xarchive0.Requests.HyperliquidLiquidations;
 namespace Xarchive0.Api;
 
 /// <summary>
-/// Hyperliquid liquidation events with user attribution. The observed global floor is July 27, 2025; exact starts vary by symbol.
+/// Hyperliquid liquidation events with user attribution. Served from December 22, 2025; older rows exist but are not served.
 /// </summary>
 public sealed class HyperliquidLiquidations
 {
@@ -51,7 +51,7 @@ public sealed class HyperliquidLiquidations
                 new Param("side", request.Side),
                 new Param("at", request.At),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseLiquidationLevels>(),
@@ -87,7 +87,7 @@ public sealed class HyperliquidLiquidations
                 new Param("buckets", request.Buckets),
                 new Param("side", request.Side),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseLiquidationLevelsHistory>(),
@@ -105,7 +105,7 @@ public sealed class HyperliquidLiquidations
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidLiquidationsError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Get historical liquidation events for a coin. The observed global floor is July 27, 2025; exact starts vary by symbol.
+    /// Get historical liquidation events for a coin. Served from December 22, 2025; older rows exist but are not served.
     /// </remarks>
     public Task<ApiResponseLiquidationArray> GetHyperliquidLiquidations(GetHyperliquidLiquidationsRequest request,
         RequestOptions? requestOptions = null,
@@ -119,7 +119,7 @@ public sealed class HyperliquidLiquidations
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseLiquidationArray>(),
@@ -137,7 +137,7 @@ public sealed class HyperliquidLiquidations
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidLiquidationsByUserError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Get historical liquidation events for a specific user address. Returns liquidations where the user was the liquidated party. The observed global floor is July 27, 2025; exact starts vary by symbol.
+    /// Get historical liquidation events for a specific user address. Returns liquidations where the user was the liquidated party. Served from December 22, 2025; older rows exist but are not served.
     /// </remarks>
     public Task<ApiResponseLiquidationArray> GetHyperliquidLiquidationsByUser(GetHyperliquidLiquidationsByUserRequest request,
         RequestOptions? requestOptions = null,
@@ -148,11 +148,11 @@ public sealed class HyperliquidLiquidations
             [
                 new Param("start", request.Start),
                 new Param("end", request.End),
-                new Param("symbol", request.Symbol),
+                new Param("coin", request.Coin),
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseLiquidationArray>(),

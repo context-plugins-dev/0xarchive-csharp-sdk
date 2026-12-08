@@ -7,7 +7,7 @@ using Xarchive0.Core.Models;
 namespace Xarchive0.Models.AnyOf;
 
 /// <summary>
-/// Bucket start (UTC). By default an integer, Unix milliseconds. With <c>0xArchive-Version: 2026-10-01</c> an RFC 3339 UTC string with millisecond precision, and the integer moves to <c>timestamp_ms</c>.
+/// Bucket open time (UTC). By default an integer, Unix milliseconds. With <c>0xArchive-Version: 2026-10-01</c> an RFC 3339 UTC string with millisecond precision, and the integer moves to <c>timestamp_ms</c>.
 /// </summary>
 [JsonConverter(typeof(TimestampConverter))]
 public record Timestamp

@@ -1,6 +1,7 @@
 using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
+using Xarchive0.Models.AnyOf;
 
 namespace Xarchive0.Models;
 
@@ -20,10 +21,21 @@ public record LighterLiquidation
     }
 
     /// <summary>
-    /// Liquidation timestamp in Unix epoch milliseconds
+    /// Liquidation time. By default an integer, Unix milliseconds. With <c>0xArchive-Version: 2026-10-01</c> an RFC 3339 UTC string with millisecond precision, and the integer moves to <c>timestamp_ms</c>.
     /// </summary>
     [JsonPropertyName("timestamp")]
-    public required long Timestamp { get; init; }
+    public required TimestampLighterLiquidation Timestamp
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// With <c>0xArchive-Version: 2026-10-01</c> only: <c>timestamp</c> as Unix milliseconds.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("timestamp_ms")]
+    public long? TimestampMs { get; init; }
 
     /// <summary>
     /// Intra-block transaction time in microseconds
@@ -204,7 +216,7 @@ public record LighterLiquidation
     }
 
     /// <summary>
-    /// Raw upstream payload as received from Lighter.
+    /// Raw upstream payload as received from Lighter. Empty for rows backfilled from the venue's finalized export (<c>source: "bucket"</c>, Lighter on Robinhood Chain).
     /// </summary>
     [JsonPropertyName("raw_json")]
     public required string RawJson
@@ -214,7 +226,7 @@ public record LighterLiquidation
     }
 
     /// <summary>
-    /// Row provenance
+    /// Row provenance: <c>ws</c> for live capture; <c>bucket</c> for rows backfilled from the venue's finalized export (Lighter on Robinhood Chain), which carry an empty <c>raw_json</c>.
     /// </summary>
     [JsonPropertyName("source")]
     public required string Source

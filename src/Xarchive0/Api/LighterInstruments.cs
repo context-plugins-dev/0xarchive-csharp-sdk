@@ -46,7 +46,7 @@ public sealed class LighterInstruments
             _server.Default("/v1/lighter/instruments/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseLighterInstrument>(),
@@ -58,6 +58,7 @@ public sealed class LighterInstruments
     /// <summary>
     /// List Lighter instruments
     /// </summary>
+    /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLighterInstrumentArray"/> instance.</returns>
@@ -65,13 +66,14 @@ public sealed class LighterInstruments
     /// <remarks>
     /// Get all available Lighter trading instruments with their specifications. Returns <c>LighterInstrument</c> objects which include fees, market IDs, and minimum order amounts.
     /// </remarks>
-    public Task<ApiResponseLighterInstrumentArray> ListLighterInstruments(RequestOptions? requestOptions = null,
+    public Task<ApiResponseLighterInstrumentArray> ListLighterInstruments(ListLighterInstrumentsRequest request,
+        RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/v1/lighter/instruments"),
             [],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseLighterInstrumentArray>(),

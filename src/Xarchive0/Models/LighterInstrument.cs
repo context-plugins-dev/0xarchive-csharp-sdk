@@ -40,7 +40,7 @@ public record LighterInstrument
     /// Market status
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status0XArchiveLighterInstrumentsApi Status
+    public required Status0XarchiveLighterInstrumentsApi Status
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

@@ -44,7 +44,7 @@ public record PositionsMeta
     public DateTimeOffset? SnapshotTs { get; init; }
 
     /// <summary>
-    /// How the rows were produced: <c>snapshot</c> (live or hourly snapshot), <c>reconstructed</c> (as-of state between snapshots), or <c>changes</c> (change log).
+    /// How the rows were produced: <c>snapshot</c> (live or hourly snapshot), <c>reconstructed</c> (as-of state between snapshots), or <c>changes</c> (change log), or <c>funding</c> (wallet funding payments).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("source")]

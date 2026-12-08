@@ -18,7 +18,7 @@ public record WebhookSubscriptionConfig
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("venue")]
-    public Venue0XArchiveWebhooksPreviewsApi? Venue { get; init; }
+    public Venue0XarchiveWebhooksPreviewsApi? Venue { get; init; }
 
     /// <summary>
     /// Instrument symbols to match. Omit to match every symbol.

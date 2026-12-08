@@ -37,7 +37,13 @@ public sealed class HyperliquidOrders
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1HyperliquidOrdersFlowResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidOrderFlowError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Get per-minute order flow aggregation for a symbol. Shows order placement and cancellation rates over time.
+    /// Get order flow aggregation for a symbol, in buckets of <c>interval</c> (1m by default). Shows order placement and cancellation rates over time.
+    /// <para>
+    /// <b>Buckets:</b> each bucket is labelled by its open time in UTC, and buckets open on multiples of the bucket width since the Unix epoch. A bucket with no order events is omitted. A bucket counts only the events inside <c>[start, end)</c>, so when <c>start</c> or <c>end</c> falls inside a bucket, that first or last bucket is partial; <c>start</c> and <c>end</c> on bucket opens give whole buckets.
+    /// </para>
+    /// <para>
+    /// <b>Pagination:</b> results are oldest first. When <c>meta.has_more</c> is <c>true</c>, pass the string <c>meta.next_cursor</c> unchanged as <c>cursor</c> with the same filters to get the next page. Stop when <c>meta.has_more</c> is <c>false</c>.
+    /// </para>
     /// </remarks>
     public Task<V1HyperliquidOrdersFlowResponse> GetHyperliquidOrderFlow(GetHyperliquidOrderFlowRequest request,
         RequestOptions? requestOptions = null,
@@ -50,9 +56,10 @@ public sealed class HyperliquidOrders
                 new Param("end", request.End),
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
                 new Param("granularity", request.Granularity),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<V1HyperliquidOrdersFlowResponse>(),
@@ -88,7 +95,7 @@ public sealed class HyperliquidOrders
                 new Param("triggered", request.Triggered),
                 new Param("user", request.User),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<V1HyperliquidOrdersHistoryResponse>(),
@@ -120,8 +127,9 @@ public sealed class HyperliquidOrders
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
                 new Param("user", request.User),
+                new Param("triggered", request.Triggered),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<V1HyperliquidOrdersTpslResponse>(),
@@ -139,7 +147,7 @@ public sealed class HyperliquidOrders
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTriggerLevels"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidTriggerLevelsError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Currently pending stop-loss and take-profit trigger orders grouped into price buckets near the current mid/mark price. These are voluntary trigger orders, not projected forced liquidations; for forced-liquidation levels use /liquidations/{symbol}/levels. Current-state map with an as_of freshness timestamp. Historical snapshots (15-minute cadence, retained from 2026-07-27) are at the /history variant.
+    /// Currently pending stop-loss and take-profit trigger orders grouped into price buckets near the current mid/mark price. These are voluntary trigger orders, not projected forced liquidations; for forced-liquidation levels use /liquidations/{symbol}/levels. Current-state map: <c>as_of</c> is the block time of the newest trigger-order event it reflects and <c>as_of_block</c> the last block it reflects, both <c>null</c> when unknown. Historical snapshots (15-minute cadence, retained from 2026-07-27) are at the /history variant.
     /// </remarks>
     public Task<ApiResponseTriggerLevels> GetHyperliquidTriggerLevels(GetHyperliquidTriggerLevelsRequest request,
         RequestOptions? requestOptions = null,
@@ -152,7 +160,7 @@ public sealed class HyperliquidOrders
                 new Param("buckets", request.Buckets),
                 new Param("side", request.Side),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTriggerLevels>(),
@@ -188,11 +196,75 @@ public sealed class HyperliquidOrders
                 new Param("buckets", request.Buckets),
                 new Param("side", request.Side),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTriggerLevelsHistory>(),
             GetHyperliquidTriggerLevelsHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid TWAP order events
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTwapArray"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidTwapError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// TWAP order status events: <c>activated</c>, <c>waitingForTrigger</c>, <c>finished</c>, <c>terminated</c>, <c>stopped</c>, and <c>error</c>. Each event carries the TWAP size, executed size and notional, duration, and trigger settings. This route returns the events of one Hyperliquid perpetual market. History starts June 17, 2026 18:00 UTC; a window that ends before then returns an empty page with <c>meta.coverage_from</c> and <c>meta.notice</c>. Events are ordered oldest first. Page with <c>meta.next_cursor</c> until <c>meta.has_more</c> is false. A page never ends partway through a millisecond, so it can hold fewer events than <c>limit</c>.
+    /// </remarks>
+    public Task<ApiResponseTwapArray> GetHyperliquidTwap(GetHyperliquidTwapRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/twap/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTwapArray>(),
+            GetHyperliquidTwapError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid TWAP order events by wallet
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTwapArray"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidUserTwapError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// TWAP order status events: <c>activated</c>, <c>waitingForTrigger</c>, <c>finished</c>, <c>terminated</c>, <c>stopped</c>, and <c>error</c>. Each event carries the TWAP size, executed size and notional, duration, and trigger settings. This route returns the events of one wallet on Hyperliquid perpetuals. History starts June 17, 2026 18:00 UTC. Events are ordered oldest first. Page with <c>meta.next_cursor</c> until <c>meta.has_more</c> is false. A page never ends partway through a millisecond, so it can hold fewer events than <c>limit</c>.
+    /// </remarks>
+    public Task<ApiResponseTwapArray> GetHyperliquidUserTwap(GetHyperliquidUserTwapRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/twap/user/{user}"),
+            [new TemplateParam("user", request.User)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTwapArray>(),
+            GetHyperliquidUserTwapError.Response,
             _auth.ApiKeyAuth,
             requestOptions,
             cancellationToken);

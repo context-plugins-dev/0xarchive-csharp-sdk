@@ -21,7 +21,7 @@ public sealed record GetHip3MarketPositionsRequest
     /// <summary>
     /// Only long or only short positions.
     /// </summary>
-    public SideLong? Side { get; init; }
+    public Side0XarchiveHip3BuilderPerpsPositionsApi? Side { get; init; }
 
     /// <summary>
     /// Only positions worth at least this much in USD.

@@ -17,7 +17,7 @@ public record StatusResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public StatusStatusResponse? Status { get; init; }
+    public Status? Status { get; init; }
 
     /// <summary>
     /// When this status was computed

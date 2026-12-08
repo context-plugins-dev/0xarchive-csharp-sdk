@@ -12,7 +12,7 @@ Accessor: `client.LighterOnRobinhoodChainCandles` · Source: `src/Xarchive0/Api/
 - **Signature**: `GetRhLighterCandles(GetRhLighterCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `cursor` ← `Cursor`, `limit` ← `Limit`
-- **Returns**: `ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi`
+- **Returns**: `ApiResponseCandleArray`
 - **Error**: `ApiException<GetRhLighterCandlesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -20,9 +20,9 @@ Accessor: `client.LighterOnRobinhoodChainCandles` · Source: `src/Xarchive0/Api/
 | --- | --- |
 | `GetRhLighterCandlesRequest` | `src/Xarchive0/Requests/LighterOnRobinhoodChainCandles/GetRhLighterCandlesRequest.cs` |
 | `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
-| `Interval0XArchiveHip3BuilderPerpsCandlesApi` | `src/Xarchive0/Models/Enums/Interval0XArchiveHip3BuilderPerpsCandlesApi.cs` |
+| `Interval0XarchiveHip3BuilderPerpsCandlesApi` | `src/Xarchive0/Models/Enums/Interval0XarchiveHip3BuilderPerpsCandlesApi.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
-| `ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi` | `src/Xarchive0/Models/ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi.cs` |
+| `ApiResponseCandleArray` | `src/Xarchive0/Models/ApiResponseCandleArray.cs` |
 | `GetRhLighterCandlesError` | `src/Xarchive0/Errors/GetRhLighterCandlesError.cs` |
 | `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 

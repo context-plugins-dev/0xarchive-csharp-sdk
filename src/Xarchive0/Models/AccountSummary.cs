@@ -117,7 +117,7 @@ public record AccountSummary
     public DateTimeOffset? SnapshotAsOf { get; init; }
 
     /// <summary>
-    /// <c>complete</c>, <c>partial</c> (a total is null because a position has no mark), or <c>degraded</c>.
+    /// <c>complete</c>, <c>partial</c> (a total is null, or, on Hyperliquid and HIP-3, <c>account_value</c> and the other balances are null, as they are for an account that was not in the clearinghouse snapshot at <c>snapshot_as_of</c>), or <c>degraded</c>. Leverage does not affect it.
     /// </summary>
     [JsonPropertyName("quality")]
     public required string Quality

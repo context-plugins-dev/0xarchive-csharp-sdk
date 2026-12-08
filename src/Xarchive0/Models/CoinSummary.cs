@@ -30,10 +30,10 @@ public record CoinSummary
     }
 
     /// <summary>
-    /// Summary timestamp (UTC)
+    /// Time of the market data the summary is built from (UTC): the market-context sample its prices, open interest and funding come from. When the open-interest and funding samples differ, the older of the two; HIP-4 has no funding and uses the open-interest sample. Trailing 24-hour totals do not set it. Never the request time. <c>null</c> when no market data was available.
     /// </summary>
     [JsonPropertyName("timestamp")]
-    public required DateTimeOffset Timestamp { get; init; }
+    public required DateTimeOffset? Timestamp { get; init; }
 
     /// <summary>
     /// Current mark price

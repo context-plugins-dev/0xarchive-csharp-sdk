@@ -8,7 +8,7 @@ using Xarchive0.Core.Models;
 namespace Xarchive0;
 
 /// <summary>
-/// REST API for current and historical market data from Hyperliquid and Lighter. Hyperliquid coverage includes core perpetuals, Spot, HIP-3 builder perpetuals, and HIP-4 outcome markets. Coverage and access requirements vary by route. See https://docs.0xarchive.io/ for authentication, limits, and examples.
+/// Operations tagged Data Quality across 2 of this provider's published API definitions: 0xarchive-openapi_2.json, 0xarchive-openapi.json. Each path carries the servers of the definition it was published in.
 /// </summary>
 public sealed class Xarchive0Client
 {
@@ -23,9 +23,9 @@ public sealed class Xarchive0Client
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
         var headersFactory = new HeadersFactory([
-            new HeaderParam("User-Agent", "Xarchive0Client/1.6.1 CSharp"),
+            new HeaderParam("User-Agent", "Xarchive0Client/1.16.0 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
-            new HeaderParam("X-APIMatic-Package-Version", "1.6.1"),
+            new HeaderParam("X-APIMatic-Package-Version", "1.16.0"),
             new HeaderParam("X-APIMatic-Gen-Version", "4.0.0"),
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),
@@ -51,7 +51,7 @@ public sealed class Xarchive0Client
     }
 
     /// <summary>
-    /// Data quality monitoring: system status, coverage, incidents, latency, and SLA metrics.
+    /// Data quality monitoring: system status, coverage, incidents, latency, and SLA metrics. Every data quality route requires an API key.
     /// </summary>
     public DataQuality DataQuality => field ??= new DataQuality(_rawClient, _server, _auth);
 
@@ -60,7 +60,7 @@ public sealed class Xarchive0Client
     public Hip3Orders Hip3Orders => field ??= new Hip3Orders(_rawClient, _server, _auth);
 
     /// <summary>
-    /// HIP-3 market breadth snapshots: percentage of eligible instruments trading above their current UTC-session VWAP.
+    /// HIP-3 market breadth: the percentage of eligible instruments above their current UTC-session VWAP (every plan), and above their n-day moving average (Build, Pro, Scale and Enterprise plans).
     /// </summary>
     public Hip3BuilderPerpsBreadth Hip3BuilderPerpsBreadth =>
         field ??= new Hip3BuilderPerpsBreadth(_rawClient, _server, _auth);
@@ -129,7 +129,7 @@ public sealed class Xarchive0Client
         field ??= new Hip3BuilderPerpsOrders(_rawClient, _server, _auth);
 
     /// <summary>
-    /// HIP-3 builder perpetual positions by wallet address, optionally scoped to one dex: current and as-of positions, account summaries per dex, hourly history, the position change log, and market-wide listings. Change log from October 13, 2025; hourly history from June 7, 2026 18:00 UTC (later for some dexes); live snapshots every 5 minutes.
+    /// HIP-3 builder perpetual positions by wallet address, optionally scoped to one dex: current and as-of positions, account summaries per dex, hourly history, the position change log, the funding each position paid or received, and market-wide listings. Change log from October 13, 2025; hourly history from June 7, 2026 18:00 UTC (later for some dexes); funding payments from October 13, 2025 13:00 UTC; live snapshots every 5 minutes.
     /// </summary>
     public Hip3BuilderPerpsPositions Hip3BuilderPerpsPositions =>
         field ??= new Hip3BuilderPerpsPositions(_rawClient, _server, _auth);
@@ -140,6 +140,9 @@ public sealed class Xarchive0Client
     public Hip3BuilderPerpsTrades Hip3BuilderPerpsTrades =>
         field ??= new Hip3BuilderPerpsTrades(_rawClient, _server, _auth);
 
+    /// <summary>
+    /// Wallet behavioral metrics for HIP-3 builder perps: per-wallet profiles and filtered wallet lists.
+    /// </summary>
     public Hip3BuilderPerpsWallets Hip3BuilderPerpsWallets =>
         field ??= new Hip3BuilderPerpsWallets(_rawClient, _server, _auth);
 
@@ -191,7 +194,7 @@ public sealed class Xarchive0Client
     public Hip4OutcomesTrades Hip4OutcomesTrades => field ??= new Hip4OutcomesTrades(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Hyperliquid core perpetual breadth snapshots: percentage of eligible instruments trading above their current UTC-session VWAP. Core perpetual namespace maps are always empty.
+    /// Hyperliquid core perpetual breadth: the percentage of eligible instruments above their current UTC-session VWAP (every plan; namespace maps are always empty), and above their n-day moving average (Build, Pro, Scale and Enterprise plans).
     /// </summary>
     public HyperliquidBreadth HyperliquidBreadth => field ??= new HyperliquidBreadth(_rawClient, _server, _auth);
 
@@ -230,7 +233,7 @@ public sealed class Xarchive0Client
         field ??= new HyperliquidL4OrderBook(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Hyperliquid liquidation events with user attribution. The observed global floor is July 27, 2025; exact starts vary by symbol.
+    /// Hyperliquid liquidation events with user attribution. Served from December 22, 2025; older rows exist but are not served.
     /// </summary>
     public HyperliquidLiquidations HyperliquidLiquidations =>
         field ??= new HyperliquidLiquidations(_rawClient, _server, _auth);
@@ -252,7 +255,7 @@ public sealed class Xarchive0Client
     public HyperliquidOrders HyperliquidOrders => field ??= new HyperliquidOrders(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Hyperliquid core perpetual positions by wallet address: current and as-of positions, account summaries, hourly history, the position change log, and market-wide listings. Change log from May 25, 2025 15:00 UTC; hourly history from June 7, 2026 18:00 UTC; live snapshots every 5 minutes.
+    /// Hyperliquid core perpetual positions by wallet address: current and as-of positions, account summaries, hourly history, the position change log, the funding each position paid or received, and market-wide listings. Change log from May 25, 2025 15:00 UTC; hourly history from June 7, 2026 18:00 UTC; funding payments from September 27, 2025 10:00 UTC; live snapshots every 5 minutes.
     /// </summary>
     public HyperliquidPositions HyperliquidPositions => field ??= new HyperliquidPositions(_rawClient, _server, _auth);
 
@@ -261,6 +264,9 @@ public sealed class Xarchive0Client
     /// </summary>
     public HyperliquidTrades HyperliquidTrades => field ??= new HyperliquidTrades(_rawClient, _server, _auth);
 
+    /// <summary>
+    /// Wallet behavioral metrics for Hyperliquid perpetuals: per-wallet profiles and filtered wallet lists.
+    /// </summary>
     public HyperliquidWallets HyperliquidWallets => field ??= new HyperliquidWallets(_rawClient, _server, _auth);
 
     /// <summary>
@@ -307,6 +313,9 @@ public sealed class Xarchive0Client
     /// </summary>
     public LighterL3OrderBook LighterL3OrderBook => field ??= new LighterL3OrderBook(_rawClient, _server, _auth);
 
+    /// <summary>
+    /// Lighter liquidation events and aggregated liquidation volume from the start of live capture.
+    /// </summary>
     public LighterLiquidations LighterLiquidations => field ??= new LighterLiquidations(_rawClient, _server, _auth);
 
     /// <summary>
@@ -325,7 +334,7 @@ public sealed class Xarchive0Client
     public LighterPositions LighterPositions => field ??= new LighterPositions(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Lighter historical fill data across more than 200 markets. Served history begins August 27, 2025, with exact starts varying by market.
+    /// Lighter historical fill data across more than 200 markets. Served history begins January 17, 2025, with exact starts varying by market.
     /// </summary>
     public LighterTrades LighterTrades => field ??= new LighterTrades(_rawClient, _server, _auth);
 

@@ -14,31 +14,35 @@ Accessor: `client.HyperliquidFullDepthL2OrderBook` · Source: `src/Xarchive0/Api
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseL2OrderBookDiffArray`
 - **Error**: `ApiException<GetHyperliquidFullDepthL2DiffsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidFullDepthL2DiffsRequest` | `src/Xarchive0/Requests/HyperliquidFullDepthL2OrderBook/GetHyperliquidFullDepthL2DiffsRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseL2OrderBookDiffArray` | `src/Xarchive0/Models/ApiResponseL2OrderBookDiffArray.cs` |
 | `GetHyperliquidFullDepthL2DiffsError` | `src/Xarchive0/Errors/GetHyperliquidFullDepthL2DiffsError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### GetHyperliquidFullDepthL2History
 
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetHyperliquidFullDepthL2History(GetHyperliquidFullDepthL2HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
-- **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
+- **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `depth` ← `Depth`
 - **Returns**: `ApiResponseFullDepthL2OrderBookArray`
 - **Error**: `ApiException<GetHyperliquidFullDepthL2HistoryError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidFullDepthL2HistoryRequest` | `src/Xarchive0/Requests/HyperliquidFullDepthL2OrderBook/GetHyperliquidFullDepthL2HistoryRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseFullDepthL2OrderBookArray` | `src/Xarchive0/Models/ApiResponseFullDepthL2OrderBookArray.cs` |
 | `GetHyperliquidFullDepthL2HistoryError` | `src/Xarchive0/Errors/GetHyperliquidFullDepthL2HistoryError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### GetHyperliquidFullDepthL2Orderbook
 
@@ -48,12 +52,14 @@ Accessor: `client.HyperliquidFullDepthL2OrderBook` · Source: `src/Xarchive0/Api
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseFullDepthL2OrderBook`
 - **Error**: `ApiException<GetHyperliquidFullDepthL2OrderbookError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidFullDepthL2OrderbookRequest` | `src/Xarchive0/Requests/HyperliquidFullDepthL2OrderBook/GetHyperliquidFullDepthL2OrderbookRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseFullDepthL2OrderBook` | `src/Xarchive0/Models/ApiResponseFullDepthL2OrderBook.cs` |
 | `GetHyperliquidFullDepthL2OrderbookError` | `src/Xarchive0/Errors/GetHyperliquidFullDepthL2OrderbookError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 

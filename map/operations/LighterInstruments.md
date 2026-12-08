@@ -13,26 +13,29 @@ Accessor: `client.LighterInstruments` · Source: `src/Xarchive0/Api/LighterInstr
   - required: `Symbol`
 - **Returns**: `ApiResponseLighterInstrument`
 - **Error**: `ApiException<GetLighterInstrumentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetLighterInstrumentRequest` | `src/Xarchive0/Requests/LighterInstruments/GetLighterInstrumentRequest.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseLighterInstrument` | `src/Xarchive0/Models/ApiResponseLighterInstrument.cs` |
 | `GetLighterInstrumentError` | `src/Xarchive0/Errors/GetLighterInstrumentError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### ListLighterInstruments
 
 - **Auth**: `options.ApiKeyAuth`
-- **Signature**: `ListLighterInstruments(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+- **Signature**: `ListLighterInstruments(ListLighterInstrumentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseLighterInstrumentArray`
 - **Error**: `ApiException<ListLighterInstrumentsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
+| `ListLighterInstrumentsRequest` | `src/Xarchive0/Requests/LighterInstruments/ListLighterInstrumentsRequest.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseLighterInstrumentArray` | `src/Xarchive0/Models/ApiResponseLighterInstrumentArray.cs` |
 | `ListLighterInstrumentsError` | `src/Xarchive0/Errors/ListLighterInstrumentsError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 

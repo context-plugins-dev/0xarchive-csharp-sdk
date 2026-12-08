@@ -6,7 +6,7 @@ using Xarchive0.Core.Validation.Attributes;
 namespace Xarchive0.Models;
 
 /// <summary>
-/// Aggregate percentage of eligible HIP-3 instruments trading above their current UTC-session VWAP. Per-symbol VWAPs are not served.
+/// Aggregate percentage of eligible Hyperliquid core perpetual or HIP-3 instruments trading above their current UTC-session VWAP. The same validated snapshot shape is used for both families; per-symbol VWAPs are not served.
 /// </summary>
 public record BreadthSnapshot
 {
@@ -17,13 +17,13 @@ public record BreadthSnapshot
     public required DateTimeOffset SessionDate { get; init; }
 
     /// <summary>
-    /// Timestamp when this snapshot was calculated.
+    /// UTC calculation cutoff for this validated snapshot. It identifies the cutoff used for included candle data and is not a source-freshness guarantee.
     /// </summary>
     [JsonPropertyName("calculated_at")]
     public required DateTimeOffset CalculatedAt { get; init; }
 
     /// <summary>
-    /// 100 times above divided by eligible; null when eligible is zero.
+    /// 100 times above divided by eligible; null when eligible is zero and never interpret null as 0%.
     /// </summary>
     [JsonPropertyName("value_pct")]
     public required double? ValuePct { get; init; }
@@ -37,7 +37,7 @@ public record BreadthSnapshot
     public required double CoverageRatio { get; init; }
 
     /// <summary>
-    /// Auditable counts behind an aggregate HIP-3 breadth snapshot.
+    /// Auditable counts behind an aggregate Hyperliquid core perpetual or HIP-3 breadth snapshot.
     /// </summary>
     [JsonPropertyName("counts")]
     public required BreadthCounts Counts
@@ -47,7 +47,7 @@ public record BreadthSnapshot
     }
 
     /// <summary>
-    /// Per-builder-namespace count breakdowns keyed by namespace.
+    /// Per-namespace count breakdowns for the shared core and HIP-3 breadth shape. Core perpetual responses always return empty maps. HIP-3 responses use builder namespace keys where counts are nonzero, so an individual map may be empty.
     /// </summary>
     [JsonPropertyName("namespaces")]
     public required BreadthNamespaceCounts Namespaces

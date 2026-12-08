@@ -35,7 +35,7 @@ public record WebhookEndpointCreateRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("format")]
-    public FormatWebhookEndpointCreateRequest? Format { get; init; }
+    public Format0XarchiveWebhooksEndpointsApi? Format { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

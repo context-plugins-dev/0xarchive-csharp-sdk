@@ -11,7 +11,7 @@ public record DataTypeStatus
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status? Status { get; init; }
+    public StatusVariantTklmja? Status { get; init; }
 
     /// <summary>
     /// Data completeness over last 24 hours (0-100)

@@ -12,7 +12,7 @@ public record ExchangeStatus
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status? Status { get; init; }
+    public StatusVariantTklmja? Status { get; init; }
 
     /// <summary>
     /// Timestamp of last received data

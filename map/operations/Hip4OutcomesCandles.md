@@ -14,13 +14,15 @@ Accessor: `client.Hip4OutcomesCandles` · Source: `src/Xarchive0/Api/Hip4Outcome
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseCandleArray`
 - **Error**: `ApiException<GetHip4CandlesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHip4CandlesRequest` | `src/Xarchive0/Requests/Hip4OutcomesCandles/GetHip4CandlesRequest.cs` |
-| `Interval0XArchiveHip3BuilderPerpsCandlesApi` | `src/Xarchive0/Models/Enums/Interval0XArchiveHip3BuilderPerpsCandlesApi.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `Interval0XarchiveHip3BuilderPerpsCandlesApi` | `src/Xarchive0/Models/Enums/Interval0XarchiveHip3BuilderPerpsCandlesApi.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseCandleArray` | `src/Xarchive0/Models/ApiResponseCandleArray.cs` |
 | `GetHip4CandlesError` | `src/Xarchive0/Errors/GetHip4CandlesError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 

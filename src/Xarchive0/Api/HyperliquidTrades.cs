@@ -51,10 +51,11 @@ public sealed class HyperliquidTrades
             [
                 new Param("start", request.Start),
                 new Param("end", request.End),
+                new Param("side", request.Side),
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTradeArray>(),

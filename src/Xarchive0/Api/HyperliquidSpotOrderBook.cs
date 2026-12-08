@@ -49,7 +49,7 @@ public sealed class HyperliquidSpotOrderBook
                 new Param("limit", request.Limit),
                 new Param("depth", request.Depth),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseOrderBookArray>(),

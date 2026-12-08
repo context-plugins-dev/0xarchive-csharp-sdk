@@ -12,6 +12,9 @@ using Xarchive0.Requests.LighterLiquidations;
 
 namespace Xarchive0.Api;
 
+/// <summary>
+/// Lighter liquidation events and aggregated liquidation volume from the start of live capture.
+/// </summary>
 public sealed class LighterLiquidations
 {
     private readonly RawClient _rawClient;
@@ -31,12 +34,12 @@ public sealed class LighterLiquidations
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLiquidationVolumeArray"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLighterLiquidationVolumeArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLighterLiquidationVolumeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get aggregated Lighter liquidation volume in time-bucketed intervals. Long/short classification follows Lighter liquidation trade semantics. Explicit endpoint cost is 3 credits per request.
     /// </remarks>
-    public Task<ApiResponseLiquidationVolumeArray> GetLighterLiquidationVolume(GetLighterLiquidationVolumeRequest request,
+    public Task<ApiResponseLighterLiquidationVolumeArray> GetLighterLiquidationVolume(GetLighterLiquidationVolumeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -49,10 +52,10 @@ public sealed class LighterLiquidations
                 new Param("limit", request.Limit),
                 new Param("interval", request.Interval),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseLiquidationVolumeArray>(),
+            JsonResponse.Create<ApiResponseLighterLiquidationVolumeArray>(),
             GetLighterLiquidationVolumeError.Response,
             _auth.ApiKeyAuth,
             requestOptions,
@@ -81,7 +84,7 @@ public sealed class LighterLiquidations
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseLighterLiquidationArray>(),

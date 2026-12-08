@@ -4,6 +4,9 @@ using Xarchive0.Core.Enum;
 
 namespace Xarchive0.Models.Enums;
 
+/// <summary>
+/// Overall system status
+/// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status>))]
 public sealed class Status : OpenStringEnum<Status>
 {

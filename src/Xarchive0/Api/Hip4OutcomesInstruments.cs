@@ -46,7 +46,7 @@ public sealed class Hip4OutcomesInstruments
             _server.Default("/v1/hyperliquid/hip4/instruments/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseHip4Outcome>(),
@@ -58,6 +58,7 @@ public sealed class Hip4OutcomesInstruments
     /// <summary>
     /// List HIP-4 instruments
     /// </summary>
+    /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip4OutcomeArray"/> instance.</returns>
@@ -65,13 +66,14 @@ public sealed class Hip4OutcomesInstruments
     /// <remarks>
     /// List all HIP-4 outcome-market per-side instruments (one row per <c>#N</c> coin). Each outcome has two sides: side 0 (Yes) and side 1 (No). Coins are <c>#</c>-prefixed.
     /// </remarks>
-    public Task<ApiResponseHip4OutcomeArray> ListHip4Instruments(RequestOptions? requestOptions = null,
+    public Task<ApiResponseHip4OutcomeArray> ListHip4Instruments(ListHip4InstrumentsRequest request,
+        RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/v1/hyperliquid/hip4/instruments"),
             [],
-            [],
-            [],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseHip4OutcomeArray>(),

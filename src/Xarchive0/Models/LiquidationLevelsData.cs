@@ -19,7 +19,7 @@ public record LiquidationLevelsData
     public required double MidPrice { get; init; }
 
     /// <summary>
-    /// UTC snapshot time the levels reflect. Treat snapshots older than 2 hours as stale.
+    /// UTC snapshot time the levels reflect. Treat snapshots older than 2 hours as stale. By default a UTC string in <c>YYYY-MM-DD HH:MM:SS.mmm</c> form. With <c>0xArchive-Version: 2026-10-01</c> an RFC 3339 UTC string with millisecond precision, and <c>snapshot_ts_ms</c> carries the instant as Unix milliseconds.
     /// </summary>
     [JsonPropertyName("snapshot_ts")]
     public required string SnapshotTs
@@ -27,6 +27,13 @@ public record LiquidationLevelsData
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
+
+    /// <summary>
+    /// With <c>0xArchive-Version: 2026-10-01</c> only: <c>snapshot_ts</c> as Unix milliseconds.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("snapshot_ts_ms")]
+    public long? SnapshotTsMs { get; init; }
 
     /// <summary>
     /// Hyperliquid block height the snapshot reflects.
@@ -56,7 +63,7 @@ public record LiquidationLevelsData
     /// Snapshot storage form used to answer the request. raw means query-time bins over stored fine-grained levels; histogram means proportional re-binning of a retained base histogram.
     /// </summary>
     [JsonPropertyName("source")]
-    public required Source0XArchiveHip3LiquidationsApi Source
+    public required Source0XarchiveHip3LiquidationsApi Source
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
@@ -89,6 +96,7 @@ public record LiquidationLevelsData
 
         return MidPrice.ValueEquals(other.MidPrice)
             && SnapshotTs.ValueEquals(other.SnapshotTs)
+            && SnapshotTsMs.ValueEquals(other.SnapshotTsMs)
             && BlockNumber.ValueEquals(other.BlockNumber)
             && TotalLong.ValueEquals(other.TotalLong)
             && TotalShort.ValueEquals(other.TotalShort)
@@ -105,6 +113,7 @@ public record LiquidationLevelsData
         hash.Add(EqualityContract);
         hash.AddValue(MidPrice);
         hash.AddValue(SnapshotTs);
+        hash.AddValue(SnapshotTsMs);
         hash.AddValue(BlockNumber);
         hash.AddValue(TotalLong);
         hash.AddValue(TotalShort);

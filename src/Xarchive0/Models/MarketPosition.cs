@@ -76,7 +76,7 @@ public record MarketPosition
     }
 
     [JsonPropertyName("side")]
-    public required SideLong Side
+    public required Side0XarchiveHip3BuilderPerpsPositionsApi Side
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
@@ -123,7 +123,7 @@ public record MarketPosition
     public required string? LiquidationPrice { get; init; }
 
     /// <summary>
-    /// Quality of this row. <c>complete</c>, <c>partial</c> (a mark or entry is missing, so value and PnL fields are null), or <c>degraded</c>. Lighter rows can also read <c>preliminary</c> (built from real-time trades not yet reconciled), <c>unreconciled</c> (a market with no reconciled trades), or <c>incomplete</c>. No row reads <c>complete</c> when its own data is not complete, or when its snapshot has a problem that could not be pinned to specific rows. A small number of Hyperliquid positions around three short windows in June and July 2025, where Hyperliquid's published fill data has gaps, read <c>partial</c>.
+    /// Quality of this row. <c>complete</c>, <c>partial</c> (a mark or entry is missing, so value and PnL fields are null; or, on Hyperliquid and HIP-3, the position opened after the clearinghouse snapshot the row was built from, so <c>leverage_type</c> is <c>unknown</c> and <c>liquidation_price</c> is null), or <c>degraded</c>. Lighter rows can also read <c>preliminary</c> (built from real-time trades not yet reconciled), <c>unreconciled</c> (a market with no reconciled trades), or <c>incomplete</c>. No row reads <c>complete</c> when its own data is not complete, or when its snapshot has a problem that could not be pinned to specific rows. A small number of Hyperliquid positions around three short windows in June and July 2025, where Hyperliquid's published fill data has gaps, read <c>partial</c>.
     /// </summary>
     [JsonPropertyName("quality")]
     public required string Quality

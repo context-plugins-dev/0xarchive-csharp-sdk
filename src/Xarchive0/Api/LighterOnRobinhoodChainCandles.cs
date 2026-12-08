@@ -34,7 +34,7 @@ public sealed class LighterOnRobinhoodChainCandles
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCandleArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterCandlesError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get Lighter on Robinhood Chain OHLCV candles derived from canonical trades, from June 26, 2026. Supports intervals from 1 minute to 1 week. Until candles are enabled for this deployment the route answers with an error instead of empty data.
@@ -45,7 +45,7 @@ public sealed class LighterOnRobinhoodChainCandles
     /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the value from the previous response's <c>next_cursor</c> for efficient pagination.
     /// </para>
     /// </remarks>
-    public Task<ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi> GetRhLighterCandles(GetRhLighterCandlesRequest request,
+    public Task<ApiResponseCandleArray> GetRhLighterCandles(GetRhLighterCandlesRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -61,7 +61,7 @@ public sealed class LighterOnRobinhoodChainCandles
             [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi>(),
+            JsonResponse.Create<ApiResponseCandleArray>(),
             GetRhLighterCandlesError.Response,
             _auth.ApiKeyAuth,
             requestOptions,

@@ -43,7 +43,7 @@ public record WebhookEndpoint
     /// How deliveries are rendered. <c>json</c>: the signed JSON envelope (<c>WebhookDeliveryEnvelope</c>). <c>discord</c> and <c>slack</c>: a chat message in that service's webhook format, still signed. <c>telegram</c>: a message posted to a connected Telegram chat; Telegram endpoints are created by connecting a chat, not by URL, and their deliveries carry no signature.
     /// </summary>
     [JsonPropertyName("format")]
-    public required Format0XArchiveWebhooksEndpointsApi Format
+    public required FormatTelegram Format
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
@@ -53,7 +53,7 @@ public record WebhookEndpoint
     /// <c>active</c> is serving. <c>auto_disabled</c> means a long run of failed deliveries switched it off; bring it back with the enable route, which also resets the failure count. <c>disabled</c> is reserved.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status0XArchiveWebhooksEndpointsApi Status
+    public required Status0XarchiveWebhooksEndpointsApi Status
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

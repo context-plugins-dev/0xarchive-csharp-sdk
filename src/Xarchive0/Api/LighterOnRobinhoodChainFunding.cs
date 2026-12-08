@@ -34,12 +34,12 @@ public sealed class LighterOnRobinhoodChainFunding
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingRate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCurrentRhLighterFundingError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get the latest Lighter on Robinhood Chain funding rate for a perpetual market. <c>funding_rate</c> is a fractional, non-annualized decimal, not percentage points.
     /// </remarks>
-    public Task<ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi> GetCurrentRhLighterFunding(GetCurrentRhLighterFundingRequest request,
+    public Task<ApiResponseFundingRate> GetCurrentRhLighterFunding(GetCurrentRhLighterFundingRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -49,7 +49,7 @@ public sealed class LighterOnRobinhoodChainFunding
             [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi>(),
+            JsonResponse.Create<ApiResponseFundingRate>(),
             GetCurrentRhLighterFundingError.Response,
             _auth.ApiKeyAuth,
             requestOptions,
@@ -61,12 +61,12 @@ public sealed class LighterOnRobinhoodChainFunding
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingRateArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterFundingHistoryError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get historical Lighter on Robinhood Chain funding rates for a perpetual market. <c>funding_rate</c> is a fractional, non-annualized decimal, not percentage points. Data available from August 22, 2026 18:43 UTC.
     /// </remarks>
-    public Task<ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi> GetRhLighterFundingHistory(GetRhLighterFundingHistoryRequest request,
+    public Task<ApiResponseFundingRateArray> GetRhLighterFundingHistory(GetRhLighterFundingHistoryRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -82,7 +82,7 @@ public sealed class LighterOnRobinhoodChainFunding
             [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi>(),
+            JsonResponse.Create<ApiResponseFundingRateArray>(),
             GetRhLighterFundingHistoryError.Response,
             _auth.ApiKeyAuth,
             requestOptions,

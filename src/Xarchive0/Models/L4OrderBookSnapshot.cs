@@ -22,7 +22,7 @@ public record L4OrderBookSnapshot
     }
 
     /// <summary>
-    /// Snapshot timestamp in UTC.
+    /// Time of the book (UTC). The latest book carries the block time of the last block applied to it; a book read at a requested <c>timestamp</c> carries that instant.
     /// </summary>
     [JsonPropertyName("timestamp")]
     public required DateTimeOffset Timestamp { get; init; }

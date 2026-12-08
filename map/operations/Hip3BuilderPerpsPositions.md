@@ -2,7 +2,7 @@
 
 # Hip3BuilderPerpsPositions — operations
 
-Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3BuilderPerpsPositions.cs` · 8 operations
+Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3BuilderPerpsPositions.cs` · 9 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
@@ -37,7 +37,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
 | Type | Source |
 | --- | --- |
 | `GetHip3MarketPositionsRequest` | `src/Xarchive0/Requests/Hip3BuilderPerpsPositions/GetHip3MarketPositionsRequest.cs` |
-| `SideLong` | `src/Xarchive0/Models/Enums/SideLong.cs` |
+| `Side0XarchiveHip3BuilderPerpsPositionsApi` | `src/Xarchive0/Models/Enums/Side0XarchiveHip3BuilderPerpsPositionsApi.cs` |
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseMarketPositionArray` | `src/Xarchive0/Models/ApiResponseMarketPositionArray.cs` |
 | `GetHip3MarketPositionsError` | `src/Xarchive0/Errors/GetHip3MarketPositionsError.cs` |
@@ -97,6 +97,25 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
 | `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseAccountSummaryArray` | `src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs` |
 | `GetHip3WalletAccountHistoryError` | `src/Xarchive0/Errors/GetHip3WalletAccountHistoryError.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
+
+### GetHip3WalletFunding
+
+- **Auth**: `options.ApiKeyAuth`
+- **Signature**: `GetHip3WalletFunding(GetHip3WalletFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Address`
+- **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `dex` ← `Dex`, `limit` ← `Limit`, `cursor` ← `Cursor`
+- **Returns**: `ApiResponseFundingPaymentArray`
+- **Error**: `ApiException<GetHip3WalletFundingError>` — **Case A (typed)**
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+
+| Type | Source |
+| --- | --- |
+| `GetHip3WalletFundingRequest` | `src/Xarchive0/Requests/Hip3BuilderPerpsPositions/GetHip3WalletFundingRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
+| `ApiResponseFundingPaymentArray` | `src/Xarchive0/Models/ApiResponseFundingPaymentArray.cs` |
+| `GetHip3WalletFundingError` | `src/Xarchive0/Errors/GetHip3WalletFundingError.cs` |
 | `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### GetHip3WalletPositionChanges

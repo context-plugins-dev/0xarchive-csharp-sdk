@@ -46,7 +46,7 @@ public sealed class HyperliquidFunding
             _server.Default("/v1/hyperliquid/funding/{symbol}/current"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseFundingRate>(),
@@ -64,7 +64,7 @@ public sealed class HyperliquidFunding
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingRateArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidFundingHistoryError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Get historical funding rates. Funding is settled every 8 hours on Hyperliquid. Data available from May 2023.
+    /// Get historical funding rates. Hyperliquid settles funding every hour. Data available from May 2023.
     /// </remarks>
     public Task<ApiResponseFundingRateArray> GetHyperliquidFundingHistory(GetHyperliquidFundingHistoryRequest request,
         RequestOptions? requestOptions = null,
@@ -79,7 +79,7 @@ public sealed class HyperliquidFunding
                 new Param("limit", request.Limit),
                 new Param("interval", request.Interval),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseFundingRateArray>(),

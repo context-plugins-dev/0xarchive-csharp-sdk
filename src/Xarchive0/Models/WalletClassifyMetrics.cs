@@ -51,6 +51,9 @@ public record WalletClassifyMetrics
     [JsonPropertyName("uses_builder")]
     public bool? UsesBuilder { get; init; }
 
+    /// <summary>
+    /// Builder address this wallet routed the most orders through. Omitted when the wallet used no builder.
+    /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("top_builder")]
     public string? TopBuilder { get; init; }

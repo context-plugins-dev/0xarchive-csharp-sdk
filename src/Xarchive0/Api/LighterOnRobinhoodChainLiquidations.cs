@@ -67,12 +67,12 @@ public sealed class LighterOnRobinhoodChainLiquidations
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseLighterLiquidationArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterLiquidationsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get Lighter on Robinhood Chain liquidation events in a bounded time range using cursor pagination. Served from June 26, 2026 20:10:26 UTC. Rows from before live capture began on August 22, 2026 carry <c>source: "bucket"</c> and an empty <c>raw_json</c>, and live-captured rows carry <c>source: "ws"</c> and the venue's raw JSON. The earlier rows were backfilled from the venue's finalized export. Explicit endpoint cost is 3 credits per request.
     /// </remarks>
-    public Task<ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi> GetRhLighterLiquidations(GetRhLighterLiquidationsRequest request,
+    public Task<ApiResponseLighterLiquidationArray> GetRhLighterLiquidations(GetRhLighterLiquidationsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -87,7 +87,7 @@ public sealed class LighterOnRobinhoodChainLiquidations
             [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi>(),
+            JsonResponse.Create<ApiResponseLighterLiquidationArray>(),
             GetRhLighterLiquidationsError.Response,
             _auth.ApiKeyAuth,
             requestOptions,

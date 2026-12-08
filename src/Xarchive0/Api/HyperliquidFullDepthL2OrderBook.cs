@@ -51,7 +51,7 @@ public sealed class HyperliquidFullDepthL2OrderBook
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseL2OrderBookDiffArray>(),
@@ -69,7 +69,7 @@ public sealed class HyperliquidFullDepthL2OrderBook
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFullDepthL2OrderBookArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidFullDepthL2HistoryError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Get paginated full-depth L2 checkpoint snapshots derived from L4 data for Hyperliquid from March 10, 2026 onward. The route returns full checkpoint depth; it does not currently accept a per-request depth override.
+    /// Get paginated full-depth L2 checkpoint snapshots derived from L4 data for Hyperliquid from April 1, 2026 01:09 UTC onward. The route returns full checkpoint depth; it does not currently accept a per-request depth override.
     /// </remarks>
     public Task<ApiResponseFullDepthL2OrderBookArray> GetHyperliquidFullDepthL2History(GetHyperliquidFullDepthL2HistoryRequest request,
         RequestOptions? requestOptions = null,
@@ -82,8 +82,9 @@ public sealed class HyperliquidFullDepthL2OrderBook
                 new Param("end", request.End),
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
+                new Param("depth", request.Depth),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseFullDepthL2OrderBookArray>(),
@@ -101,7 +102,7 @@ public sealed class HyperliquidFullDepthL2OrderBook
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFullDepthL2OrderBook"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidFullDepthL2OrderbookError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Get a full-depth aggregated L2 order book snapshot derived from L4 data for Hyperliquid. Use this route when you need full-depth aggregated L2 from March 10, 2026 onward. The native /orderbook route remains capped at 20 venue-native levels.
+    /// Get a full-depth aggregated L2 order book snapshot derived from L4 data for Hyperliquid. Use this route when you need full-depth aggregated L2 from April 1, 2026 01:09 UTC onward. The native /orderbook route remains capped at 20 venue-native levels.
     /// </remarks>
     public Task<ApiResponseFullDepthL2OrderBook> GetHyperliquidFullDepthL2Orderbook(GetHyperliquidFullDepthL2OrderbookRequest request,
         RequestOptions? requestOptions = null,
@@ -110,7 +111,7 @@ public sealed class HyperliquidFullDepthL2OrderBook
             _server.Default("/v1/hyperliquid/orderbook/{symbol}/l2"),
             [new TemplateParam("symbol", request.Symbol)],
             [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseFullDepthL2OrderBook>(),

@@ -6,6 +6,9 @@ using Xarchive0.Core.Models;
 
 namespace Xarchive0.Models;
 
+/// <summary>
+/// 0xArchive full-depth aggregated L2 order book snapshot derived from L4 data
+/// </summary>
 public record FullDepthL2OrderBook
 {
     /// <summary>
@@ -29,10 +32,10 @@ public record FullDepthL2OrderBook
     }
 
     /// <summary>
-    /// Snapshot timestamp (UTC)
+    /// Time of the book (UTC, RFC 3339): the block time of the last block applied to it. The latest book, read without <c>timestamp</c>, is <c>null</c> while that block time is not known. Checkpoints read with <c>timestamp</c> or from <c>/l2/history</c> that were stored before the 2026-11-14 release can carry the time they were written instead.
     /// </summary>
     [JsonPropertyName("timestamp")]
-    public required DateTimeOffset Timestamp { get; init; }
+    public required DateTimeOffset? Timestamp { get; init; }
 
     /// <summary>
     /// Bid price levels (best bid first)

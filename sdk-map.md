@@ -9,7 +9,7 @@
 | SDK display name | 0xarchive |
 | Root namespace | `Xarchive0` |
 | Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
-| API spec version | `1.6.1` |
+| API spec version | `1.16.0` |
 | Generator | APIMatic |
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
@@ -23,7 +23,13 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ```csharp
 var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
-var options = new Xarchive0ClientOptions { ApiKeyAuth = "YOUR_API_KEY", Environment = ServerEnvironment.Production };
+var options = new Xarchive0ClientOptions
+{
+    ApiKeyAuth = "YOUR_API_KEY",
+    BearerAuth = "YOUR_BEARER_TOKEN",
+    BrowserSessionCookieAuth = "YOUR_API_KEY",
+    Environment = ServerEnvironment.Production,
+};
 var client = new Xarchive0Client(httpClient, options);
 ```
 
@@ -33,6 +39,8 @@ DI alternative (`services.AddXarchive0Client`):
 services.AddXarchive0Client(options =>
 {
     options.ApiKeyAuth = "YOUR_API_KEY";
+    options.BearerAuth = "YOUR_BEARER_TOKEN";
+    options.BrowserSessionCookieAuth = "YOUR_API_KEY";
     options.Environment = ServerEnvironment.Production;
     // TODO: configure more client options here
 });
@@ -54,6 +62,10 @@ All `Xarchive0ClientOptions` properties (source: `src/Xarchive0/Xarchive0ClientO
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 | `ApiKeyAuth` | `string?` |
 | `ApiKeyAuthProvider` | `CredentialProvider<string>?` |
+| `BearerAuth` | `string?` |
+| `BearerAuthProvider` | `CredentialProvider<string>?` |
+| `BrowserSessionCookieAuth` | `string?` |
+| `BrowserSessionCookieAuthProvider` | `CredentialProvider<string>?` |
 
 `ServerEnvironment` (source: `src/Xarchive0/Servers/ServerEnvironment.cs`, namespace `Xarchive0.Servers`)
 
@@ -85,7 +97,7 @@ Core error types (`src/Xarchive0/Core/ErrorResponse/`) — public members with t
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — abstract base of the 220 typed error classes in `src/Xarchive0/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/Xarchive0/Core/ErrorResponse/ApiError.cs` |
+| `ApiError` — abstract base of the 238 typed error classes in `src/Xarchive0/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/Xarchive0/Core/ErrorResponse/ApiError.cs` |
 | `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/Xarchive0/Core/ErrorResponse/RawError.cs` |
 
 Every accessor over a reference-type payload, on a typed error and on a `OneOf`/`AnyOf` union alike, is `[NotNullWhen(true)] out T?`: read the value inside the `if`, where the compiler has narrowed it; a value-type payload (`long`, `JsonElement`) stays a bare `out`.
@@ -95,12 +107,15 @@ Typed-error payload shapes (the `out` types in each operation page's error-acces
 ```csharp
 try
 {
-    var response = await client.DataQuality.GetDataQualityCoverage();
+    var response = await client.DataQuality.GetDataQualityCoverage(new GetDataQualityCoverageRequest
+    {
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
 }
 catch (ApiException<GetDataQualityCoverageError> ex)
 {
     // Case A — typed error
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetErrorResponseModel(out var error))
     {
         // Handle 401
     }
@@ -116,11 +131,11 @@ catch (ApiException<RawError> ex)
 }
 ```
 
-**No-throw (`…Result`) variants: absent across this SDK** — every operation is throw-only. Of **221 operations**, **220 are Case A (typed)** and **1 is Case B (raw)**.
+**No-throw (`…Result`) variants: absent across this SDK** — every operation is throw-only. Of **239 operations**, **238 are Case A (typed)** and **1 is Case B (raw)**.
 
 ---
 
-## Operations — by controller (72 groups, 221 operations)
+## Operations — by controller (72 groups, 239 operations)
 
 Each links to a sub-page with one row per operation: signature, the request record's required members, query-param wire names (with the serialization style where the spec declares one), return type, error Case A/B, and Case A's typed accessors with their statuses. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a body, return, or error payload to its source is a lookup, never a search. `RawError` is excluded there (its members and path are above); an operation with no table names nothing but primitives and `RawError`.
 
@@ -140,10 +155,10 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Controller (`client.X`) | Ops | Page |
 | --- | --- | --- |
-| `DataQuality` | 8 | [map/operations/DataQuality.md](map/operations/DataQuality.md) |
+| `DataQuality` | 9 | [map/operations/DataQuality.md](map/operations/DataQuality.md) |
 | `Hip3Liquidations` | 2 | [map/operations/Hip3Liquidations.md](map/operations/Hip3Liquidations.md) |
 | `Hip3Orders` | 2 | [map/operations/Hip3Orders.md](map/operations/Hip3Orders.md) |
-| `Hip3BuilderPerpsBreadth` | 2 | [map/operations/Hip3BuilderPerpsBreadth.md](map/operations/Hip3BuilderPerpsBreadth.md) |
+| `Hip3BuilderPerpsBreadth` | 4 | [map/operations/Hip3BuilderPerpsBreadth.md](map/operations/Hip3BuilderPerpsBreadth.md) |
 | `Hip3BuilderPerpsCandles` | 1 | [map/operations/Hip3BuilderPerpsCandles.md](map/operations/Hip3BuilderPerpsCandles.md) |
 | `Hip3BuilderPerpsConvenience` | 4 | [map/operations/Hip3BuilderPerpsConvenience.md](map/operations/Hip3BuilderPerpsConvenience.md) |
 | `Hip3BuilderPerpsFullDepthL2OrderBook` | 3 | [map/operations/Hip3BuilderPerpsFullDepthL2OrderBook.md](map/operations/Hip3BuilderPerpsFullDepthL2OrderBook.md) |
@@ -154,20 +169,20 @@ Each links to a sub-page with one row per operation: signature, the request reco
 | `Hip3BuilderPerpsOpenInterest` | 2 | [map/operations/Hip3BuilderPerpsOpenInterest.md](map/operations/Hip3BuilderPerpsOpenInterest.md) |
 | `Hip3BuilderPerpsOracle` | 2 | [map/operations/Hip3BuilderPerpsOracle.md](map/operations/Hip3BuilderPerpsOracle.md) |
 | `Hip3BuilderPerpsOrderBook` | 2 | [map/operations/Hip3BuilderPerpsOrderBook.md](map/operations/Hip3BuilderPerpsOrderBook.md) |
-| `Hip3BuilderPerpsOrders` | 3 | [map/operations/Hip3BuilderPerpsOrders.md](map/operations/Hip3BuilderPerpsOrders.md) |
-| `Hip3BuilderPerpsPositions` | 8 | [map/operations/Hip3BuilderPerpsPositions.md](map/operations/Hip3BuilderPerpsPositions.md) |
+| `Hip3BuilderPerpsOrders` | 5 | [map/operations/Hip3BuilderPerpsOrders.md](map/operations/Hip3BuilderPerpsOrders.md) |
+| `Hip3BuilderPerpsPositions` | 9 | [map/operations/Hip3BuilderPerpsPositions.md](map/operations/Hip3BuilderPerpsPositions.md) |
 | `Hip3BuilderPerpsTrades` | 2 | [map/operations/Hip3BuilderPerpsTrades.md](map/operations/Hip3BuilderPerpsTrades.md) |
-| `Hip3BuilderPerpsWallets` | 1 | [map/operations/Hip3BuilderPerpsWallets.md](map/operations/Hip3BuilderPerpsWallets.md) |
+| `Hip3BuilderPerpsWallets` | 2 | [map/operations/Hip3BuilderPerpsWallets.md](map/operations/Hip3BuilderPerpsWallets.md) |
 | `Hip4OutcomesCandles` | 1 | [map/operations/Hip4OutcomesCandles.md](map/operations/Hip4OutcomesCandles.md) |
 | `Hip4OutcomesConvenience` | 3 | [map/operations/Hip4OutcomesConvenience.md](map/operations/Hip4OutcomesConvenience.md) |
 | `Hip4OutcomesInstruments` | 2 | [map/operations/Hip4OutcomesInstruments.md](map/operations/Hip4OutcomesInstruments.md) |
 | `Hip4OutcomesOpenInterest` | 2 | [map/operations/Hip4OutcomesOpenInterest.md](map/operations/Hip4OutcomesOpenInterest.md) |
 | `Hip4OutcomesOrderBook` | 5 | [map/operations/Hip4OutcomesOrderBook.md](map/operations/Hip4OutcomesOrderBook.md) |
-| `Hip4OutcomesOrders` | 3 | [map/operations/Hip4OutcomesOrders.md](map/operations/Hip4OutcomesOrders.md) |
+| `Hip4OutcomesOrders` | 5 | [map/operations/Hip4OutcomesOrders.md](map/operations/Hip4OutcomesOrders.md) |
 | `Hip4OutcomesOutcomes` | 3 | [map/operations/Hip4OutcomesOutcomes.md](map/operations/Hip4OutcomesOutcomes.md) |
 | `Hip4OutcomesQuestions` | 2 | [map/operations/Hip4OutcomesQuestions.md](map/operations/Hip4OutcomesQuestions.md) |
 | `Hip4OutcomesTrades` | 2 | [map/operations/Hip4OutcomesTrades.md](map/operations/Hip4OutcomesTrades.md) |
-| `HyperliquidBreadth` | 2 | [map/operations/HyperliquidBreadth.md](map/operations/HyperliquidBreadth.md) |
+| `HyperliquidBreadth` | 4 | [map/operations/HyperliquidBreadth.md](map/operations/HyperliquidBreadth.md) |
 | `HyperliquidCandles` | 1 | [map/operations/HyperliquidCandles.md](map/operations/HyperliquidCandles.md) |
 | `HyperliquidConvenience` | 5 | [map/operations/HyperliquidConvenience.md](map/operations/HyperliquidConvenience.md) |
 | `HyperliquidFullDepthL2OrderBook` | 3 | [map/operations/HyperliquidFullDepthL2OrderBook.md](map/operations/HyperliquidFullDepthL2OrderBook.md) |
@@ -177,10 +192,10 @@ Each links to a sub-page with one row per operation: signature, the request reco
 | `HyperliquidLiquidations` | 4 | [map/operations/HyperliquidLiquidations.md](map/operations/HyperliquidLiquidations.md) |
 | `HyperliquidOpenInterest` | 2 | [map/operations/HyperliquidOpenInterest.md](map/operations/HyperliquidOpenInterest.md) |
 | `HyperliquidOrderBook` | 2 | [map/operations/HyperliquidOrderBook.md](map/operations/HyperliquidOrderBook.md) |
-| `HyperliquidOrders` | 5 | [map/operations/HyperliquidOrders.md](map/operations/HyperliquidOrders.md) |
-| `HyperliquidPositions` | 8 | [map/operations/HyperliquidPositions.md](map/operations/HyperliquidPositions.md) |
+| `HyperliquidOrders` | 7 | [map/operations/HyperliquidOrders.md](map/operations/HyperliquidOrders.md) |
+| `HyperliquidPositions` | 9 | [map/operations/HyperliquidPositions.md](map/operations/HyperliquidPositions.md) |
 | `HyperliquidTrades` | 1 | [map/operations/HyperliquidTrades.md](map/operations/HyperliquidTrades.md) |
-| `HyperliquidWallets` | 1 | [map/operations/HyperliquidWallets.md](map/operations/HyperliquidWallets.md) |
+| `HyperliquidWallets` | 2 | [map/operations/HyperliquidWallets.md](map/operations/HyperliquidWallets.md) |
 | `HyperliquidSpot` | 12 | [map/operations/HyperliquidSpot.md](map/operations/HyperliquidSpot.md) |
 | `HyperliquidSpotCandles` | 1 | [map/operations/HyperliquidSpotCandles.md](map/operations/HyperliquidSpotCandles.md) |
 | `HyperliquidSpotOrderBook` | 1 | [map/operations/HyperliquidSpotOrderBook.md](map/operations/HyperliquidSpotOrderBook.md) |
@@ -204,7 +219,7 @@ Each links to a sub-page with one row per operation: signature, the request reco
 | `LighterOnRobinhoodChainOrderBook` | 2 | [map/operations/LighterOnRobinhoodChainOrderBook.md](map/operations/LighterOnRobinhoodChainOrderBook.md) |
 | `LighterOnRobinhoodChainPositions` | 8 | [map/operations/LighterOnRobinhoodChainPositions.md](map/operations/LighterOnRobinhoodChainPositions.md) |
 | `LighterOnRobinhoodChainTrades` | 2 | [map/operations/LighterOnRobinhoodChainTrades.md](map/operations/LighterOnRobinhoodChainTrades.md) |
-| `SystemApi` | 4 | [map/operations/SystemApi.md](map/operations/SystemApi.md) |
+| `SystemApi` | 7 | [map/operations/SystemApi.md](map/operations/SystemApi.md) |
 | `Web3Authentication` | 6 | [map/operations/Web3Authentication.md](map/operations/Web3Authentication.md) |
 | `WebhooksCatalogAndLimits` | 2 | [map/operations/WebhooksCatalogAndLimits.md](map/operations/WebhooksCatalogAndLimits.md) |
 | `WebhooksDeliveries` | 2 | [map/operations/WebhooksDeliveries.md](map/operations/WebhooksDeliveries.md) |
@@ -221,11 +236,12 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 262 | `src/Xarchive0/Models/` |
-| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 7 | `src/Xarchive0/Models/AnyOf/` |
-| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 59 | `src/Xarchive0/Models/Enums/` |
-| Typed error classes (`: ApiError`, one per Case A operation) | 220 | `src/Xarchive0/Errors/` |
-| Request records (one per operation that takes input; never serialized) | 206 | `src/Xarchive0/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
+| Records (plain `record` data models) | 272 | `src/Xarchive0/Models/` |
+| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 15 | `src/Xarchive0/Models/AnyOf/` |
+| Compositions (`AllOf`) — constituent types as `required` properties | 1 | `src/Xarchive0/Models/AllOf/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 66 | `src/Xarchive0/Models/Enums/` |
+| Typed error classes (`: ApiError`, one per Case A operation) | 238 | `src/Xarchive0/Errors/` |
+| Request records (one per operation that takes input; never serialized) | 238 | `src/Xarchive0/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
 Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read one variant via `TryGet…(out …)` or branch over all of them with the generated `Match`, which takes one `on{Variant}` handler per variant in declaration order and then `otherwise`, which receives the raw `JsonElement` of a value the SDK could not place: unions are open on read, so an unrecognised discriminator value or a body no variant accepts lands in `TryGetUnknown(out JsonElement)` and re-serializes verbatim; pass handlers by name, and treat an added or moved variant as a breaking change; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — use the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`); there is no public factory, so resolve a raw value with `TryGetKnownValue` and branch with the generated `Match`, whose `otherwise` arm receives any value the SDK does not declare.
 
@@ -238,6 +254,7 @@ Namespaces by content type (add `using` accordingly):
 | Records (`src/Xarchive0/Models/`) | `Xarchive0.Models` |
 | Enums (`src/Xarchive0/Models/Enums/`) | `Xarchive0.Models.Enums` |
 | AnyOf unions (`src/Xarchive0/Models/AnyOf/`) | `Xarchive0.Models.AnyOf` |
+| AllOf compositions (`src/Xarchive0/Models/AllOf/`) | `Xarchive0.Models.AllOf` |
 | Error classes (`src/Xarchive0/Errors/`) | `Xarchive0.Errors` |
 | Request records (`src/Xarchive0/Requests/`) | `Xarchive0.Requests` — plus `.<Controller>` for a controller's records (an operation with several tags is filed under the first tag it declares) |
 
@@ -246,6 +263,10 @@ Namespaces by content type (add `using` accordingly):
 ## Servers & auth
 
 **API key (header `X-API-Key`).** Set `options.ApiKeyAuth = "<api_key>"`, or `options.ApiKeyAuthProvider` to a delegate asked on every request; sent as the `X-API-Key` request header. API key for authentication. Get yours at https://0xarchive.io/dashboard
+
+**Bearer token.** Set `options.BearerAuth = "<token>"`, or `options.BearerAuthProvider` to a delegate asked on every request. Optional bearer access token. OAuth access tokens require the mcp:feedback.write scope.
+
+**API key (cookie `ox_access_token`).** Set `options.BrowserSessionCookieAuth = "<api_key>"`, or `options.BrowserSessionCookieAuthProvider` to a delegate asked on every request; sent as the `ox_access_token` cookie. Optional browser session cookie. The API associates the submission with an account only after validating this credential.
 
 Operation blocks name their credential in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 

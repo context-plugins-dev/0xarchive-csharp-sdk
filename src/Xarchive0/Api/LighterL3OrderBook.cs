@@ -50,7 +50,7 @@ public sealed class LighterL3OrderBook
                 new Param("account", request.Account),
                 new Param("depth", request.Depth),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseL3OrderBook>(),
@@ -68,7 +68,7 @@ public sealed class LighterL3OrderBook
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseL3OrderBookArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLighterL3OrderbookHistoryError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Get historical Lighter L3 order-level snapshots with price, remaining size, order_index, and owner_account_index. The public checkpoint-history response is an array of snapshots; each snapshot returns up to 250 resting orders per side. Optional <c>granularity</c> selects checkpoint, 30s, 10s, 1s, or tick resolution (checkpoint default); optional <c>account</c> filters by numeric account index. Data available from March 2026.
+    /// Get historical Lighter L3 order-level snapshots with price, remaining size, order_index, and owner_account_index. The public checkpoint-history response is an array of snapshots; each snapshot returns up to 250 resting orders per side. Snapshots are checkpoints; optional <c>account</c> filters by numeric account index. Data available from March 2026.
     /// </remarks>
     public Task<ApiResponseL3OrderBookArray> GetLighterL3OrderbookHistory(GetLighterL3OrderbookHistoryRequest request,
         RequestOptions? requestOptions = null,
@@ -81,10 +81,9 @@ public sealed class LighterL3OrderBook
                 new Param("end", request.End),
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
-                new Param("granularity", request.Granularity),
                 new Param("account", request.Account),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseL3OrderBookArray>(),

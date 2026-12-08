@@ -27,7 +27,7 @@ public sealed record GetRhLighterPriceHistoryRequest
     /// <summary>
     /// Aggregation interval
     /// </summary>
-    public Interval0XArchiveHyperliquidBreadthApi? Interval { get; init; }
+    public Interval? Interval { get; init; }
 
     /// <summary>
     /// Maximum number of results (default: 100, max: 1000)

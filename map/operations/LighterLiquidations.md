@@ -12,17 +12,19 @@ Accessor: `client.LighterLiquidations` · Source: `src/Xarchive0/Api/LighterLiqu
 - **Signature**: `GetLighterLiquidationVolume(GetLighterLiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
-- **Returns**: `ApiResponseLiquidationVolumeArray`
+- **Returns**: `ApiResponseLighterLiquidationVolumeArray`
 - **Error**: `ApiException<GetLighterLiquidationVolumeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetLighterLiquidationVolumeRequest` | `src/Xarchive0/Requests/LighterLiquidations/GetLighterLiquidationVolumeRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
 | `Interval` | `src/Xarchive0/Models/Enums/Interval.cs` |
-| `ApiResponseLiquidationVolumeArray` | `src/Xarchive0/Models/ApiResponseLiquidationVolumeArray.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
+| `ApiResponseLighterLiquidationVolumeArray` | `src/Xarchive0/Models/ApiResponseLighterLiquidationVolumeArray.cs` |
 | `GetLighterLiquidationVolumeError` | `src/Xarchive0/Errors/GetLighterLiquidationVolumeError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### GetLighterLiquidations
 
@@ -32,12 +34,14 @@ Accessor: `client.LighterLiquidations` · Source: `src/Xarchive0/Api/LighterLiqu
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLighterLiquidationArray`
 - **Error**: `ApiException<GetLighterLiquidationsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetLighterLiquidationsRequest` | `src/Xarchive0/Requests/LighterLiquidations/GetLighterLiquidationsRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseLighterLiquidationArray` | `src/Xarchive0/Models/ApiResponseLighterLiquidationArray.cs` |
 | `GetLighterLiquidationsError` | `src/Xarchive0/Errors/GetLighterLiquidationsError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 

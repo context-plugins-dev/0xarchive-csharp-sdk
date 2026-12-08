@@ -34,12 +34,12 @@ public sealed class LighterOnRobinhoodChainConvenience
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinFreshness"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterFreshnessError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Check when data was last updated for each data type for one Lighter on Robinhood Chain market.
     /// </remarks>
-    public Task<ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi> GetRhLighterFreshness(GetRhLighterFreshnessRequest request,
+    public Task<ApiResponseCoinFreshness> GetRhLighterFreshness(GetRhLighterFreshnessRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -49,7 +49,7 @@ public sealed class LighterOnRobinhoodChainConvenience
             [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi>(),
+            JsonResponse.Create<ApiResponseCoinFreshness>(),
             GetRhLighterFreshnessError.Response,
             _auth.ApiKeyAuth,
             requestOptions,
@@ -61,12 +61,12 @@ public sealed class LighterOnRobinhoodChainConvenience
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponsePriceSnapshotArray"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterPriceHistoryError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get Lighter on Robinhood Chain mark and oracle price history. Lightweight projection of open interest data returning only price fields, from August 22, 2026 18:43 UTC.
     /// </remarks>
-    public Task<ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi> GetRhLighterPriceHistory(GetRhLighterPriceHistoryRequest request,
+    public Task<ApiResponsePriceSnapshotArray> GetRhLighterPriceHistory(GetRhLighterPriceHistoryRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -82,7 +82,7 @@ public sealed class LighterOnRobinhoodChainConvenience
             [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi>(),
+            JsonResponse.Create<ApiResponsePriceSnapshotArray>(),
             GetRhLighterPriceHistoryError.Response,
             _auth.ApiKeyAuth,
             requestOptions,
@@ -94,12 +94,12 @@ public sealed class LighterOnRobinhoodChainConvenience
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseCoinSummary"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRhLighterSummaryError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get a combined Lighter on Robinhood Chain market summary including price, funding, and open interest in a single call.
     /// </remarks>
-    public Task<ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi> GetRhLighterSummary(GetRhLighterSummaryRequest request,
+    public Task<ApiResponseCoinSummary> GetRhLighterSummary(GetRhLighterSummaryRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -109,7 +109,7 @@ public sealed class LighterOnRobinhoodChainConvenience
             [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi>(),
+            JsonResponse.Create<ApiResponseCoinSummary>(),
             GetRhLighterSummaryError.Response,
             _auth.ApiKeyAuth,
             requestOptions,

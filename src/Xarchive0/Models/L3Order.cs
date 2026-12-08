@@ -26,7 +26,7 @@ public record L3Order
     /// Book side.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveLighterL3OrderBookApi Side
+    public required Side0XarchiveLighterL3OrderBookApi Side
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

@@ -19,7 +19,7 @@ public record SymbolEntry
     }
 
     /// <summary>
-    /// Venue-family key.
+    /// Venue-family key. The <c>exchange</c> filter of <c>/v1/symbols</c> takes the same values.
     /// </summary>
     [JsonPropertyName("exchange")]
     public required string Exchange

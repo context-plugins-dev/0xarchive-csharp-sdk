@@ -11,7 +11,7 @@ namespace Xarchive0.Models;
 public record L2OrderBookDiff
 {
     /// <summary>
-    /// Diff timestamp (UTC)
+    /// Time of the block that produced the diff (UTC). Diffs stored before the 2026-11-14 release can share one time for every diff written in the same minute.
     /// </summary>
     [JsonPropertyName("timestamp")]
     public required DateTimeOffset Timestamp { get; init; }

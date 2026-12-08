@@ -46,7 +46,7 @@ public sealed class Hip3BuilderPerpsInstruments
             _server.Default("/v1/hyperliquid/hip3/instruments/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseHip3Instrument>(),
@@ -58,6 +58,7 @@ public sealed class Hip3BuilderPerpsInstruments
     /// <summary>
     /// List HIP-3 instruments
     /// </summary>
+    /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseHip3InstrumentArray"/> instance.</returns>
@@ -65,13 +66,14 @@ public sealed class Hip3BuilderPerpsInstruments
     /// <remarks>
     /// List currently available HIP-3 builder-deployed perpetuals with latest market data (mark price, open interest, mid price). Use this route for discovery before selecting a symbol-specific data route.
     /// </remarks>
-    public Task<ApiResponseHip3InstrumentArray> ListHip3Instruments(RequestOptions? requestOptions = null,
+    public Task<ApiResponseHip3InstrumentArray> ListHip3Instruments(ListHip3InstrumentsRequest request,
+        RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/v1/hyperliquid/hip3/instruments"),
             [],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseHip3InstrumentArray>(),

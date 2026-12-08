@@ -46,7 +46,10 @@ public sealed class Web3Authentication
             _server.Default("/v1/auth/web3/challenge"),
             [],
             [],
-            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
             JsonResponse.Create<Web3ChallengeResponse>(),
@@ -73,7 +76,10 @@ public sealed class Web3Authentication
             _server.Default("/v1/web3/keys"),
             [],
             [],
-            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
             JsonResponse.Create<Web3KeysResponse>(),
@@ -100,7 +106,10 @@ public sealed class Web3Authentication
             _server.Default("/v1/web3/keys/revoke"),
             [],
             [],
-            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
             JsonResponse.Create<Web3RevokeResponse>(),
@@ -112,6 +121,7 @@ public sealed class Web3Authentication
     /// <summary>
     /// Wallet free signup retired
     /// </summary>
+    /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
@@ -119,12 +129,17 @@ public sealed class Web3Authentication
     /// <remarks>
     /// Compatibility tombstone for the retired wallet-only Free signup flow. This endpoint never creates an account or API key and always returns HTTP 410 with <c>wallet_free_signup_retired</c>. Create a standard Free account at https://0xarchive.io/signup, or use <c>/v1/web3/subscribe</c> for paid wallet access.
     /// </remarks>
-    public Task Web3Signup(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+    public Task Web3Signup(Web3SignupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/v1/web3/signup"),
             [],
             [],
-            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
             HttpMethod.Post,
             EmptyBody.Instance,
             VoidResponse.Instance,
@@ -162,6 +177,7 @@ public sealed class Web3Authentication
             [],
             [],
             [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
                 new HeaderParam("payment-signature", request.PaymentSignature),
                 new HeaderParam("Idempotency-Key", Guid.NewGuid()),
             ],
@@ -191,7 +207,10 @@ public sealed class Web3Authentication
             _server.Default("/v1/auth/web3/verify"),
             [],
             [],
-            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
             JsonResponse.Create<Web3AuthResponse>(),

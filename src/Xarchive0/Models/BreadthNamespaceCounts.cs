@@ -7,12 +7,12 @@ using Xarchive0.Core.Models;
 namespace Xarchive0.Models;
 
 /// <summary>
-/// Per-builder-namespace count breakdowns keyed by namespace.
+/// Per-namespace count breakdowns for the shared core and HIP-3 breadth shape. Core perpetual responses always return empty maps. HIP-3 responses use builder namespace keys where counts are nonzero, so an individual map may be empty.
 /// </summary>
 public record BreadthNamespaceCounts
 {
     /// <summary>
-    /// Eligible instrument counts by builder namespace.
+    /// Eligible instrument counts by builder namespace for HIP-3; always empty for core perpetuals.
     /// </summary>
     [JsonPropertyName("eligible")]
     public required IReadOnlyDictionary<string, int> Eligible
@@ -22,7 +22,7 @@ public record BreadthNamespaceCounts
     }
 
     /// <summary>
-    /// Above-VWAP counts by builder namespace.
+    /// Above-VWAP instrument counts by builder namespace for HIP-3; always empty for core perpetuals.
     /// </summary>
     [JsonPropertyName("above")]
     public required IReadOnlyDictionary<string, int> Above
@@ -32,7 +32,7 @@ public record BreadthNamespaceCounts
     }
 
     /// <summary>
-    /// At-VWAP counts by builder namespace.
+    /// At-VWAP instrument counts by builder namespace for HIP-3; always empty for core perpetuals.
     /// </summary>
     [JsonPropertyName("at")]
     public required IReadOnlyDictionary<string, int> At
@@ -42,7 +42,7 @@ public record BreadthNamespaceCounts
     }
 
     /// <summary>
-    /// Below-VWAP counts by builder namespace.
+    /// Below-VWAP instrument counts by builder namespace for HIP-3; always empty for core perpetuals.
     /// </summary>
     [JsonPropertyName("below")]
     public required IReadOnlyDictionary<string, int> Below

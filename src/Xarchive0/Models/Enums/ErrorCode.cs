@@ -16,7 +16,7 @@ namespace Xarchive0.Models.Enums;
 /// | <c>invalid_symbol</c> | 400 | The symbol is not listed on this venue. |
 /// | <c>invalid_interval</c> | 400 | The <c>interval</c> (bucket width) is not one this route accepts. |
 /// | <c>invalid_cursor</c> | 400 | The <c>cursor</c> is malformed, stale, or was issued for other filters. Restart pagination without a cursor. Trades, liquidations, L2 and L4 diffs, order history and TP/SL routes currently return the first page for a malformed cursor instead. |
-/// | <c>invalid_time_range</c> | 400 | <c>start</c> is after <c>end</c>, or a time value could not be parsed. |
+/// | <c>invalid_time_range</c> | 400 | <c>start</c> is after <c>end</c>, a time value could not be parsed, or an order-book <c>timestamp</c> is outside the supported range. |
 /// | <c>range_before_coverage</c> | 400 | The whole requested range ends before the first instant this dataset is served from. |
 /// | <c>historical_range_exceeded</c> | 403 | The requested span is longer than the plan allows in one request or replay. |
 /// | <c>historical_depth_exceeded</c> | 403 | The request reaches further back than the plan's history window. |
@@ -24,7 +24,7 @@ namespace Xarchive0.Models.Enums;
 /// | <c>route_not_found</c> | 404 | No route matches the path or method. <c>GET /v1/capabilities</c> lists the routes each venue serves. |
 /// | <c>not_found</c> | 404 | The route exists but the requested resource (for example an incident, endpoint or outcome id) does not. |
 /// | <c>unauthorized</c> | 401 | The API key is missing or invalid. |
-/// | <c>forbidden</c> | 403 | The key is valid but not allowed to make this request. |
+/// | <c>forbidden</c> | 403 | The key is valid but not allowed to make this request, including a dataset its plan does not include: <c>datatype</c>, <c>required_plans</c> and <c>upgrade_url</c> name it. A refused request is not charged. |
 /// | <c>insufficient_credits</c> | 429 | The monthly credit allowance is spent (402 on pay-per-request routes). |
 /// | <c>rate_limited</c> | 429 | Too many requests or concurrent queries. Retry after the interval in the rate-limit headers. |
 /// | <c>conflict</c> | 409 | The request conflicts with the current state of the resource. |

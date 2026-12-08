@@ -46,7 +46,7 @@ public sealed class HyperliquidSpot
             _server.Default("/v1/hyperliquid/spot/freshness/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseSpotFreshness>(),
@@ -78,7 +78,7 @@ public sealed class HyperliquidSpot
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<V1HyperliquidSpotOrderbookL4DiffsResponse>(),
@@ -110,7 +110,7 @@ public sealed class HyperliquidSpot
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseL4OrderBookArray>(),
@@ -137,7 +137,7 @@ public sealed class HyperliquidSpot
             _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}/l4"),
             [new TemplateParam("symbol", request.Symbol)],
             [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseL4OrderBook>(),
@@ -169,7 +169,7 @@ public sealed class HyperliquidSpot
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<V1HyperliquidSpotOrdersHistoryResponse>(),
@@ -196,7 +196,7 @@ public sealed class HyperliquidSpot
             _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseOrderBook>(),
@@ -223,7 +223,7 @@ public sealed class HyperliquidSpot
             _server.Default("/v1/hyperliquid/spot/pairs/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseSpotPair>(),
@@ -235,6 +235,7 @@ public sealed class HyperliquidSpot
     /// <summary>
     /// List Hyperliquid Spot pairs
     /// </summary>
+    /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseSpotPairArray"/> instance.</returns>
@@ -242,13 +243,14 @@ public sealed class HyperliquidSpot
     /// <remarks>
     /// List Hyperliquid Spot pairs available through 0xArchive.
     /// </remarks>
-    public Task<ApiResponseSpotPairArray> GetHyperliquidSpotPairs(RequestOptions? requestOptions = null,
+    public Task<ApiResponseSpotPairArray> GetHyperliquidSpotPairs(GetHyperliquidSpotPairsRequest request,
+        RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/v1/hyperliquid/spot/pairs"),
             [],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseSpotPairArray>(),
@@ -277,10 +279,11 @@ public sealed class HyperliquidSpot
             [
                 new Param("start", request.Start),
                 new Param("end", request.End),
+                new Param("side", request.Side),
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTradeArray>(),
@@ -312,7 +315,7 @@ public sealed class HyperliquidSpot
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseSpotTwapArray>(),
@@ -344,7 +347,7 @@ public sealed class HyperliquidSpot
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseSpotTwapArray>(),
@@ -370,8 +373,8 @@ public sealed class HyperliquidSpot
         _rawClient.Execute(
             _server.Default("/v1/hyperliquid/spot/trades/{symbol}/recent"),
             [new TemplateParam("symbol", request.Symbol)],
-            [new Param("limit", request.Limit)],
-            [],
+            [new Param("limit", request.Limit), new Param("side", request.Side)],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTradeArray>(),

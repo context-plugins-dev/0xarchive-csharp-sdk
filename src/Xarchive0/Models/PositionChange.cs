@@ -61,7 +61,7 @@ public record PositionChange
     /// Side of this account in the trade, exactly as on the trades routes: <c>B</c> (buy) or <c>A</c> (sell).
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip3BuilderPerpsPositionsApi Side
+    public required SidePositionChange Side
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

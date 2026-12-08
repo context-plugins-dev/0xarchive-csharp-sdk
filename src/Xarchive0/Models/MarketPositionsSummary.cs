@@ -114,7 +114,7 @@ public record MarketPositionsSummary
     public required string? Top10ValueShare { get; init; }
 
     /// <summary>
-    /// <c>complete</c>, <c>partial</c>, or <c>degraded</c>, from this market's own rows.
+    /// <c>complete</c>, <c>partial</c>, or <c>degraded</c>, from this market's own rows. <c>partial</c>: a position has no value, so the value totals and top-10 shares that include it are null, or, on Hyperliquid and HIP-3, a position has no entry price, so it is left out of the average entry price (<c>long_positions_with_entry</c> and <c>short_positions_with_entry</c> count the positions each average covers). Leverage does not affect it.
     /// </summary>
     [JsonPropertyName("quality")]
     public required string Quality

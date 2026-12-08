@@ -1,6 +1,7 @@
 using System;
 using System.Text.Json.Serialization;
 using Xarchive0.Core.Models;
+using Xarchive0.Models.AnyOf;
 using Xarchive0.Models.Enums;
 
 namespace Xarchive0.Models;
@@ -30,7 +31,7 @@ public record L4Order
     /// Book side: B for bid or A for ask.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip3BuilderPerpsL4OrderBookApi Side
+    public required Side0XarchiveHip3BuilderPerpsL4OrderBookApi Side
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
@@ -49,10 +50,21 @@ public record L4Order
     public required double Size { get; init; }
 
     /// <summary>
-    /// Queue-join timestamp in Unix epoch milliseconds; 0 when unknown.
+    /// Queue-join time: when the order joined the queue at its price. By default an integer, Unix milliseconds. <c>0</c> when unknown. With <c>0xArchive-Version: 2026-10-01</c> an RFC 3339 UTC string with millisecond precision (<c>null</c> when unknown), and the integer moves to <c>timestamp_ms</c>.
     /// </summary>
     [JsonPropertyName("timestamp")]
-    public required long Timestamp { get; init; }
+    public required Timestamp0XarchiveHip3BuilderPerpsL4OrderBookApi Timestamp
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// With <c>0xArchive-Version: 2026-10-01</c> only: <c>timestamp</c> as Unix milliseconds. <c>0</c> means unknown.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("timestamp_ms")]
+    public long? TimestampMs { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

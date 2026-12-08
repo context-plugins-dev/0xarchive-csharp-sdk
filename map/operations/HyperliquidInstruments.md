@@ -13,26 +13,29 @@ Accessor: `client.HyperliquidInstruments` · Source: `src/Xarchive0/Api/Hyperliq
   - required: `Symbol`
 - **Returns**: `ApiResponseInstrument`
 - **Error**: `ApiException<GetHyperliquidInstrumentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHyperliquidInstrumentRequest` | `src/Xarchive0/Requests/HyperliquidInstruments/GetHyperliquidInstrumentRequest.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseInstrument` | `src/Xarchive0/Models/ApiResponseInstrument.cs` |
 | `GetHyperliquidInstrumentError` | `src/Xarchive0/Errors/GetHyperliquidInstrumentError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### ListHyperliquidInstruments
 
 - **Auth**: `options.ApiKeyAuth`
-- **Signature**: `ListHyperliquidInstruments(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+- **Signature**: `ListHyperliquidInstruments(ListHyperliquidInstrumentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseInstrumentArray`
 - **Error**: `ApiException<ListHyperliquidInstrumentsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
+| `ListHyperliquidInstrumentsRequest` | `src/Xarchive0/Requests/HyperliquidInstruments/ListHyperliquidInstrumentsRequest.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseInstrumentArray` | `src/Xarchive0/Models/ApiResponseInstrumentArray.cs` |
 | `ListHyperliquidInstrumentsError` | `src/Xarchive0/Errors/ListHyperliquidInstrumentsError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 

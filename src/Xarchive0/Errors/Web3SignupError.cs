@@ -9,35 +9,35 @@ namespace Xarchive0.Errors;
 
 public sealed class Web3SignupError : ApiError
 {
-    private readonly Optional<Web3ErrorResponse> _web3ErrorResponseValue;
+    private readonly Optional<ErrorResponseModel> _errorResponseModelValue;
 
-    private Web3SignupError(Optional<Web3ErrorResponse> web3ErrorResponseValue,
+    private Web3SignupError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _web3ErrorResponseValue = web3ErrorResponseValue;
+        _errorResponseModelValue = errorResponseModelValue;
     }
 
-    private static Web3SignupError AsWeb3ErrorResponse(Web3ErrorResponse value) =>
-        new(Optional<Web3ErrorResponse>.Some(value), default);
+    private static Web3SignupError AsErrorResponseModel(ErrorResponseModel value) =>
+        new(Optional<ErrorResponseModel>.Some(value), default);
 
     private static Web3SignupError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetWeb3ErrorResponse([NotNullWhen(true)] out Web3ErrorResponse? value) =>
-        _web3ErrorResponseValue.TryGetValue(out value);
+    public bool TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value) =>
+        _errorResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<Web3ErrorResponse, TResult> onWeb3ErrorResponse,
+    public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetWeb3ErrorResponse(out var web3ErrorResponseValue) => onWeb3ErrorResponse(
-                web3ErrorResponseValue),
+            _ when TryGetErrorResponseModel(out var errorResponseModelValue) => onErrorResponseModel(
+                errorResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(Web3SignupError)} holds no value.")
         };
 
-    public void Match(Action<Web3ErrorResponse> onWeb3ErrorResponse, Action<RawError> otherwise)
+    public void Match(Action<ErrorResponseModel> onErrorResponseModel, Action<RawError> otherwise)
     {
-        if (TryGetWeb3ErrorResponse(out var web3ErrorResponseValue)) onWeb3ErrorResponse(web3ErrorResponseValue);
+        if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(Web3SignupError)} holds no value.");
     }
@@ -45,7 +45,7 @@ public sealed class Web3SignupError : ApiError
     private static Task<Web3SignupError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            410 => response.Json<Web3ErrorResponse>().As(AsWeb3ErrorResponse),
+            410 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

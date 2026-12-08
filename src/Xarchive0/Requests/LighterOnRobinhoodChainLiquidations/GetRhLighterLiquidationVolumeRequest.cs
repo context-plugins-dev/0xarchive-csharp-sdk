@@ -38,7 +38,7 @@ public sealed record GetRhLighterLiquidationVolumeRequest
     /// <summary>
     /// Aggregation interval. Defaults to 1h.
     /// </summary>
-    public Interval0XArchiveHyperliquidBreadthApi Interval { get; init; } = Interval0XArchiveHyperliquidBreadthApi._1H;
+    public Interval Interval { get; init; } = Interval._1H;
 
     /// <summary>
     /// Selects the 2026-10 response contract. Send <c>2026-10-01</c>; any dated version on or after it selects the same shapes. Without the header every response keeps its existing shape. With it:

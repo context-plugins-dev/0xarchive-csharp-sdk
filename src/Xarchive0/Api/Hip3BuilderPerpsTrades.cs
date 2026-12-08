@@ -45,8 +45,8 @@ public sealed class Hip3BuilderPerpsTrades
         _rawClient.Execute(
             _server.Default("/v1/hyperliquid/hip3/trades/{symbol}/recent"),
             [new TemplateParam("symbol", request.Symbol)],
-            [new Param("limit", request.Limit)],
-            [],
+            [new Param("limit", request.Limit), new Param("side", request.Side)],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTradeArray>(),
@@ -78,10 +78,11 @@ public sealed class Hip3BuilderPerpsTrades
             [
                 new Param("start", request.Start),
                 new Param("end", request.End),
+                new Param("side", request.Side),
                 new Param("cursor", request.Cursor),
                 new Param("limit", request.Limit),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTradeArray>(),

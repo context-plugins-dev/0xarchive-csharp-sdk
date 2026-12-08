@@ -27,7 +27,7 @@ public sealed record GetRhLighterCandlesRequest
     /// <summary>
     /// Candle interval (default: 1h)
     /// </summary>
-    public Interval0XArchiveHip3BuilderPerpsCandlesApi Interval { get; init; } = Interval0XArchiveHip3BuilderPerpsCandlesApi._1H;
+    public Interval0XarchiveHip3BuilderPerpsCandlesApi Interval { get; init; } = Interval0XarchiveHip3BuilderPerpsCandlesApi._1H;
 
     /// <summary>
     /// Opaque pagination cursor: pass <c>meta.next_cursor</c> from the previous page unchanged, with the same filters. Omit it for the first page.

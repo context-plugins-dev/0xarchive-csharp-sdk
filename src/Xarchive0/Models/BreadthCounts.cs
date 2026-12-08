@@ -5,12 +5,12 @@ using Xarchive0.Core.Validation.Attributes;
 namespace Xarchive0.Models;
 
 /// <summary>
-/// Auditable counts behind an aggregate HIP-3 breadth snapshot.
+/// Auditable counts behind an aggregate Hyperliquid core perpetual or HIP-3 breadth snapshot.
 /// </summary>
 public record BreadthCounts
 {
     /// <summary>
-    /// Candidate instruments considered for the snapshot.
+    /// Cumulative candidate instruments considered at this calculation cutoff. This is not a fixed inventory, and candidate counts are not guaranteed to be monotonic across historical snapshots.
     /// </summary>
     [JsonPropertyName("candidates")]
     [Minimum(0)]
@@ -52,7 +52,7 @@ public record BreadthCounts
     public required int ExcludedNoSessionVolume { get; init; }
 
     /// <summary>
-    /// Candidates excluded because their price was stale.
+    /// Candidates with session volume excluded because their most recent completed 1-minute candle close was older than the 5-minute freshness threshold at the calculation cutoff. Candidates without session volume are counted only in excluded_no_session_volume.
     /// </summary>
     [JsonPropertyName("excluded_stale_price")]
     [Minimum(0)]

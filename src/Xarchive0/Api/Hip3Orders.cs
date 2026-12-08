@@ -34,7 +34,7 @@ public sealed class Hip3Orders
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseTriggerLevels"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHip3TriggerLevelsError"/> when the server returns an error response.</exception>
     /// <remarks>
-    /// Currently pending stop-loss and take-profit trigger orders grouped into price buckets near the current mid/mark price. These are voluntary trigger orders, not projected forced liquidations; for forced-liquidation levels use /liquidations/{symbol}/levels. Current-state map with an as_of freshness timestamp. Historical snapshots (15-minute cadence, retained from 2026-07-27) are at the /history variant.
+    /// Currently pending stop-loss and take-profit trigger orders grouped into price buckets near the current mid/mark price. These are voluntary trigger orders, not projected forced liquidations; for forced-liquidation levels use /liquidations/{symbol}/levels. Current-state map: <c>as_of</c> is the block time of the newest trigger-order event it reflects and <c>as_of_block</c> the last block it reflects, both <c>null</c> when unknown. Historical snapshots (15-minute cadence, retained from 2026-07-27) are at the /history variant.
     /// </remarks>
     public Task<ApiResponseTriggerLevels> GetHip3TriggerLevels(GetHip3TriggerLevelsRequest request,
         RequestOptions? requestOptions = null,
@@ -47,7 +47,7 @@ public sealed class Hip3Orders
                 new Param("buckets", request.Buckets),
                 new Param("side", request.Side),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTriggerLevels>(),
@@ -83,7 +83,7 @@ public sealed class Hip3Orders
                 new Param("buckets", request.Buckets),
                 new Param("side", request.Side),
             ],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseTriggerLevelsHistory>(),

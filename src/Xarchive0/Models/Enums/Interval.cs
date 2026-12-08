@@ -11,6 +11,8 @@ public sealed class Interval : OpenStringEnum<Interval>
     {
     }
 
+    public static readonly Interval _1M = new("1m");
+
     public static readonly Interval _5M = new("5m");
 
     public static readonly Interval _15M = new("15m");
@@ -23,7 +25,8 @@ public sealed class Interval : OpenStringEnum<Interval>
 
     public static readonly Interval _1D = new("1d");
 
-    public TResult Match<TResult>(Func<TResult> on_5M,
+    public TResult Match<TResult>(Func<TResult> on_1M,
+        Func<TResult> on_5M,
         Func<TResult> on_15M,
         Func<TResult> on_30M,
         Func<TResult> on_1H,
@@ -32,6 +35,7 @@ public sealed class Interval : OpenStringEnum<Interval>
         Func<string, TResult> otherwise) =>
         this switch
         {
+            _ when this == _1M => on_1M(),
             _ when this == _5M => on_5M(),
             _ when this == _15M => on_15M(),
             _ when this == _30M => on_30M(),
@@ -41,7 +45,8 @@ public sealed class Interval : OpenStringEnum<Interval>
             _ => otherwise(Value)
         };
 
-    public void Match(Action on_5M,
+    public void Match(Action on_1M,
+        Action on_5M,
         Action on_15M,
         Action on_30M,
         Action on_1H,
@@ -49,7 +54,8 @@ public sealed class Interval : OpenStringEnum<Interval>
         Action on_1D,
         Action<string> otherwise)
     {
-        if (this == _5M) on_5M();
+        if (this == _1M) on_1M();
+        else if (this == _5M) on_5M();
         else if (this == _15M) on_15M();
         else if (this == _30M) on_30M();
         else if (this == _1H) on_1H();

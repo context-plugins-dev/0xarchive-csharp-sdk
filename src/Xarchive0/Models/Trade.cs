@@ -34,7 +34,7 @@ public record Trade
     /// Trade side: 'B' (buy) or 'A' (sell/ask)
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip3BuilderPerpsTradesApi Side
+    public required Side0XarchiveHip3BuilderPerpsTradesApi Side
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
@@ -172,7 +172,7 @@ public record Trade
     public string? DeployerFee { get; init; }
 
     /// <summary>
-    /// Priority fee burned in HYPE (not USDC) for write priority on the Hyperliquid validator queue. Independent of builder_fee and deployer_fee — paid to the network, not to a builder or deployer. Present only when the order paid for priority.
+    /// Priority fee burned in HYPE (not USDC) for write priority on the Hyperliquid validator queue. Independent of builder_fee and deployer_fee: paid to the network, not to a builder or deployer. Present only when the order paid for priority.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("priority_gas")]

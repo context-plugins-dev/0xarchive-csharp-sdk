@@ -11,12 +11,22 @@ namespace Xarchive0.Models;
 /// </summary>
 public record LiquidationLevelsHistoryItem
 {
+    /// <summary>
+    /// UTC snapshot time. By default a UTC string in <c>YYYY-MM-DD HH:MM:SS.mmm</c> form. With <c>0xArchive-Version: 2026-10-01</c> an RFC 3339 UTC string with millisecond precision, and <c>snapshot_ts_ms</c> carries the instant as Unix milliseconds.
+    /// </summary>
     [JsonPropertyName("snapshot_ts")]
     public required string SnapshotTs
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
+
+    /// <summary>
+    /// With <c>0xArchive-Version: 2026-10-01</c> only: <c>snapshot_ts</c> as Unix milliseconds.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("snapshot_ts_ms")]
+    public long? SnapshotTsMs { get; init; }
 
     [JsonPropertyName("block_number")]
     public required long BlockNumber { get; init; }
@@ -49,6 +59,7 @@ public record LiquidationLevelsHistoryItem
             return false;
 
         return SnapshotTs.ValueEquals(other.SnapshotTs)
+            && SnapshotTsMs.ValueEquals(other.SnapshotTsMs)
             && BlockNumber.ValueEquals(other.BlockNumber)
             && MidPrice.ValueEquals(other.MidPrice)
             && TotalLong.ValueEquals(other.TotalLong)
@@ -63,6 +74,7 @@ public record LiquidationLevelsHistoryItem
         var hash = new HashCode();
         hash.Add(EqualityContract);
         hash.AddValue(SnapshotTs);
+        hash.AddValue(SnapshotTsMs);
         hash.AddValue(BlockNumber);
         hash.AddValue(MidPrice);
         hash.AddValue(TotalLong);

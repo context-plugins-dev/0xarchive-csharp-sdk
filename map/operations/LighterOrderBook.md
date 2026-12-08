@@ -14,30 +14,34 @@ Accessor: `client.LighterOrderBook` · Source: `src/Xarchive0/Api/LighterOrderBo
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBook`
 - **Error**: `ApiException<GetLighterOrderbookError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetLighterOrderbookRequest` | `src/Xarchive0/Requests/LighterOrderBook/GetLighterOrderbookRequest.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseOrderBook` | `src/Xarchive0/Models/ApiResponseOrderBook.cs` |
 | `GetLighterOrderbookError` | `src/Xarchive0/Errors/GetLighterOrderbookError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 
 ### GetLighterOrderbookHistory
 
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetLighterOrderbookHistory(GetLighterOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
-- **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `depth` ← `Depth`, `granularity` ← `Granularity`
+- **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `cursor_seq` ← `CursorSeq`, `limit` ← `Limit`, `depth` ← `Depth`, `granularity` ← `Granularity`
 - **Returns**: `ApiResponseOrderBookArray`
 - **Error**: `ApiException<GetLighterOrderbookHistoryError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetLighterOrderbookHistoryRequest` | `src/Xarchive0/Requests/LighterOrderBook/GetLighterOrderbookHistoryRequest.cs` |
-| `Granularity0XArchiveLighterL3OrderBookApi` | `src/Xarchive0/Models/Enums/Granularity0XArchiveLighterL3OrderBookApi.cs` |
+| `TimeInput` | `src/Xarchive0/Models/AnyOf/TimeInput.cs` |
+| `Granularity0XarchiveLighterOnRobinhoodChainOrderBookApi` | `src/Xarchive0/Models/Enums/Granularity0XarchiveLighterOnRobinhoodChainOrderBookApi.cs` |
+| `XArchiveVersion0` | `src/Xarchive0/Models/Enums/XArchiveVersion0.cs` |
 | `ApiResponseOrderBookArray` | `src/Xarchive0/Models/ApiResponseOrderBookArray.cs` |
 | `GetLighterOrderbookHistoryError` | `src/Xarchive0/Errors/GetLighterOrderbookHistoryError.cs` |
-| `Error` | `src/Xarchive0/Models/Error.cs` |
+| `ErrorResponseModel` | `src/Xarchive0/Models/ErrorResponseModel.cs` |
 

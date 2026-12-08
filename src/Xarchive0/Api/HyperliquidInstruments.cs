@@ -46,7 +46,7 @@ public sealed class HyperliquidInstruments
             _server.Default("/v1/hyperliquid/instruments/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseInstrument>(),
@@ -58,6 +58,7 @@ public sealed class HyperliquidInstruments
     /// <summary>
     /// List Hyperliquid instruments
     /// </summary>
+    /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseInstrumentArray"/> instance.</returns>
@@ -65,13 +66,14 @@ public sealed class HyperliquidInstruments
     /// <remarks>
     /// Get all available Hyperliquid trading instruments with their specifications.
     /// </remarks>
-    public Task<ApiResponseInstrumentArray> ListHyperliquidInstruments(RequestOptions? requestOptions = null,
+    public Task<ApiResponseInstrumentArray> ListHyperliquidInstruments(ListHyperliquidInstrumentsRequest request,
+        RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/v1/hyperliquid/instruments"),
             [],
             [],
-            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
             HttpMethod.Get,
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseInstrumentArray>(),

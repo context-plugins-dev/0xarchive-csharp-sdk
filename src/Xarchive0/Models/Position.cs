@@ -175,7 +175,7 @@ public record Position
     public required DateTimeOffset? SnapshotAsOf { get; init; }
 
     /// <summary>
-    /// Quality of this row. <c>complete</c>, <c>partial</c> (a mark or entry is missing, so value and PnL fields are null), or <c>degraded</c>. Lighter rows can also read <c>preliminary</c> (built from real-time trades not yet reconciled), <c>unreconciled</c> (a market with no reconciled trades), or <c>incomplete</c>. No row reads <c>complete</c> when its own data is not complete, or when its snapshot has a problem that could not be pinned to specific rows. A small number of Hyperliquid positions around three short windows in June and July 2025, where Hyperliquid's published fill data has gaps, read <c>partial</c>.
+    /// Quality of this row. <c>complete</c>, <c>partial</c> (a mark or entry is missing, so value and PnL fields are null; or, on a Hyperliquid or HIP-3 snapshot, the position opened after <c>snapshot_as_of</c>, so <c>leverage.type</c> is <c>unknown</c> and the leverage value, <c>margin_used</c>, <c>return_on_equity</c>, and liquidation price are null), or <c>degraded</c>. Hyperliquid and HIP-3 reconstructions never carry leverage, so it does not affect their quality. Lighter rows can also read <c>preliminary</c> (built from real-time trades not yet reconciled), <c>unreconciled</c> (a market with no reconciled trades), or <c>incomplete</c>. No row reads <c>complete</c> when its own data is not complete, or when its snapshot has a problem that could not be pinned to specific rows. A small number of Hyperliquid positions around three short windows in June and July 2025, where Hyperliquid's published fill data has gaps, read <c>partial</c>.
     /// </summary>
     [JsonPropertyName("quality")]
     public required string Quality

@@ -33,7 +33,7 @@ public sealed record GetBreadthAboveVwapRequest
     /// <summary>
     /// Optional aggregation interval. Downsampled intervals select the last stored snapshot in each bucket; percentages are never averaged.
     /// </summary>
-    public Interval0XArchiveHyperliquidBreadthApi? Interval { get; init; }
+    public Interval? Interval { get; init; }
 
     /// <summary>
     /// Selects the 2026-10 response contract. Send <c>2026-10-01</c>; any dated version on or after it selects the same shapes. Without the header every response keeps its existing shape. With it:

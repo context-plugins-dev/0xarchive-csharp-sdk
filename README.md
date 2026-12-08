@@ -10,7 +10,7 @@ The 0xarchive SDK for .NET provides access to the [0xarchive REST APIs](https://
 > **before** grepping or scanning the source tree; it answers most contract questions directly and,
 > when a source file is genuinely needed, names the exact one to open. Details under [SDK map](#sdk-map).
 
-REST API for current and historical market data from Hyperliquid and Lighter. Hyperliquid coverage includes core perpetuals, Spot, HIP-3 builder perpetuals, and HIP-4 outcome markets. Coverage and access requirements vary by route. See https://docs.0xarchive.io/ for authentication, limits, and examples.
+Operations tagged Data Quality across 2 of this provider's published API definitions: 0xarchive-openapi_2.json, 0xarchive-openapi.json. Each path carries the servers of the definition it was published in.
 
 ---
 
@@ -28,6 +28,7 @@ The package holds two builds. A .NET 10 or later application gets the `net10.0` 
 
 On .NET Framework:
 
+- An API key sent as a cookie needs an `HttpClient` whose handler has `UseCookies = false`. The default handler replaces a `Cookie` header set on a request with the contents of its own cookie container, so the key would not be sent.
 - The SDK writes a number such as `99.99` as `99.99` in bodies, query values and headers. If you serialize an SDK model yourself, System.Text.Json writes 17 digits there (`99.989999999999995`). The value is the same; only the text is longer.
 
 The assembly embeds its PDB, so stack traces carry SDK file and line numbers.
@@ -62,6 +63,8 @@ Register the client with `IServiceCollection` and resolve it from the container.
 services.AddXarchive0Client(options =>
 {
     options.ApiKeyAuth = "YOUR_API_KEY";
+    options.BearerAuth = "YOUR_BEARER_TOKEN";
+    options.BrowserSessionCookieAuth = "YOUR_API_KEY";
     options.Environment = ServerEnvironment.Production;
     // TODO: configure more client options here
 });
@@ -91,7 +94,13 @@ Create the client by passing an `HttpClient` you manage yourself. Configure the 
 ```csharp
 var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
-var options = new Xarchive0ClientOptions { ApiKeyAuth = "YOUR_API_KEY", Environment = ServerEnvironment.Production };
+var options = new Xarchive0ClientOptions
+{
+    ApiKeyAuth = "YOUR_API_KEY",
+    BearerAuth = "YOUR_BEARER_TOKEN",
+    BrowserSessionCookieAuth = "YOUR_API_KEY",
+    Environment = ServerEnvironment.Production,
+};
 var client = new Xarchive0Client(httpClient, options);
 ```
 
@@ -100,8 +109,11 @@ var client = new Xarchive0Client(httpClient, options);
 Whichever way you created it, call an operation on the client and await it; with dependency injection, take `Xarchive0Client` as a constructor parameter. The [API reference](api-reference.md) has a sample for every operation.
 
 ```csharp
-var response = await client.DataQuality.GetDataQualityCoverage();
-// TODO: Handle 'response' of type CoverageResponse
+var response = await client.DataQuality.GetDataQualityCoverage(new GetDataQualityCoverageRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Handle 'response' of type V1DataQualityCoverageResponse
 ```
 
 ### Credentials, tokens and 401s
@@ -127,6 +139,8 @@ Any credential option left `null` is read from an environment variable when the 
 | Option | Environment variables |
 | --- | --- |
 | `ApiKeyAuth` | `XARCHIVE0_API_KEY_AUTH` |
+| `BearerAuth` | `XARCHIVE0_BEARER_AUTH` |
+| `BrowserSessionCookieAuth` | `XARCHIVE0_BROWSER_SESSION_COOKIE_AUTH` |
 | logging | `XARCHIVE0_LOG` = `info`, `debug` or `trace` (read only when no `ILoggerFactory` is set; `AddXarchive0Client` always supplies the container's) |
 
 Rules:
@@ -186,7 +200,7 @@ The map and the [API Reference](api-reference.md) answer different questions, an
 
 | Use | For |
 | --- | --- |
-| **[`sdk-map.md`](sdk-map.md) + [`map/`](map/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **221 operations**), its exact signature and request record, the shape and JSON wire names of the models it takes and returns, which error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
+| **[`sdk-map.md`](sdk-map.md) + [`map/`](map/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **239 operations**), its exact signature and request record, the shape and JSON wire names of the models it takes and returns, which error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
 | **[`api-reference.md`](api-reference.md)** | Usage guidance for a single operation once you know which one you want — a runnable code sample, a link to its request record, and the error responses it can return. |
 
 ## Retries and Timeouts
@@ -276,20 +290,25 @@ HTTP GET … retrying in 00:00:01.2140000 (retry 1/3): 503 ServiceUnavailable
 Operations throw when the server answers with an error status. `TError` is the operation's error type from the spec — `RawError` (the status code plus the raw body) when the spec declares none.
 
 ```csharp
-using Xarchive0.Core.Exceptions;   // the exception family
-using Xarchive0.Errors;            // generated error types such as GetDataQualityCoverageError
+using Xarchive0.Core.Exceptions;        // the exception family
+using Xarchive0.Errors;                 // generated error types such as GetDataQualityCoverageError
+using Xarchive0.Requests.DataQuality;   // request records such as GetDataQualityCoverageRequest
+using Xarchive0.Models.Enums;           // models such as XArchiveVersion0
 
 try
 {
-    var response = await client.DataQuality.GetDataQualityCoverage();
+    var response = await client.DataQuality.GetDataQualityCoverage(new GetDataQualityCoverageRequest
+    {
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
 }
 catch (ApiException<GetDataQualityCoverageError> ex)
 {
     // "GET <server>/v1/data-quality/coverage returned 401 (Unauthorized)."
     Console.Error.WriteLine(ex.Message);
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetErrorResponseModel(out var errorResponseModel))
     {
-        // TODO: handle 'error' of type Error
+        // TODO: handle 'errorResponseModel' of type ErrorResponseModel
     }
 }
 ```

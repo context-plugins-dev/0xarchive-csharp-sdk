@@ -11,12 +11,22 @@ namespace Xarchive0.Models;
 /// </summary>
 public record TriggerLevelsHistoryItem
 {
+    /// <summary>
+    /// UTC snapshot time. By default a UTC string in <c>YYYY-MM-DD HH:MM:SS.mmm</c> form. With <c>0xArchive-Version: 2026-10-01</c> an RFC 3339 UTC string with millisecond precision, and <c>snapshot_ts_ms</c> carries the instant as Unix milliseconds.
+    /// </summary>
     [JsonPropertyName("snapshot_ts")]
     public required string SnapshotTs
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
+
+    /// <summary>
+    /// With <c>0xArchive-Version: 2026-10-01</c> only: <c>snapshot_ts</c> as Unix milliseconds.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("snapshot_ts_ms")]
+    public long? SnapshotTsMs { get; init; }
 
     [JsonPropertyName("mid_price")]
     public required double MidPrice { get; init; }
@@ -43,6 +53,7 @@ public record TriggerLevelsHistoryItem
             return false;
 
         return SnapshotTs.ValueEquals(other.SnapshotTs)
+            && SnapshotTsMs.ValueEquals(other.SnapshotTsMs)
             && MidPrice.ValueEquals(other.MidPrice)
             && TotalBidSize.ValueEquals(other.TotalBidSize)
             && TotalAskSize.ValueEquals(other.TotalAskSize)
@@ -55,6 +66,7 @@ public record TriggerLevelsHistoryItem
         var hash = new HashCode();
         hash.Add(EqualityContract);
         hash.AddValue(SnapshotTs);
+        hash.AddValue(SnapshotTsMs);
         hash.AddValue(MidPrice);
         hash.AddValue(TotalBidSize);
         hash.AddValue(TotalAskSize);

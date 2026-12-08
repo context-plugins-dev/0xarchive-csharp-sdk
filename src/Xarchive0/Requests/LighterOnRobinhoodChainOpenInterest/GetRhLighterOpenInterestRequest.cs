@@ -38,7 +38,7 @@ public sealed record GetRhLighterOpenInterestRequest
     /// <summary>
     /// Aggregation interval. When omitted, returns raw ~10 sec updates.
     /// </summary>
-    public Interval0XArchiveHyperliquidBreadthApi? Interval { get; init; }
+    public Interval? Interval { get; init; }
 
     /// <summary>
     /// Selects the 2026-10 response contract. Send <c>2026-10-01</c>; any dated version on or after it selects the same shapes. Without the header every response keeps its existing shape. With it:

@@ -23,7 +23,7 @@ public record V1HyperliquidHip3OrdersFlowResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("meta")]
-    public Meta0XArchiveHip3BuilderPerpsL4OrderBookApi? Meta { get; init; }
+    public Meta0XarchiveHip3BuilderPerpsL4OrderBookApi? Meta { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

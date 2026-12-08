@@ -58,7 +58,7 @@ public record WebhookSubscription
     /// <c>active</c> is serving. <c>auto_paused</c> means delivery was paused for you and nothing is being sent; it stays paused until you resume it.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status0XArchiveWebhooksSubscriptionsApi Status
+    public required Status0XarchiveWebhooksSubscriptionsApi Status
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

@@ -9,31 +9,36 @@ namespace Xarchive0.Errors;
 
 public sealed class GetCurrentHip3OpenInterestError : ApiError
 {
-    private readonly Optional<Error> _errorValue;
+    private readonly Optional<ErrorResponseModel> _errorResponseModelValue;
 
-    private GetCurrentHip3OpenInterestError(Optional<Error> errorValue, Optional<RawError> fallback) : base(fallback)
+    private GetCurrentHip3OpenInterestError(Optional<ErrorResponseModel> errorResponseModelValue,
+        Optional<RawError> fallback) : base(fallback)
     {
-        _errorValue = errorValue;
+        _errorResponseModelValue = errorResponseModelValue;
     }
 
-    private static GetCurrentHip3OpenInterestError AsError(Error value) => new(Optional<Error>.Some(value), default);
+    private static GetCurrentHip3OpenInterestError AsErrorResponseModel(ErrorResponseModel value) =>
+        new(Optional<ErrorResponseModel>.Some(value), default);
 
     private static GetCurrentHip3OpenInterestError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetError([NotNullWhen(true)] out Error? value) => _errorValue.TryGetValue(out value);
+    public bool TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value) =>
+        _errorResponseModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<Error, TResult> onError, Func<RawError, TResult> otherwise) =>
+    public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
+        Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetError(out var errorValue) => onError(errorValue),
+            _ when TryGetErrorResponseModel(out var errorResponseModelValue) => onErrorResponseModel(
+                errorResponseModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetCurrentHip3OpenInterestError)} holds no value.")
         };
 
-    public void Match(Action<Error> onError, Action<RawError> otherwise)
+    public void Match(Action<ErrorResponseModel> onErrorResponseModel, Action<RawError> otherwise)
     {
-        if (TryGetError(out var errorValue)) onError(errorValue);
+        if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetCurrentHip3OpenInterestError)} holds no value.");
     }
@@ -41,7 +46,7 @@ public sealed class GetCurrentHip3OpenInterestError : ApiError
     private static Task<GetCurrentHip3OpenInterestError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 or 401 or 404 or 429 => response.Json<Error>().As(AsError),
+            400 or 401 or 404 or 429 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             _ => response.RawBody().As(AsFallback)
         };
 

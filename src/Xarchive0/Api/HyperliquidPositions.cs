@@ -13,7 +13,7 @@ using Xarchive0.Requests.HyperliquidPositions;
 namespace Xarchive0.Api;
 
 /// <summary>
-/// Hyperliquid core perpetual positions by wallet address: current and as-of positions, account summaries, hourly history, the position change log, and market-wide listings. Change log from May 25, 2025 15:00 UTC; hourly history from June 7, 2026 18:00 UTC; live snapshots every 5 minutes.
+/// Hyperliquid core perpetual positions by wallet address: current and as-of positions, account summaries, hourly history, the position change log, the funding each position paid or received, and market-wide listings. Change log from May 25, 2025 15:00 UTC; hourly history from June 7, 2026 18:00 UTC; funding payments from September 27, 2025 10:00 UTC; live snapshots every 5 minutes.
 /// </summary>
 public sealed class HyperliquidPositions
 {
@@ -180,6 +180,39 @@ public sealed class HyperliquidPositions
             EmptyBody.Instance,
             JsonResponse.Create<ApiResponseAccountSummaryArray>(),
             GetHyperliquidWalletAccountHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid wallet funding payments
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResponseFundingPaymentArray"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="GetHyperliquidWalletFundingError"/> when the server returns an error response.</exception>
+    /// <remarks>
+    /// Funding one wallet paid or received in <c>[start, end)</c>: one row per position per hourly settlement, ordered by timestamp, then symbol. <c>funding_amount</c> is the wallet's cash flow in the market's collateral: positive when received, negative when paid. One request covers at most 31 days; page through longer histories one window at a time. Funding payments start September 27, 2025 10:00 UTC; an empty window before that carries <c>meta.coverage_from</c> and <c>meta.notice</c>. Billed at 1 credit per 1,000 rows returned, minimum 1 credit per request.
+    /// </remarks>
+    public Task<ApiResponseFundingPaymentArray> GetHyperliquidWalletFunding(GetHyperliquidWalletFundingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/wallets/{address}/funding"),
+            [new TemplateParam("address", request.Address)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("symbol", request.Symbol),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingPaymentArray>(),
+            GetHyperliquidWalletFundingError.Response,
             _auth.ApiKeyAuth,
             requestOptions,
             cancellationToken);

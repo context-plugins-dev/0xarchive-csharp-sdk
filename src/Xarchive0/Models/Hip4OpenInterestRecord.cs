@@ -40,7 +40,7 @@ public record Hip4OpenInterestRecord
     /// Side index: 0 = Yes, 1 = No
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveHip4OutcomesInstrumentsApi Side
+    public required Side0XarchiveHip4OutcomesInstrumentsApi Side
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

@@ -34,7 +34,7 @@ public record LighterTrade
     /// Trade side of the account this row belongs to: 'B' (buy) or 'A' (sell/ask)
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XArchiveLighterOnRobinhoodChainTradesApi Side
+    public required Side0XarchiveLighterOnRobinhoodChainTradesApi Side
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));
@@ -110,7 +110,7 @@ public record LighterTrade
     /// Row provenance: 'bucket' = canonical (finalized by the daily reconcile of the deployment's published trade history), 'ws' = preliminary real-time capture
     /// </summary>
     [JsonPropertyName("source")]
-    public required Source0XArchiveLighterOnRobinhoodChainTradesApi Source
+    public required Source0XarchiveLighterOnRobinhoodChainTradesApi Source
     {
         get;
         init => field = value ?? throw new ArgumentNullException(nameof(value));

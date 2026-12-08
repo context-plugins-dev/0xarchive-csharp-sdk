@@ -87,11 +87,25 @@ public record ResponseMeta
     public DateTimeOffset? ClampedTo { get; init; }
 
     /// <summary>
-    /// Number of preliminary rows in this response, on routes that intentionally serve preliminary data (Lighter <c>/recent</c>).
+    /// Number of preliminary rows in this response, on routes that intentionally serve preliminary data (Lighter <c>/recent</c>, trade intent).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("preliminary_row_count")]
     public int? PreliminaryRowCount { get; init; }
+
+    /// <summary>
+    /// Trade intent: how far the series is built. A second without a record had no trades up to this instant; after it nothing is known yet.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("built_through")]
+    public DateTimeOffset? BuiltThrough { get; init; }
+
+    /// <summary>
+    /// Positioning: the 5-minute close the records describe, equal to each record's <c>window_end</c>.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("as_of")]
+    public DateTimeOffset? AsOf { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

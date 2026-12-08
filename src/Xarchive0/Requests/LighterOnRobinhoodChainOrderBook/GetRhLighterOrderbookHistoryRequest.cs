@@ -48,7 +48,7 @@ public sealed record GetRhLighterOrderbookHistoryRequest
     /// <summary>
     /// Data resolution: checkpoint (1min, default), 30s, 10s, 1s, tick. History starts August 22, 2026 18:43 UTC at every granularity. Billed per row returned (about 1 credit per 1,000 rows, minimum 1 credit per request). Higher resolutions return more rows. <b>Note:</b> When granularity=tick, the response format changes to return <c>checkpoint</c> and <c>deltas</c> instead of a <c>data</c> array. <c>60s</c> and <c>1m</c> are accepted for <c>checkpoint</c>, and <c>delta</c> and <c>deltas</c> for <c>tick</c>. An unrecognised value is currently served as <c>checkpoint</c>.
     /// </summary>
-    public Granularity0XArchiveLighterL3OrderBookApi Granularity { get; init; } = Granularity0XArchiveLighterL3OrderBookApi.Checkpoint;
+    public Granularity0XarchiveLighterOnRobinhoodChainOrderBookApi Granularity { get; init; } = Granularity0XarchiveLighterOnRobinhoodChainOrderBookApi.Checkpoint;
 
     /// <summary>
     /// Selects the 2026-10 response contract. Send <c>2026-10-01</c>; any dated version on or after it selects the same shapes. Without the header every response keeps its existing shape. With it:

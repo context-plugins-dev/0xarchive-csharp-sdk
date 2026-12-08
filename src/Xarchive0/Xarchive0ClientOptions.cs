@@ -28,4 +28,14 @@ public class Xarchive0ClientOptions
     /// </summary>
     public string? ApiKeyAuth { get; set; }
     public CredentialProvider<string>? ApiKeyAuthProvider { get; set; }
+    /// <summary>
+    /// Optional bearer access token. OAuth access tokens require the mcp:feedback.write scope.
+    /// </summary>
+    public string? BearerAuth { get; set; }
+    public CredentialProvider<string>? BearerAuthProvider { get; set; }
+    /// <summary>
+    /// Optional browser session cookie. The API associates the submission with an account only after validating this credential.
+    /// </summary>
+    public string? BrowserSessionCookieAuth { get; set; }
+    public CredentialProvider<string>? BrowserSessionCookieAuthProvider { get; set; }
 }
